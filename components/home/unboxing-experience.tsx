@@ -32,7 +32,7 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Prithvi • Earth",
-    image: "/images/unboxing/products/earth-v2.jpg",
+    image: "/kurma-images/elements-mobile/earth.jpg",
     accentGlow: "rgba(18, 61, 45, 0.4)",
     rating: 5,
   },
@@ -48,7 +48,7 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Jala • Water",
-    image: "/images/unboxing/products/water-v2.jpg",
+    image: "/kurma-images/elements-mobile/water.jpg",
     accentGlow: "rgba(27, 59, 111, 0.4)",
     rating: 5,
   },
@@ -64,7 +64,7 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Agni • Fire",
-    image: "/images/unboxing/products/fire-v2.jpg",
+    image: "/kurma-images/elements-mobile/fire.jpg",
     accentGlow: "rgba(123, 30, 30, 0.4)",
     rating: 5,
   },
@@ -80,7 +80,7 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Vayu • Air",
-    image: "/images/unboxing/products/air-v2.jpg",
+    image: "/kurma-images/elements-mobile/air.jpg",
     accentGlow: "rgba(197, 164, 91, 0.4)",
     rating: 5,
   },
@@ -96,7 +96,7 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Akasha • Space",
-    image: "/images/unboxing/products/space-v2.jpg",
+    image: "/kurma-images/elements-mobile/space.jpg",
     accentGlow: "rgba(30, 30, 45, 0.5)",
     rating: 5,
   },
@@ -900,7 +900,7 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
                         loading="lazy"
                         draggable={false}
                         sizes="(max-width: 640px) 210px, 240px"
-                        className="object-contain w-full h-full p-0 select-none pointer-events-none group-hover:scale-102 transition-transform duration-300"
+                        className="object-cover w-full h-full p-0 select-none pointer-events-none group-hover:scale-102 transition-transform duration-300"
                       />
 
                       {/* Wishlist Heart Button on Upper Right */}
