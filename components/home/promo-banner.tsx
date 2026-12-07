@@ -29,7 +29,7 @@ const bannerSlides: BannerSlide[] = [
     title: "Elements in Harmony Marble Box",
     subtitle: "Complete 5 elements suite with solid brass burner.",
     ctaText: "Explore Marble Box",
-    productImage: "/images/product/banner-marble-box.jpg",
+    productImage: "/kurma-images/banners/banner-1.jpg",
   },
   {
     id: 1,
@@ -39,7 +39,7 @@ const bannerSlides: BannerSlide[] = [
     title: "The 5 Sacred Elements Collection",
     subtitle: "100% charcoal-free handcrafted luxury incense.",
     ctaText: "Discover 5 Elements",
-    productImage: "/images/product/banner-5-elements.jpg",
+    productImage: "/kurma-images/banners/banner-2.jpg",
   },
   {
     id: 2,
@@ -49,7 +49,7 @@ const bannerSlides: BannerSlide[] = [
     title: "Kurma MDF Keepsake Trunk",
     subtitle: "Rigid keepsake trunk with custom engraving.",
     ctaText: "View Heritage Box",
-    productImage: "/images/product/banner-heritage-trunk.jpg",
+    productImage: "/kurma-images/banners/banner-3.jpg",
   },
 ];
 
@@ -155,13 +155,13 @@ export function PromoBanner({ onExploreGifts }: PromoBannerProps) {
                     alt={slide.title}
                     fill
                     priority={idx === 0}
-                    className="object-cover object-center filter brightness-[1.04] contrast-[1.02] transition-transform duration-700 ease-out"
+                    className="object-cover object-center filter brightness-[1.18] contrast-[1.02] transition-transform duration-700 ease-out"
                     style={{ objectFit: "cover", objectPosition: "center" }}
                     sizes="(max-width: 1024px) 90vw, 1020px"
                   />
 
                   {/* Gradient Scrim - Hidden completely on mobile to eliminate black shadow */}
-                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 sm:via-black/20 to-transparent pointer-events-none" />
+                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-black/35 via-black/15 sm:via-black/10 to-transparent pointer-events-none" />
 
                   {/* Left Content - Responsive width and clean typography */}
                   <div className="relative z-10 h-full flex flex-col justify-center px-4 sm:px-8 lg:px-10 max-w-[65%] sm:max-w-[50%] lg:max-w-[38%] text-white space-y-1 sm:space-y-1.5 pointer-events-none">

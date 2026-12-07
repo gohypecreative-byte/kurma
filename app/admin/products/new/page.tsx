@@ -37,28 +37,22 @@ function NewProductPageInner() {
 
   // General Information State
   const [productName, setProductName] = useState("");
-  const [description, setDescription] = useState(
-    "Hand-poured pure mysore sandalwood, natural temple resins, heavy sand-cast brass with artisanal finish. Crafted in sacred devotion according to Vedic traditions."
-  );
+  const [description, setDescription] = useState("");
 
   // Pricing State
-  const [basePrice, setBasePrice] = useState<number | "">(2499);
-  const [discountPercentage, setDiscountPercentage] = useState<number | "">(25);
+  const [basePrice, setBasePrice] = useState<number | "">("");
+  const [discountPercentage, setDiscountPercentage] = useState<number | "">("");
   const [discountType, setDiscountType] = useState("Percentage Discount");
 
   // Inventory State
-  const [quantity, setQuantity] = useState<number | "">(25);
+  const [quantity, setQuantity] = useState<number | "">("");
 
   // Variation State
   const [variationType, setVariationType] = useState("Fragrance & Finish");
-  const [skuVariation, setSkuVariation] = useState("Royal Sandalwood / Sand-cast Brass");
+  const [skuVariation, setSkuVariation] = useState("");
 
   // Product Media State
-  const [images, setImages] = useState<string[]>([
-    "/images/product/image.png",
-    "/images/product/marble-box-clean.png",
-    "/images/product/turtle-burner.png",
-  ]);
+  const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
 
   // Category & Tags State

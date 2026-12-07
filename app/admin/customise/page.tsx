@@ -25,7 +25,9 @@ import {
   CreditCard,
   Clock,
   Upload,
+  Menu,
 } from "lucide-react";
+import AdminSidebar from "@/components/admin/AdminSidebar";
 
 // NOTE: Rule 9 strictly prohibits Sparkles icon. Ensure no Sparkles is imported or rendered.
 // Replacing with Gift, Award, Layers, etc.
@@ -272,6 +274,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
 
 function CustomiseAdminInner() {
   const router = useRouter();
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   // Active Tab: "boxes" | "goodies" | "simulator" | "personalization"
   const [activeTab, setActiveTab] = useState<"boxes" | "goodies" | "simulator" | "personalization">("boxes");
@@ -452,7 +455,7 @@ function CustomiseAdminInner() {
   const simTotalHamperPrice = (simSelectedBox?.price || 0) + simGoodiesPrice + (simPersonalization.brassPlaqueText ? 350 : 0);
 
   return (
-    <div className="min-h-screen bg-[#F6F5F1] text-stone-900 font-sans selection:bg-[#eed08e] selection:text-[#072515] pb-24">
+    <div className="min-h-screen bg-[#F6F5F1] text-stone-900 font-sans selection:bg-[#eed08e] selection:text-[#072515] flex flex-col lg:flex-row antialiased">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#072515] text-[#eed08e] text-xs font-semibold shadow-2xl border border-[#eed08e]/30 animate-in fade-in slide-in-from-top-3">
@@ -780,17 +783,36 @@ function CustomiseAdminInner() {
         </div>
       )}
 
-      {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-black/10 px-4 sm:px-8 py-3.5">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/admin?route=products"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black/5 text-xs font-medium text-black/80 transition"
-            >
-              <ArrowLeft className="size-3.5" />
-              <span>Back to Products</span>
-            </Link>
+      {/* Admin Dashboard Sidebar Navigation */}
+      <AdminSidebar
+        currentRoute="products"
+        currentSubView="customise"
+        mobileOpen={mobileSidebarOpen}
+        onCloseMobile={() => setMobileSidebarOpen(false)}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto pb-24">
+        {/* Top Sticky Header */}
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-black/10 px-4 sm:px-8 py-3.5">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileSidebarOpen(true)}
+                className="lg:hidden p-2 rounded-xl border border-black/15 bg-white text-black hover:bg-black/5 transition"
+                aria-label="Open Sidebar Menu"
+              >
+                <Menu className="size-4" />
+              </button>
+
+              <Link
+                href="/admin?route=products"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black/5 text-xs font-medium text-black/80 transition"
+              >
+                <ArrowLeft className="size-3.5" />
+                <span>Back to Products</span>
+              </Link>
 
             <span className="text-black/30">|</span>
 
@@ -1429,6 +1451,7 @@ function CustomiseAdminInner() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

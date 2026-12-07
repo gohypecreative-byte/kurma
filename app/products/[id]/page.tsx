@@ -200,66 +200,23 @@ export default function ProductDetailPage() {
   // Clean presentation across all product pages
   const hidePromotionalElements = true;
 
-  // Curate high-res gallery perspectives with authentic 3D & studio assets
+  // Curate gallery images strictly from the product's own image and gallery
   const galleryImages = useMemo(() => {
     const list: { src: string; title: string; badge: string }[] = [];
 
     // 1. Primary main visual (front view)
-    list.push({
-      src: product.image,
-      title: `${product.name} Front View`,
-      badge: "Front Presentation",
-    });
-
-    // 2. 3D Studio perspective angle
-    const elemKey = product.id.replace("fragrance-", "");
-    const threeDMap: Record<string, string> = {
-      water: "/images/product/water-3d.png",
-      earth: "/images/product/earth-3d.png",
-      fire: "/images/product/fire-3d.png",
-      air: "/images/product/air-3d.png",
-      space: "/images/product/space-3d.png",
-    };
-
-    if (threeDMap[elemKey]) {
+    if (product.image) {
       list.push({
-        src: threeDMap[elemKey],
-        title: `${product.name} 3D Angle`,
-        badge: "3D Studio Angle",
+        src: product.image,
+        title: `${product.name} Front View`,
+        badge: "Front Presentation",
       });
     }
 
-    // 3. Five Elements Ensemble
-    if (product.id === "5-elements-suite" || product.id === "marble-gift-box" || product.id === "mdf-gift-box") {
-      list.push({
-        src: "/images/product/suite-clean.png",
-        title: "Curated Keepsake Trunk Layout",
-        badge: "Heirloom Trunk Open View",
-      });
-      list.push({
-        src: "/images/product/five-boxes-3d.png",
-        title: "All 5 Elemental Incense Boxes",
-        badge: "5 Elements Ensemble",
-      });
-    } else {
-      list.push({
-        src: "/images/product/five-boxes-3d.png",
-        title: "Five Sacred Elements Harmony",
-        badge: "Complete Suite Pairing",
-      });
-    }
-
-    // 4. Solid Brass Accessory / Heirloom Burner
-    list.push({
-      src: "/images/product/turtle-holder-clean.png",
-      title: "Solid Brass Turtle Burner",
-      badge: "Pure Moradabad Brass",
-    });
-
-    // 5. If product has custom gallery items
+    // 2. Product's own gallery items
     if (product.gallery && product.gallery.length > 0) {
       product.gallery.forEach((img, idx) => {
-        if (!list.some((item) => item.src === img)) {
+        if (img && !list.some((item) => item.src === img)) {
           list.push({
             src: img,
             title: `Artisanal Detail ${idx + 1}`,

@@ -73,6 +73,11 @@ function ProductEditorInner() {
   const [stock, setStock] = useState<number>(12);
   const [lowStockThreshold, setLowStockThreshold] = useState<number>(10);
   const [image, setImage] = useState<string>("/images/product/mdf-box-clean.png");
+  const [gallery, setGallery] = useState<string[]>([]);
+  const [draggedGalleryIndex, setDraggedGalleryIndex] = useState<number | null>(null);
+  const [dragOverGalleryIndex, setDragOverGalleryIndex] = useState<number | null>(null);
+  const [newGalleryUrl, setNewGalleryUrl] = useState("");
+  const galleryFileInputRef = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState("");
   const [details, setDetails] = useState<string[]>([
     "Ethically sourced sacred ingredients",
@@ -104,6 +109,7 @@ function ProductEditorInner() {
             price: p.price,
             originalPrice: p.originalPrice || Math.round(p.price * 1.25),
             image: p.image,
+            gallery: Array.isArray(p.gallery) ? p.gallery : [],
             description: p.description || "",
             details: p.details || [
               "Ethically sourced sacred ingredients",
@@ -124,6 +130,7 @@ function ProductEditorInner() {
             setOriginalPrice(current.originalPrice || Math.round(current.price * 1.25));
             setStock(data.inventoryStock?.[current.id] ?? 12);
             setImage(current.image || "/images/product/image.png");
+            setGallery(Array.isArray(current.gallery) ? current.gallery : []);
             setDescription(current.description || "");
             if (current.details && current.details.length > 0) {
               setDetails(current.details);
@@ -391,6 +398,7 @@ function ProductEditorInner() {
               price: Number(price) || p.price,
               originalPrice: Number(originalPrice) || p.originalPrice,
               image: image || p.image,
+              gallery,
               description: description.trim() || p.description,
               details: details.length > 0 ? details : p.details,
             }
@@ -423,6 +431,7 @@ function ProductEditorInner() {
             originalPrice: Number(originalPrice),
             stock: Number(stock),
             image,
+            gallery,
             description: description.trim(),
             details: details.length > 0 ? details : undefined,
           }),
@@ -684,80 +693,200 @@ function ProductEditorInner() {
                 </div>
               </div>
 
-              {/* Preset Kurma Gallery Selector with Drag and Drop Reordering */}
-              <div>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2.5">
-                  <div className="flex items-center gap-2">
-                    <p className="text-xs font-bold text-black/85">
-                      Quick Select Atelier Preset Image:
+              {/* Additional Product Gallery Images (Add, Update, Set Primary, Remove) */}
+              <div className="pt-4 border-t border-black/10 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs font-bold text-[#072515]">
+                      Additional Product Gallery Images ({gallery.length})
+                    </h3>
+                    <p className="text-[11px] text-black/50">
+                      Add more angles or lifestyle photos, set any as primary, or remove existing ones.
                     </p>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#072515]/5 text-[#072515] border border-[#072515]/10">
-                      <GripVertical className="size-3 text-[#c89e43]" /> Drag &amp; Drop to Reorder
-                    </span>
                   </div>
-                  <span className="text-[11px] text-black/45">
-                    Drag any image to reposition • Drop on thumbnail to set primary
-                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      ref={galleryFileInputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={async (e) => {
+                        const files = Array.from(e.target.files || []);
+                        if (files.length === 0) return;
+                        setIsUploading(true);
+                        const uploadedUrls: string[] = [];
+                        for (const file of files) {
+                          try {
+                            const formData = new FormData();
+                            formData.append("file", file);
+                            const res = await fetch("/api/admin/upload", {
+                              method: "POST",
+                              body: formData,
+                            });
+                            const data = await res.json();
+                            if (res.ok && data.url) {
+                              uploadedUrls.push(data.url);
+                            }
+                          } catch (err) {
+                            console.warn("Gallery upload failed for file:", file.name, err);
+                          }
+                        }
+                        if (uploadedUrls.length > 0) {
+                          setGallery((prev) => [...prev, ...uploadedUrls]);
+                          triggerToast(`Added ${uploadedUrls.length} gallery image(s)!`);
+                        }
+                        setIsUploading(false);
+                        e.target.value = "";
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => galleryFileInputRef.current?.click()}
+                      disabled={isUploading}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#28513B] text-white text-xs font-semibold hover:bg-[#1e3e2d] transition cursor-pointer disabled:opacity-50"
+                    >
+                      <Plus className="size-3.5" />
+                      <span>{isUploading ? "Uploading..." : "Add More Images"}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-                  {presetList.map((preset, idx) => {
-                    const isDragging = draggedPresetIndex === idx;
-                    const isDragOver = dragOverPresetIndex === idx;
-                    const isSelected = image === preset.path;
+                {/* Add Gallery Image by URL */}
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newGalleryUrl}
+                    onChange={(e) => setNewGalleryUrl(e.target.value)}
+                    placeholder="Or paste image URL / path (e.g. /uploads/product-....jpg)"
+                    className="flex-1 px-3 py-2 rounded-xl border border-black/15 text-xs font-mono outline-none focus:border-[#28513B] bg-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trimmed = newGalleryUrl.trim();
+                      if (!trimmed) return;
+                      setGallery((prev) => [...prev, trimmed]);
+                      setNewGalleryUrl("");
+                      triggerToast("Gallery image URL added!");
+                    }}
+                    className="px-3.5 py-2 rounded-xl border border-black/15 bg-[#FAF8F5] hover:bg-black/5 text-xs font-semibold text-[#072515] transition cursor-pointer"
+                  >
+                    Add URL
+                  </button>
+                </div>
 
-                    return (
+                {/* Existing Gallery Images Grid */}
+                {gallery.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                    {gallery.map((imgUrl, idx) => {
+                      const isDragging = draggedGalleryIndex === idx;
+                      const isDragOver = dragOverGalleryIndex === idx;
+
+                      return (
                       <div
-                        key={preset.id || preset.path}
+                        key={`${imgUrl}-${idx}`}
                         draggable={true}
-                        onDragStart={(e) => handlePresetDragStart(e, idx)}
-                        onDragOver={(e) => handlePresetDragOver(e, idx)}
+                        onDragStart={(e) => {
+                          setDraggedGalleryIndex(idx);
+                          e.dataTransfer.effectAllowed = "move";
+                          e.dataTransfer.setData("text/plain", String(idx));
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          e.dataTransfer.dropEffect = "move";
+                          if (draggedGalleryIndex !== null && draggedGalleryIndex !== idx) {
+                            setDragOverGalleryIndex(idx);
+                          }
+                        }}
                         onDragLeave={() => {
-                          if (dragOverPresetIndex === idx) setDragOverPresetIndex(null);
+                          if (dragOverGalleryIndex === idx) setDragOverGalleryIndex(null);
                         }}
-                        onDrop={(e) => handlePresetDrop(e, idx)}
-                        onDragEnd={handlePresetDragEnd}
-                        onClick={() => {
-                          setImage(preset.path);
-                          triggerToast(`Selected ${preset.label}`);
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          if (draggedGalleryIndex === null || draggedGalleryIndex === idx) {
+                            setDraggedGalleryIndex(null);
+                            setDragOverGalleryIndex(null);
+                            return;
+                          }
+                          setGallery((prev) => {
+                            const updated = [...prev];
+                            const [moved] = updated.splice(draggedGalleryIndex, 1);
+                            updated.splice(idx, 0, moved);
+                            return updated;
+                          });
+                          setDraggedGalleryIndex(null);
+                          setDragOverGalleryIndex(null);
                         }}
-                        className={`group relative p-1.5 rounded-xl border text-left flex flex-col items-center gap-1.5 transition-all duration-200 cursor-grab active:cursor-grabbing select-none ${
+                        onDragEnd={() => {
+                          setDraggedGalleryIndex(null);
+                          setDragOverGalleryIndex(null);
+                        }}
+                        className={`group relative rounded-xl border bg-[#FAF8F5] overflow-hidden p-1.5 space-y-1.5 transition-all cursor-grab active:cursor-grabbing select-none ${
                           isDragging
-                            ? "opacity-30 scale-90 border-dashed border-[#072515] bg-[#FAF8F5]"
+                            ? "opacity-40 scale-95 border-dashed border-[#28513B]"
                             : isDragOver
-                            ? "border-[#072515] ring-2 ring-[#072515] bg-[#eed08e]/20 scale-105 shadow-md -translate-y-0.5 z-10"
-                            : isSelected
-                            ? "border-[#072515] ring-2 ring-[#072515]/20 bg-[#FAF8F5] shadow-xs"
-                            : "border-black/10 hover:border-black/30 hover:bg-[#FAF8F5]/50 bg-white"
+                            ? "border-[#28513B] ring-2 ring-[#28513B] scale-[1.02] shadow-md"
+                            : "border-black/10 hover:border-black/25"
                         }`}
-                        title="Drag to reposition • Click to select as active thumbnail"
+                        title="Drag and drop to reorder"
                       >
-                        {/* Position Indicator Badge & Drag Grip Handle */}
-                        <div className="absolute top-1 left-1 z-10 flex items-center gap-0.5 px-1 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[9px] font-mono text-white/90 shadow-2xs group-hover:bg-[#072515] transition">
-                          <GripVertical className="size-2.5 opacity-70" />
+                        <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-black/65 text-[10px] font-mono text-white pointer-events-none">
+                          <GripVertical className="size-2.5 opacity-80" />
                           <span>{idx + 1}</span>
                         </div>
-
-                        {/* Image Box */}
-                        <div className="relative size-12 rounded-lg overflow-hidden bg-[#FAF8F5] border border-black/10 group-hover:scale-102 transition">
+                        <div className="relative aspect-square rounded-lg overflow-hidden bg-white border border-black/5">
                           <Image
-                            src={preset.path}
-                            alt={preset.label}
+                            src={imgUrl}
+                            alt={`Gallery image ${idx + 1}`}
                             fill
-                            className="object-cover pointer-events-none"
                             unoptimized
+                            className="object-cover pointer-events-none"
                           />
                         </div>
-
-                        {/* Label */}
-                        <span className="text-[10px] font-medium text-black/75 truncate w-full text-center">
-                          {preset.label}
-                        </span>
+                        <div className="flex items-center justify-between gap-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const prevPrimary = image;
+                              setImage(imgUrl);
+                              setGallery((prev) => {
+                                const filtered = prev.filter((_, i) => i !== idx);
+                                return prevPrimary && prevPrimary !== imgUrl
+                                  ? [prevPrimary, ...filtered]
+                                  : filtered;
+                              });
+                              triggerToast("Updated primary product thumbnail!");
+                            }}
+                            className="flex-1 py-1 px-2 rounded-md bg-white border border-black/10 hover:border-[#28513B] text-[10px] font-semibold text-[#072515] transition cursor-pointer truncate"
+                            title="Set as Primary Thumbnail"
+                          >
+                            Set Primary
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setGallery((prev) => prev.filter((_, i) => i !== idx));
+                              triggerToast("Removed image from gallery.");
+                            }}
+                            className="p-1 rounded-md border border-red-200 text-red-600 hover:bg-red-50 transition cursor-pointer"
+                            title="Remove image"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        </div>
                       </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-black/45 italic">
+                    No additional gallery images added yet. Click &quot;Add More Images&quot; to upload.
+                  </p>
+                )}
               </div>
+
             </section>
 
             {/* Card 3: Key Specifications & Craftsmanship Details */}
@@ -975,26 +1104,7 @@ function ProductEditorInner() {
               </div>
             </section>
 
-            {/* Card 7: Quick Actions */}
-            <section className="bg-white rounded-2xl border border-black/10 shadow-xs p-5 space-y-3">
-              <button
-                type="submit"
-                disabled={isSaving}
-                className="w-full py-3 rounded-xl bg-[#28513B] text-white text-xs font-semibold hover:bg-[#28513B]/90 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-              >
-                <Save className="size-4 text-white" />
-                <span>{isSaving ? "Saving..." : "Save Product Changes"}</span>
-              </button>
 
-              <Link
-                href="/shop"
-                target="_blank"
-                className="w-full py-2.5 rounded-xl border border-black/20 text-xs font-medium text-black/80 hover:bg-black/5 transition flex items-center justify-center gap-1.5"
-              >
-                <Eye className="size-3.5" />
-                <span>Preview on Live Store</span>
-              </Link>
-            </section>
           </div>
         </form>
       </main>

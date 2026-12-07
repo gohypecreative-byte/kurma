@@ -306,7 +306,7 @@ export default function OrderDetailsPage({
         <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 w-full pb-24">
           {/* Top Navigation Row: Back Button & Actions */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-black/10">
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
@@ -315,6 +315,14 @@ export default function OrderDetailsPage({
               >
                 <Menu className="size-4" />
               </button>
+
+              <Link
+                href="/admin?route=orders"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black/5 text-xs font-semibold text-black/80 transition shadow-2xs"
+              >
+                <ArrowLeft className="size-3.5" />
+                <span>Back to Orders</span>
+              </Link>
             </div>
 
             <div className="flex items-center gap-2.5">

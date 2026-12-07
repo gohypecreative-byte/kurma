@@ -362,7 +362,6 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
   const mobileNavLinks = [
     { name: "HOME", href: "/", badge: "Sanctuary" },
     { name: "SHOP", href: "/shop", badge: "Collection" },
-    { name: "WISHLIST", href: "/wishlist", badge: "Saved" },
     { name: "CUSTOMISE", href: "/elements", badge: "Bespoke" },
     { name: "ABOUT", href: "/about", badge: "Heritage" },
     { name: "CONTACT", href: "/contact", badge: "Support" },

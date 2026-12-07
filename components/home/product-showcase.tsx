@@ -165,7 +165,7 @@ export function ProductCardItem({
     >
       {/* Modern Image Canvas */}
       <div
-        className={`relative w-full ${containerAspect || "aspect-[3/4]"} overflow-hidden rounded-lg sm:rounded-2xl flex items-center justify-center ${
+        className={`relative w-full ${containerAspect || "aspect-[3/4]"} overflow-hidden rounded-sm sm:rounded-md flex items-center justify-center ${
           cardBg || (isDark ? "bg-[#092B20] border border-[#28513B]/50 shadow-md" : "bg-[#FAF7F2] border border-[#DDD3C2] shadow-sm hover:shadow-md transition-shadow")
         }`}
       >
@@ -335,8 +335,8 @@ export function ProductShowcase({
       },
       {
         id: "mdf-gift-box",
-        img: "/images/product/initial-box-mdf.jpg",
-        gal: ["/images/product/initial-box-mdf.jpg", "/images/product/image.png"],
+        img: "/kurma-images/Kurma Fire/White background/DSC09490.JPG",
+        gal: ["/kurma-images/Kurma Fire/White background/DSC09490.JPG", "/kurma-images/Kurma Fire/White background/DSC09491.JPG"],
       },
       {
         id: "5-elements-suite",
@@ -345,8 +345,8 @@ export function ProductShowcase({
       },
       {
         id: "empty-marble-box",
-        img: "/images/product/initial-box-empty-marble.jpg",
-        gal: ["/images/product/initial-box-empty-marble.jpg", "/images/product/image9.png"],
+        img: "/kurma-images/Kurma Earth/White background/DSC09471.JPG",
+        gal: ["/kurma-images/Kurma Earth/White background/DSC09471.JPG", "/kurma-images/Kurma Earth/White background/DSC09472.JPG"],
       },
     ];
 
@@ -354,18 +354,19 @@ export function ProductShowcase({
     for (const item of defaultIds) {
       const live = getProduct(item.id) || PRODUCTS.find((p) => p.id === item.id);
       if (live) {
+        const useOverride = item.id === "mdf-gift-box" || item.id === "empty-marble-box";
         list.push({
           ...live,
-          image: item.img,
-          gallery: item.gal,
+          image: useOverride ? item.img : live.image || item.img,
+          gallery: useOverride
+            ? item.gal
+            : live.gallery && live.gallery.length > 0
+            ? live.gallery
+            : item.gal,
         });
       }
     }
-    // Any additional newly created Gift Boxes
-    const extraBoxes = products.filter(
-      (p) => p.category === "Gift Boxes" && !defaultIds.some((d) => d.id === p.id)
-    );
-    return [...list, ...extraBoxes];
+    return list;
   }, [products, getProduct]);
 
   // 2. Individual Fragrance Boxes (Single Products from live DB)

@@ -663,6 +663,34 @@ export const PRODUCTS: ProductSKU[] = [
     ],
   },
 
+  // 7b. Square Brass Kurma Incense Holder
+  {
+    id: "square-brass-incense-holder",
+    name: "Square Brass Kurma Incense Holder",
+    subtitle: "Hand-Engraved Solid Brass • Sacred Accessories",
+    category: "Sacred Accessories",
+    price: 499,
+    originalPrice: 699,
+    image: "/kurma-images/brass-square-holder/main.jpg",
+    gallery: [
+      "/kurma-images/brass-square-holder/main.jpg",
+      "/kurma-images/brass-square-holder/dark.jpg",
+      "/kurma-images/brass-square-holder/stick-top.jpg",
+      "/kurma-images/brass-square-holder/stick-front.jpg",
+      "/kurma-images/brass-square-holder/stick-angle.jpg",
+    ],
+    badge: "Pure Solid Brass",
+    description:
+      "Hand-engraved solid brass square incense holder featuring the sacred Kurma turtle emblem. Crafted in Moradabad for stability and timeless elegance.",
+    details: [
+      "Hand-engraved solid cast brass",
+      "Precision-drilled single incense slot",
+      "Moradabad artisanal craftsmanship",
+      "Compact square heirloom design",
+    ],
+    customizationFields: [],
+  },
+
   // 8. Turtle Incense Holder
   {
     id: "turtle-incense-holder",

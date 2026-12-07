@@ -34,54 +34,14 @@ export default function ShopPage() {
   const { products } = useProducts();
 
   // Grouped products synchronized with Neon database
-  const giftBoxes = useMemo(() => {
-    const list = products.filter((p) => p.category === "Gift Boxes");
-    const imageOverrides: Record<string, string> = {
-      "marble-gift-box": "/images/product/initial-box-marble.jpg",
-      "mdf-gift-box": "/images/product/initial-box-mdf.jpg",
-      "5-elements-suite": "/images/product/initial-box-suite.jpg",
-      "empty-marble-box": "/images/product/initial-box-empty-marble.jpg",
-    };
-    return list.map((p) => {
-      if (imageOverrides[p.id]) {
-        return {
-          ...p,
-          image: imageOverrides[p.id],
-          gallery: [
-            imageOverrides[p.id],
-            ...(p.gallery?.filter((g) => g !== imageOverrides[p.id]) || []),
-          ],
-        };
-      }
-      return p;
-    });
-  }, [products]);
-  const fragrances = useMemo(() => {
-    const list = products.filter((p) => p.category === "Fragrances");
-    const fragranceImageOverrides: Record<string, string> = {
-      "fragrance-earth": "/images/product/fragrance-earth.jpg",
-      "fragrance-water": "/images/product/fragrance-water.jpg",
-      "fragrance-fire": "/images/product/fragrance-fire.jpg",
-      "fragrance-air": "/images/product/fragrance-air.jpg",
-      "fragrance-space": "/images/product/fragrance-space.jpg",
-      "fragrance-sandalwood": "/images/product/fragrance-sandalwood.jpg",
-      "fragrance-temple-flora": "/images/product/fragrance-temple-flora.jpg",
-      "fragrance-royal-oudh": "/images/product/fragrance-royal-oudh.jpg",
-    };
-    return list.map((p) => {
-      if (fragranceImageOverrides[p.id]) {
-        return {
-          ...p,
-          image: fragranceImageOverrides[p.id],
-          gallery: [
-            fragranceImageOverrides[p.id],
-            ...(p.gallery?.filter((g) => g !== fragranceImageOverrides[p.id]) || []),
-          ],
-        };
-      }
-      return p;
-    });
-  }, [products]);
+  const giftBoxes = useMemo(
+    () => products.filter((p) => p.category === "Gift Boxes"),
+    [products]
+  );
+  const fragrances = useMemo(
+    () => products.filter((p) => p.category === "Fragrances"),
+    [products]
+  );
   const accessories = useMemo(
     () => products.filter((p) => p.category === "Sacred Accessories"),
     [products]

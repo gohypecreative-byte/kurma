@@ -21,7 +21,9 @@ import {
   Eye,
   Search,
   RotateCcw,
+  Menu,
 } from "lucide-react";
+import AdminSidebar from "@/components/admin/AdminSidebar";
 
 export interface AdminCustomBox {
   id: string;
@@ -199,6 +201,8 @@ function BoxEditorInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const boxId = searchParams.get("id") || "celebration";
 
@@ -434,7 +438,7 @@ function BoxEditorInner() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1A1A18] font-sans antialiased flex flex-col selection:bg-[#eed08e]/30 selection:text-[#072515]">
+    <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col lg:flex-row antialiased font-sans selection:bg-[#eed08e]/30 selection:text-[#072515]">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#28513B] text-white rounded-xl shadow-2xl text-xs font-medium border border-white/20 animate-in slide-in-from-bottom-5">
@@ -443,17 +447,36 @@ function BoxEditorInner() {
         </div>
       )}
 
-      {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10 px-4 sm:px-8 py-3.5 shadow-2xs">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/admin?route=products&sub=customise"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black/5 text-xs font-semibold text-black/80 transition"
-            >
-              <ArrowLeft className="size-3.5" />
-              <span>Back to Customise</span>
-            </Link>
+      {/* Admin Dashboard Sidebar Navigation */}
+      <AdminSidebar
+        currentRoute="products"
+        currentSubView="customise"
+        mobileOpen={mobileSidebarOpen}
+        onCloseMobile={() => setMobileSidebarOpen(false)}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto pb-24">
+        {/* Top Sticky Header */}
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-black/10 px-4 sm:px-8 py-3.5 shadow-2xs">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileSidebarOpen(true)}
+                className="lg:hidden p-2 rounded-xl border border-black/15 bg-white text-black hover:bg-black/5 transition"
+                aria-label="Open Sidebar Menu"
+              >
+                <Menu className="size-4" />
+              </button>
+
+              <Link
+                href="/admin?route=products&sub=customise"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black/5 text-xs font-semibold text-black/80 transition"
+              >
+                <ArrowLeft className="size-3.5" />
+                <span>Back to Customise</span>
+              </Link>
 
             <span className="text-black/30">|</span>
 
@@ -821,7 +844,7 @@ function BoxEditorInner() {
                     onChange={(e) => setActive(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-10 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#072515]"></div>
+                  <div className="w-10 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#28513B]"></div>
                 </label>
               </div>
 
@@ -841,7 +864,7 @@ function BoxEditorInner() {
                     onChange={(e) => setAllowMonogram(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-10 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#072515]"></div>
+                  <div className="w-10 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#28513B]"></div>
                 </label>
               </div>
             </div>
@@ -925,28 +948,11 @@ function BoxEditorInner() {
               </div>
             </div>
 
-            {/* CARD 7: SAVE ACTIONS */}
-            <div className="rounded-2xl border border-black/10 bg-[#072515] p-5 text-[#FAF8F5] shadow-md">
-              <div className="flex flex-col gap-2">
-                <button
-                  type="submit"
-                  disabled={isSaving}
-                  className="w-full py-2.5 rounded-xl bg-[#28513B] hover:bg-[#28513B]/90 text-white border border-[#3C6E52] font-bold text-xs transition shadow-sm cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Save className="size-4 text-white" />
-                  <span>{isSaving ? "Saving Trunk Changes..." : "Save Box Changes"}</span>
-                </button>
-                <Link
-                  href="/admin?route=products&sub=customise"
-                  className="w-full py-2 rounded-xl border border-white/20 text-white/80 hover:text-white hover:bg-white/5 font-semibold text-xs text-center transition"
-                >
-                  Cancel &amp; Return to Studio
-                </Link>
-              </div>
-            </div>
+
           </div>
         </form>
       </main>
+      </div>
     </div>
   );
 }

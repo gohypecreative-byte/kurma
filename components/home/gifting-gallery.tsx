@@ -37,7 +37,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Handwoven Classic",
     rating: 5.0,
     reviewsCount: 48,
-    image: "/images/product/hamper-wicker-silk.jpg",
+    image: "/kurma-images/Kurma Fire/White background/DSC09490.JPG",
     description: "An elegant gift presentation featuring a handwoven wicker basket lined with dark emerald raw silk, emerald silk gift pouch with gold tie, handcrafted Ganesha medallion, and 3 luxury agarbatti stick boxes.",
     inclusions: ["3 Packs Artisanal Agarbatti Sticks", "Handcrafted Silk Gift Pouch", "Brass-plated Ganesha Keepsake", "Handwoven Wicker Basket"]
   },
@@ -53,7 +53,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Spiritual Luxury",
     rating: 4.9,
     reviewsCount: 62,
-    image: "/images/product/hamper-buddha-wooden.jpg",
+    image: "/kurma-images/Kurma Space/White background/DSC09499.JPG",
     description: "Elevate your meditation sanctuary with this serene rosewood pedestal set featuring an antique solid brass Buddha idol, traditional brass diya lamp, and five elemental agarbatti boxes.",
     inclusions: ["Meditative Brass Buddha Idol", "Polished Hardwood Burner Base", "5 Elemental Agarbatti Suites (135 sticks)", "Kurma Ritual Guide"]
   },
@@ -69,7 +69,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Signature Suite",
     rating: 5.0,
     reviewsCount: 39,
-    image: "/images/product/hamper-royal-tea.jpg",
+    image: "/kurma-images/Other products ( white background)/Case/DSC09736.jpg",
     description: "A thoughtful gift tray for tea lovers and mindfulness seekers, combining a premium artisan ceramic cup, embossed brass canister of Organic Tea, and 3 luxury agarbatti stick boxes.",
     inclusions: ["Handcrafted Leatherette Tray", "Artisan Ceramic Cup", "Embossed Brass Canister of Organic Tea", "3 Luxury Agarbatti Suites", "Brass Diya Holder"]
   },
@@ -85,7 +85,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Heirloom Edition",
     rating: 4.9,
     reviewsCount: 54,
-    image: "/images/product/hamper-slatted-trunk.jpg",
+    image: "/kurma-images/Other products ( white background)/Kurma stands/DSC09562.JPG",
     description: "Unbox timeless tradition with this vintage slatted wooden chest housing premium agarbatti boxes, a rustic natural burlap pouch with a gold wax seal, and a solid brass turtle burner.",
     inclusions: ["Slatted Wooden Chest with Clasp", "Natural Jute Sack with Seal", "3 Agarbatti Suites (81 sticks)", "Brass Turtle Incense Holder"]
   },
@@ -101,7 +101,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Ceremonial Suite",
     rating: 5.0,
     reviewsCount: 71,
-    image: "/images/product/hamper-devotional-puja.jpg",
+    image: "/kurma-images/Kurma Earth/White background/DSC09471.JPG",
     description: "Crafted for festive rituals and daily prayers, this tray includes an engraved brass thali, twin glowing brass oil lamps, a golden Ganesha idol, and fragrant agarbatti packs.",
     inclusions: ["Engraved Brass Puja Thali", "Twin Artisan Brass Diyas", "Solid Brass Ganesha Idol", "2 Premium Agarbatti Stick Boxes"]
   },
@@ -117,7 +117,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Wellness Gift",
     rating: 4.9,
     reviewsCount: 31,
-    image: "/images/product/hamper-crystal-sanctuary.jpg",
+    image: "/kurma-images/Other products ( white background)/Medal/DSC09684.JPG",
     description: "Bring peace and positive energy to any home with this pine crate featuring healing raw quartz and amethyst crystals, aromatic agarbatti packs, and sacred brass incense accessories.",
     inclusions: ["Natural Pine Crate", "Healing Raw Quartz & Amethyst", "4 Fragrance Agarbatti Packs", "Brass Incense Holder"]
   },
@@ -133,7 +133,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Festive Bestseller",
     rating: 5.0,
     reviewsCount: 89,
-    image: "/images/product/suite-portrait.jpg",
+    image: "/kurma-images/hampers/hamper-1.jpg",
     description: "An opulent arrangement featuring brass lotus candle holders, a golden brass tea tin, engraved thali, and four elemental agarbatti stick boxes.",
     inclusions: ["Stitched Leatherette Tray", "Dual Brass Lotus Diya Holders", "Brass Agarbatti Canister", "4 Elemental Agarbatti Suites"]
   },
@@ -149,9 +149,57 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Special Occasion",
     rating: 4.8,
     reviewsCount: 42,
-    image: "/images/product/trunk-portrait.jpg",
+    image: "/kurma-images/hampers/hamper-2.jpg",
     description: "Make milestone celebrations unforgettable with this decorative keepsake hamper complete with a solid brass turtle burner, silk gift pouch, and soothing agarbatti suites.",
     inclusions: ["Heirloom Keepsake Chest", "Solid Brass Turtle Holder", "Handcrafted Silk Gift Pouch", "3 Fragrance Agarbatti Suites"]
+  },
+  {
+    id: "hamper-9",
+    skuId: "marble-gift-box",
+    name: "Elements in Harmony Marble Suite",
+    subtitle: "Handcrafted green marble keepsake chest with all 5 elemental fragrances",
+    price: 4999,
+    priceDisplay: "₹4,999",
+    originalPrice: "₹5,999",
+    category: "leatherette",
+    tag: "Flagship Suite",
+    rating: 5.0,
+    reviewsCount: 64,
+    image: "/kurma-images/hampers/hamper-3.jpg",
+    description: "Our signature green marble heirloom chest housing all five sacred elemental incense suites, brass turtle burner, and medallion.",
+    inclusions: ["Green Marble Heirloom Box", "All 5 Elemental Incense Suites", "Solid Brass Turtle Burner", "5 Elements Medallion"]
+  },
+  {
+    id: "hamper-10",
+    skuId: "fragrance-water",
+    name: "Water (Jal) Luxury Incense",
+    subtitle: "100% charcoal-free aquatic botanicals & white floral essence",
+    price: 399,
+    priceDisplay: "₹399",
+    originalPrice: "₹499",
+    category: "crates",
+    tag: "100% Charcoal-Free",
+    rating: 4.9,
+    reviewsCount: 53,
+    image: "/kurma-images/hampers/hamper-4.jpg",
+    description: "A refreshing and tranquil blend inspired by sacred flowing waters. Cleanses the mind and uplifts the spirit.",
+    inclusions: ["Luxury Gold-Foiled Box", "Hand-Rolled Incense Sticks", "Pure Essential Oils"]
+  },
+  {
+    id: "hamper-11",
+    skuId: "fragrance-air",
+    name: "Air (Vayu) Luxury Incense & Brass Burner",
+    subtitle: "Desi gulab petals, camphor & morning dew with solid brass turtle",
+    price: 399,
+    priceDisplay: "₹399",
+    originalPrice: "₹499",
+    category: "brass",
+    tag: "Handcrafted Devotion",
+    rating: 4.9,
+    reviewsCount: 47,
+    image: "/kurma-images/hampers/hamper-5.jpg",
+    description: "A light, crisp, and airy blend that brings freshness and freedom, paired with our Moradabad solid brass turtle burner.",
+    inclusions: ["Air Luxury Incense Box", "Pure Solid Brass Craft", "Hand-Rolled Incense Sticks"]
   }
 ];
 

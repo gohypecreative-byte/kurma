@@ -15,7 +15,7 @@ export default function AboutPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 space-y-20 sm:space-y-28 lg:space-y-36">
-        
+
         {/* ========================================================================= */}
         {/* 1. TOP HEADER: WELCOME TO KURMA (No Banner Image)                         */}
         {/* ========================================================================= */}
