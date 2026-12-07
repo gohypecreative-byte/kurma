@@ -32,7 +32,8 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Prithvi • Earth",
-    image: "/kurma-images/elements-mobile/earth.jpg",
+    image: "/images/unboxing/products/earth-v2.jpg",
+    mobileImage: "/kurma-images/elements-mobile/earth.jpg",
     accentGlow: "rgba(18, 61, 45, 0.4)",
     rating: 5,
   },
@@ -48,7 +49,8 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Jala • Water",
-    image: "/kurma-images/elements-mobile/water.jpg",
+    image: "/images/unboxing/products/water-v2.jpg",
+    mobileImage: "/kurma-images/elements-mobile/water.jpg",
     accentGlow: "rgba(27, 59, 111, 0.4)",
     rating: 5,
   },
@@ -64,7 +66,8 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Agni • Fire",
-    image: "/kurma-images/elements-mobile/fire.jpg",
+    image: "/images/unboxing/products/fire-v2.jpg",
+    mobileImage: "/kurma-images/elements-mobile/fire.jpg",
     accentGlow: "rgba(123, 30, 30, 0.4)",
     rating: 5,
   },
@@ -80,7 +83,8 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Vayu • Air",
-    image: "/kurma-images/elements-mobile/air.jpg",
+    image: "/images/unboxing/products/air-v2.jpg",
+    mobileImage: "/kurma-images/elements-mobile/air.jpg",
     accentGlow: "rgba(197, 164, 91, 0.4)",
     rating: 5,
   },
@@ -96,7 +100,8 @@ const FIVE_ELEMENTS_PRODUCTS = [
     priceDisplay: "₹399",
     originalPriceDisplay: "₹499",
     badge: "Akasha • Space",
-    image: "/kurma-images/elements-mobile/space.jpg",
+    image: "/images/unboxing/products/space-v2.jpg",
+    mobileImage: "/kurma-images/elements-mobile/space.jpg",
     accentGlow: "rgba(30, 30, 45, 0.5)",
     rating: 5,
   },
@@ -894,7 +899,7 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
                     {/* Card Image Canvas - End to End without cutting */}
                     <div className="relative w-full aspect-[445/1024] overflow-hidden rounded-lg bg-transparent flex items-center justify-center p-0 shadow-sm border border-[#DDD4C6]/80">
                       <Image
-                        src={prod.image}
+                        src={prod.mobileImage || prod.image}
                         alt={prod.name}
                         fill
                         loading="lazy"

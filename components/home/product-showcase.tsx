@@ -425,6 +425,7 @@ export function ProductShowcase({
                 cleanTitle={getCleanTitle(product)}
                 variant="minimal"
                 theme="dark"
+                cardBg="bg-transparent border-0 shadow-none"
                 imagePadding="p-0"
                 imageScale="group-hover:scale-100"
                 containerAspect="aspect-[3/4]"

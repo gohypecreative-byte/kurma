@@ -141,7 +141,7 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
               <div className="pt-1 sm:pt-1">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-6 py-2.5 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-4 bg-[#315546] hover:bg-[#234336] text-white text-[11px] min-[360px]:text-xs sm:text-sm font-bold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-7 py-3 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-3.5 bg-[#092B20] hover:bg-[#28513B] text-[#E8D9AE] hover:text-white border border-[#C5A45B]/40 hover:border-[#28513B] text-[11px] min-[360px]:text-xs sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   Shop
                 </Link>
@@ -155,7 +155,7 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
               >
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-6 py-2.5 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-4 bg-[#315546] hover:bg-[#234336] text-white text-[11px] min-[360px]:text-xs sm:text-sm font-bold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-7 py-3 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-3.5 bg-[#092B20] hover:bg-[#28513B] text-[#E8D9AE] hover:text-white border border-[#C5A45B]/40 hover:border-[#28513B] text-[11px] min-[360px]:text-xs sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   Shop
                 </Link>
