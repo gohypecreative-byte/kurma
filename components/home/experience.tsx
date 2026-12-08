@@ -23,7 +23,7 @@ export function ScrollProgress() {
 const BESTSELLER_ITEMS = [
   {
     id: "bestseller-1",
-    skuId: "5-elements-suite",
+    skuId: "marble-gift-box",
     name: "Sacred Buddha & Turtle Suite",
     categoryTag: "ALL PRODUCTS",
     shortDesc: "Polished hardwood stand, hand-finished Buddha & brass turtle burner",
@@ -56,7 +56,7 @@ const BESTSELLER_ITEMS = [
   },
   {
     id: "bestseller-3",
-    skuId: "fragrance-earth",
+    skuId: "fragrance-air",
     name: "The Luxe Beauty Ritual",
     categoryTag: "ALL PRODUCTS",
     shortDesc: "This blush-toned beauty box is basically luxury wrapped in gold",
@@ -73,7 +73,7 @@ const BESTSELLER_ITEMS = [
   },
   {
     id: "bestseller-4",
-    skuId: "fragrance-fire",
+    skuId: "fragrance-water",
     name: "Vedic Heritage Brass Chest",
     categoryTag: "ALL PRODUCTS",
     shortDesc: "Carved teakwood tray, spherical brass incense urn & oil lamp",
@@ -155,6 +155,23 @@ function BestsellerCard({
     }
   };
 
+  // Track hover state to cycle through product images one by one
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (!isHovered || images.length <= 1) return;
+    const firstTimer = setTimeout(() => {
+      setActiveIdx((prev) => (prev + 1) % images.length);
+    }, 350);
+    const interval = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % images.length);
+    }, 1200);
+    return () => {
+      clearTimeout(firstTimer);
+      clearInterval(interval);
+    };
+  }, [isHovered, images.length]);
+
   const handleCardClick = () => {
     if (hasDraggedRef.current) return;
     router.push(`/products/${item.skuId}`);
@@ -163,6 +180,11 @@ function BestsellerCard({
   return (
     <div
       onClick={handleCardClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setActiveIdx(0);
+      }}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       draggable={false}
@@ -172,16 +194,14 @@ function BestsellerCard({
       }`}
     >
       {/* Modern Image Canvas with in-card scrolling/carousel */}
-      <div className="relative w-full aspect-[3/4] overflow-hidden rounded-lg sm:rounded-2xl bg-transparent flex items-center justify-center">
+      <div className="relative w-full aspect-[3/4] overflow-hidden rounded-sm sm:rounded-md bg-transparent flex items-center justify-center">
         <Image
           src={currentImg}
           alt={item.name}
           fill
           loading="lazy"
           draggable={false}
-          className={`absolute inset-0 w-full h-full pointer-events-none select-none ${
-            currentImg.includes("portrait") ? "object-cover" : "object-contain p-1 sm:p-1.5"
-          } object-center group-hover:scale-105 transition-all duration-500 ease-out`}
+          className="absolute inset-0 w-full h-full pointer-events-none select-none object-cover object-center transition-all duration-500 ease-out"
           sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
         />
 
@@ -202,7 +222,7 @@ function BestsellerCard({
           }}
           title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          className="group/btn absolute top-2.5 right-2.5 z-20 p-1 sm:p-1.5 flex items-center justify-center transition-all duration-300 active:scale-90 cursor-pointer bg-transparent border-none text-white hover:scale-110"
+          className="group/btn absolute top-4 right-4 z-20 p-1 sm:p-1.5 flex items-center justify-center transition-all duration-300 active:scale-90 cursor-pointer bg-transparent border-none text-white hover:scale-110"
         >
           <Heart
             className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-all duration-300 stroke-white stroke-[2.2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] ${
@@ -573,7 +593,7 @@ export function RitualAndQuestions({ onExploreGifts }: { onExploreGifts?: () => 
       <GiftingGallery />
 
       {/* 'Our Bestsellers' Section */}
-      <section id="bestsellers" className="bg-[#FAF7F2] py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 border-t border-[#EAE3D8]">
+      <section id="bestsellers" className="bg-[#EFE7DA] py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 border-t border-[#EAE3D8]">
         <div className="mx-auto max-w-[1520px] w-full">
           {/* Section Header */}
           <div className="text-center mb-8">
@@ -639,37 +659,10 @@ export function RitualAndQuestions({ onExploreGifts }: { onExploreGifts?: () => 
                   onAddToCart={handleAddToCart}
                 />
               ))}
-              {/* Duplicate set for seamless continuous infinite loop on mobile/tablet (hidden on desktop) */}
-              {BESTSELLER_ITEMS.map((item) => (
-                <BestsellerCard
-                  key={`dup-${item.id}`}
-                  item={item}
-                  isLiked={!!likedItems[item.id]}
-                  isAdded={!!addedIds[item.id]}
-                  onToggleWishlist={toggleWishlist}
-                  onAddToCart={handleAddToCart}
-                  isDuplicate
-                />
-              ))}
             </div>
           </div>
 
-          {/* Subtle Page Indicator Dots like third image */}
-          <div className="flex items-center justify-center gap-1.5 pt-4">
-            {Array.from({ length: totalBestsellerPages }).map((_, pageIdx) => (
-              <button
-                key={pageIdx}
-                type="button"
-                onClick={() => goToBestsellersPage(pageIdx)}
-                aria-label={`Go to bestsellers page ${pageIdx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  bestsellerPage === pageIdx
-                    ? "w-7 bg-[#8b5f10]"
-                    : "w-2 bg-stone-300 hover:bg-stone-400"
-                }`}
-              />
-            ))}
-          </div>
+
         </div>
       </section>
     </>

@@ -334,7 +334,7 @@ export function ProductShowcase({
         gal: ["/images/product/initial-box-marble.jpg", "/images/product/image8.png"],
       },
       {
-        id: "mdf-gift-box",
+        id: "fragrance-fire",
         img: "/kurma-images/Kurma Fire/White background/DSC09490.JPG",
         gal: ["/kurma-images/Kurma Fire/White background/DSC09490.JPG", "/kurma-images/Kurma Fire/White background/DSC09491.JPG"],
       },
@@ -344,7 +344,7 @@ export function ProductShowcase({
         gal: ["/images/product/initial-box-suite.jpg", "/images/product/image7.png"],
       },
       {
-        id: "empty-marble-box",
+        id: "fragrance-earth",
         img: "/kurma-images/Kurma Earth/White background/DSC09471.JPG",
         gal: ["/kurma-images/Kurma Earth/White background/DSC09471.JPG", "/kurma-images/Kurma Earth/White background/DSC09472.JPG"],
       },
@@ -354,7 +354,7 @@ export function ProductShowcase({
     for (const item of defaultIds) {
       const live = getProduct(item.id) || PRODUCTS.find((p) => p.id === item.id);
       if (live) {
-        const useOverride = item.id === "mdf-gift-box" || item.id === "empty-marble-box";
+        const useOverride = item.id === "fragrance-fire" || item.id === "fragrance-earth";
         list.push({
           ...live,
           image: useOverride ? item.img : live.image || item.img,

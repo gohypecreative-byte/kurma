@@ -373,7 +373,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       {/* 1. TOP FIXED HEADER (z-[80] to remain permanently pinned at the top on scroll) */}
       {/* ========================================================================= */}
       <div className="relative w-full h-16 sm:h-20 shrink-0">
-        <header className="fixed top-0 inset-x-0 z-[80] w-full bg-[#092B20] border-b border-[#28513B]/40 text-[#E8D9AE] shadow-md">
+        <header className="fixed top-0 inset-x-0 z-[80] w-full bg-[#123D2D] border-b border-[#28513B]/40 text-white shadow-md">
           <div className="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 xl:px-16 h-16 sm:h-20 flex items-center justify-between">
           {/* Brand Logo */}
           <Link
@@ -413,7 +413,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                   className={`relative py-2 transition-colors cursor-pointer ${
                     isActive
                       ? "text-[#C5A45B] font-semibold"
-                      : "text-[#E8D9AE]/85 hover:text-[#C5A45B]"
+                      : "text-white hover:text-[#C5A45B]"
                   }`}
                 >
                   <span>{link.name}</span>
