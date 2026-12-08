@@ -597,7 +597,7 @@ export function RitualAndQuestions({ onExploreGifts }: { onExploreGifts?: () => 
         <div className="mx-auto max-w-[1520px] w-full">
           {/* Section Header */}
           <div className="text-center mb-8">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] lg:text-[52px] xl:text-[56px] font-medium tracking-tight leading-tight text-[#1C1B18]">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#1C1B18]">
               Our Bestsellers
             </h2>
           </div>

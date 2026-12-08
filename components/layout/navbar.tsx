@@ -362,6 +362,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
   const mobileNavLinks = [
     { name: "HOME", href: "/", badge: "Sanctuary" },
     { name: "SHOP", href: "/shop", badge: "Collection" },
+    { name: "WISHLIST", href: "/wishlist", badge: "Saved" },
     { name: "CUSTOMISE", href: "/elements", badge: "Bespoke" },
     { name: "ABOUT", href: "/about", badge: "Heritage" },
     { name: "CONTACT", href: "/contact", badge: "Support" },
@@ -398,8 +399,8 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links (>= 1024px) */}
-          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8 text-[13px] xl:text-[13.5px] font-semibold uppercase tracking-wider">
+          {/* Desktop Navigation Links (>= 1024px) - Perfectly Centered */}
+          <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center space-x-7 xl:space-x-8 text-[13px] xl:text-[13.5px] font-semibold uppercase tracking-wider">
             {desktopNavLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -561,7 +562,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
               type="button"
               onClick={() => setIsWishlistOpen(true)}
               aria-label={`View wishlist with ${wishlistCount} items`}
-              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
+              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] hidden lg:flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
             >
               <Heart
                 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.75] ${

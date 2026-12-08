@@ -470,8 +470,8 @@ export function GiftingGallery() {
       <div className="mx-auto max-w-[1700px] w-full">
         {/* Section Header */}
         <div className="text-center max-w-5xl mx-auto mb-4 sm:mb-6 px-4">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-tight text-[#E8D9AE]">
-            Artisanal Luxury Hampers &amp; Gift Suites
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#E8D9AE]">
+            Sacred Gifting Suites
           </h2>
         </div>
 
@@ -691,7 +691,7 @@ export function GiftingGallery() {
 
                         {/* Hover Details Overlay pinned at the bottom end of the image - only shown on front center card */}
                         <div
-                          className={`absolute bottom-0 inset-x-0 z-30 pt-4 pb-2.5 px-3 sm:px-3.5 transition-all duration-300 ${
+                          className={`absolute bottom-0 inset-x-0 z-30 bg-gradient-to-t from-black/85 via-black/55 to-transparent pt-8 pb-3 px-3 sm:px-3.5 transition-all duration-300 ${
                             isCenter
                               ? "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 max-sm:opacity-100 max-sm:translate-y-0 pointer-events-auto"
                               : "opacity-0 pointer-events-none translate-y-2"
