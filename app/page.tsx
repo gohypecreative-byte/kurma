@@ -10,6 +10,7 @@ import { ProductShowcase } from "@/components/home/product-showcase";
 import { UnboxingExperience } from "@/components/home/unboxing-experience";
 import { TrustStats } from "@/components/home/trust-stats";
 import { ReviewsSection } from "@/components/home/reviews-section";
+import { ScrollShowcase } from "@/components/home/scroll-showcase";
 import { Footer } from "@/components/layout/footer";
 import { CartDrawer, CartItem } from "@/components/cart/cart-drawer";
 import { ProductCustomizerModal } from "@/components/product/product-customizer-modal";
@@ -38,7 +39,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full flex flex-col bg-[#092B20] text-[#E8D9AE] selection:bg-[#C5A45B] selection:text-[#092B20]">
+    <div className="min-h-screen w-full max-w-full flex flex-col bg-[#092B20] text-[#E8D9AE] font-serif selection:bg-[#C5A45B] selection:text-[#092B20]">
       <ScrollProgress />
       {/* E-Commerce Header with Cart Drawer Trigger */}
       <Navbar
@@ -59,7 +60,7 @@ export default function Home() {
           {/* Overlapping Content Stack - Smoothly slides up and completely covers hero, then normal scroll continues */}
           <div
             id="home-content-stack"
-            className="relative z-10 bg-[#FAF7F2] border-t border-[#28513B]/40 space-y-6 sm:space-y-10"
+            className="relative z-10 bg-transparent border-t border-[#28513B]/40"
           >
             {/* Promo Banner Carousel Section */}
 
@@ -83,11 +84,14 @@ export default function Home() {
               <RitualAndQuestions onExploreGifts={scrollToCatalog} />
             </div>
 
+            {/* Scroll-Triggered Rising Products Showcase (Above Testimonials) */}
+            <ScrollShowcase />
+
             {/* 3D Autoplay Carousel Review Section */}
             <ReviewsSection onExploreProducts={scrollToCatalog} />
 
             {/* Everything You Need to Know About Kurma FAQ Section */}
-            <div className="relative z-10 bg-[#FAF7F2]">
+            <div className="relative z-10 bg-white">
               <KurmaFAQSection />
             </div>
           </div>

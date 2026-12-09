@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Plus, Check, Heart } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
@@ -212,6 +214,7 @@ export function GiftingGallery() {
 
   // 3D Coverflow active index & drag state
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -243,23 +246,14 @@ export function GiftingGallery() {
 
   // Navigation handlers
   const goToNext = useCallback(() => {
+    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % HAMPER_ITEMS.length);
   }, []);
 
   const goToPrev = useCallback(() => {
+    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + HAMPER_ITEMS.length) % HAMPER_ITEMS.length);
   }, []);
-
-  // Auto-advance horizontally through hamper creations smoothly every 3 seconds (pauses on hover or drag)
-  useEffect(() => {
-    if (isDragging || isHovered) return;
-
-    const interval = setInterval(() => {
-      goToNext();
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, [isDragging, isHovered, goToNext]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -300,7 +294,7 @@ export function GiftingGallery() {
       lastWheelDirectionRef.current = currentDirection;
 
       const timeSinceLastStep = now - lastWheelStepTimeRef.current;
-      if (timeSinceLastStep < 420) return;
+      if (timeSinceLastStep < 900) return;
 
       wheelDeltaAccumulator.current += delta;
       const THRESHOLD = 18;
@@ -465,7 +459,8 @@ export function GiftingGallery() {
     <section
       ref={sectionRef}
       id="gifting-gallery"
-      className="py-8 sm:py-10 px-2 sm:px-6 md:px-8 text-[#E8D9AE] w-full overflow-hidden"
+      className="mt-14 sm:mt-20 py-8 sm:py-10 px-2 sm:px-6 md:px-8 text-[#E8D9AE] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
     >
       <div className="mx-auto max-w-[1700px] w-full">
         {/* Section Header */}
@@ -474,268 +469,136 @@ export function GiftingGallery() {
             Sacred Gifting Suites
           </h2>
         </div>
-
-        {/* 3D Coverflow Carousel Stage */}
-        <div className="relative group/gallery w-full">
-          {/* Floating Left Navigation Arrow */}
-          <button
-            type="button"
-            onClick={goToPrev}
-            aria-label="Previous hamper"
-            className="absolute left-2 sm:left-4 lg:left-8 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-[#092B20]/90 hover:bg-[#28513B] text-[#E8D9AE] hover:text-[#C5A45B] border border-[#28513B] hover:border-[#C5A45B] flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-xs hover:scale-105 active:scale-95 shadow-md"
-          >
-            <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
-          </button>
-
-          {/* Floating Right Navigation Arrow */}
-          <button
-            type="button"
-            onClick={goToNext}
-            aria-label="Next hamper"
-            className="absolute right-2 sm:right-4 lg:right-8 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-[#092B20]/90 hover:bg-[#28513B] text-[#E8D9AE] hover:text-[#C5A45B] border border-[#28513B] hover:border-[#C5A45B] flex items-center justify-center transition-all duration-200 cursor-pointer backdrop-blur-xs hover:scale-105 active:scale-95 shadow-md"
-          >
-            <ChevronRight className="w-5 h-5 stroke-[2.2]" />
-          </button>
-
-          {/* 3D Perspective Stage Container */}
-          <div
-            ref={stageRef}
-            className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing py-1 sm:py-2 touch-pan-y"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onMouseDown={handleMouseDown}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchEnd}
-            style={{
-              perspective: isMobile ? "900px" : "1250px",
-              perspectiveOrigin: "center 48%",
-              userSelect: "none",
-              WebkitUserSelect: "none",
-            }}
-          >
-            {/* Stage Track Holding All 3D Cards */}
-            <div
-              className="relative w-full h-[385px] xs:h-[400px] sm:h-[430px] md:h-[465px] lg:h-[480px] flex items-center justify-center"
-              style={{ transformStyle: "preserve-3d" }}
-            >
-              {HAMPER_ITEMS.map((hamper, idx) => {
-                const N = HAMPER_ITEMS.length;
-                let rawDiff = idx - activeIndex;
-                let diff = ((rawDiff % N) + N) % N;
-                if (diff > N / 2) diff -= N;
-
-                const currentOffset = diff + (spacing > 0 ? dragOffset / spacing : 0);
-                const absOffset = Math.abs(currentOffset);
-                const sign = Math.sign(currentOffset);
-
-                const isVisible = absOffset <= 3.2;
-                if (!isVisible) return null;
-
-                const translateX = currentOffset * (spacing * 0.92);
-                const translateZ = 60 - Math.min(absOffset, 3) * 110;
-
-                let rotateY = 0;
-                if (absOffset > 0.001) {
-                  rotateY = -sign * Math.min(38 + (absOffset - 1) * 7, 46);
-                }
-
-                const scale = Math.max(0.68, 1.02 - absOffset * 0.13);
-
-                let opacity = 1;
-                if (absOffset <= 1) {
-                  opacity = 1 - absOffset * 0.22;
-                } else if (absOffset <= 2) {
-                  opacity = 0.78 - (absOffset - 1) * 0.36;
-                } else if (absOffset <= 3) {
-                  opacity = Math.max(0, 0.42 - (absOffset - 2) * 0.42);
-                } else {
-                  opacity = 0;
-                }
-
-                const zIndex = Math.round(40 - Math.min(absOffset, 4) * 10);
-                const isCenter = Math.abs(currentOffset) < 0.48;
-
-                const galleryList = [hamper.image];
-                const activeImgIdx = cardImgIdx[hamper.id] || 0;
-                const currentDisplayImg = galleryList[activeImgIdx] || hamper.image;
-
-                const isWishlisted = isInWishlist(hamper.id) || (hamper.skuId ? isInWishlist(hamper.skuId) : false);
-
+        {/* Horizontal Slide-In Showcase Stage (ppphantom.com style) */}
+        <div className="relative w-full max-w-4xl mx-auto">
+          {/* Main Centered Product Slide */}
+          <div className="relative mx-auto w-[280px] sm:w-[340px] md:w-[380px] aspect-[3/4]">
+            <AnimatePresence mode="popLayout" custom={direction}>
+              {(() => {
+                const activeHamper = HAMPER_ITEMS[activeIndex] || HAMPER_ITEMS[0];
+                const isWishlisted =
+                  isInWishlist(activeHamper.id) ||
+                  (activeHamper.skuId ? isInWishlist(activeHamper.skuId) : false);
                 return (
-                  <div
-                    key={hamper.id}
-                    onClick={() => handleCardClick(idx)}
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
-                    style={{
-                      width: `${cardWidth}px`,
-                      transform: `translate3d(calc(-50% + ${translateX}px), -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-                      opacity,
-                      zIndex,
-                      transformOrigin: "center center",
-                      transformStyle: "preserve-3d",
-                      transition: isDragging
-                        ? "transform 0.04s ease-out, opacity 0.04s ease-out"
-                        : "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
-                      pointerEvents: isVisible ? "auto" : "none",
+                  <motion.div
+                    key={activeHamper.id}
+                    custom={direction}
+                    variants={{
+                      enter: (dir: number) => ({
+                        x: dir > 0 ? "60vw" : "-60vw",
+                        opacity: 0,
+                      }),
+                      center: {
+                        x: 0,
+                        opacity: 1,
+                      },
+                      exit: (dir: number) => ({
+                        x: dir > 0 ? "-60vw" : "60vw",
+                        opacity: 0,
+                      }),
                     }}
-                    className="absolute left-1/2 top-1/2 flex flex-col justify-between group select-none will-change-transform cursor-pointer"
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                    className="group absolute inset-0 w-full h-full overflow-hidden rounded-2xl bg-[#E3E5EA] border border-stone-200/90 shadow-lg"
                   >
-                    {/* Card Container */}
-                    <div className="relative rounded-lg sm:rounded-2xl transition-all duration-300 flex flex-col w-full">
-                      {/* Portrait Product Image Canvas (Aspect 3:4) */}
-                      <div
-                        className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg sm:rounded-2xl bg-transparent border transition-all duration-300 flex items-center justify-center group/img ${isCenter
-                          ? "border-[#C5A45B]/90 shadow-xl"
-                          : "border-white/20"
-                          }`}
+                  <Link
+                    href={`/products/${activeHamper.skuId || activeHamper.id}`}
+                    className="block relative w-full h-full"
+                  >
+                    <Image
+                      src={activeHamper.image}
+                      alt={activeHamper.name}
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 640px) 280px, 380px"
+                    />
+                  </Link>
+
+                  {/* Wishlist Heart */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleToggleWishlist(e, activeHamper);
+                    }}
+                    aria-label="Toggle wishlist"
+                    className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm cursor-pointer transition-transform hover:scale-105"
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${
+                        isWishlisted
+                          ? "fill-red-500 text-red-500"
+                          : "text-stone-700"
+                      }`}
+                    />
+                  </button>
+
+                  {/* Bottom Info Overlay */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-4 pt-10 flex items-end justify-between gap-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/products/${activeHamper.skuId || activeHamper.id}`}
+                        className="text-sm sm:text-base font-semibold text-white hover:text-[#eed08e] transition-colors line-clamp-1"
                       >
-                        <Image
-                          src={currentDisplayImg}
-                          alt={hamper.name}
-                          fill
-                          draggable={false}
-                          loading={absOffset <= 1 ? "eager" : "lazy"}
-                          className={`w-full h-full object-cover object-center ${isCenter ? "group-hover:scale-105" : ""} transition-transform duration-500 select-none pointer-events-none`}
-                          sizes="(max-width: 640px) 270px, (max-width: 1024px) 305px, 335px"
-                        />
-
-                        {/* Wishlist Heart Button on Upper Right */}
-                        <button
-                          type="button"
-                          onMouseDown={(e) => {
-                            e.stopPropagation();
-                          }}
-                          onTouchStart={(e) => {
-                            e.stopPropagation();
-                          }}
-                          onClick={(e) => handleToggleWishlist(e, hamper)}
-                          title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                          className="group/btn absolute top-3 right-3 z-40 p-1 sm:p-1.5 flex items-center justify-center transition-all duration-300 active:scale-90 cursor-pointer pointer-events-auto bg-transparent border-none text-white hover:scale-110"
-                        >
-                          <Heart
-                            className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-all duration-300 stroke-white stroke-[2.2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] ${isWishlisted
-                              ? "fill-white text-white scale-110 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
-                              : "fill-transparent text-white group-hover/btn:scale-110"
-                              }`}
-                          />
-                        </button>
-
-                        {/* Side Vignette Fade Overlay for non-center cards */}
-                        {!isCenter && (
-                          <div
-                            className="absolute inset-0 bg-black/30 pointer-events-none transition-opacity duration-300"
-                            style={{ opacity: Math.min(0.6, absOffset * 0.3) }}
-                          />
-                        )}
-
-                        {/* In-Card Slide Indicator Dots */}
-                        {galleryList.length > 1 && (
-                          <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 z-10 pointer-events-auto">
-                            {galleryList.map((_, i) => (
-                              <button
-                                key={i}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setCardImgIdx((prev) => ({ ...prev, [hamper.id]: i }));
-                                }}
-                                aria-label={`Show image ${i + 1}`}
-                                className={`transition-all duration-300 rounded-full cursor-pointer shadow-xs ${i === activeImgIdx
-                                  ? "w-2.5 h-1.5 bg-[#C5A45B] shadow-md"
-                                  : "w-1.5 h-1.5 bg-[#28513B] hover:bg-[#28513B]/80"
-                                  }`}
-                              />
-                            ))}
-                          </div>
-                        )}
-
-                        {/* In-Card Left/Right Chevrons for Center Card on Hover */}
-                        {isCenter && galleryList.length > 1 && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setCardImgIdx((prev) => ({
-                                  ...prev,
-                                  [hamper.id]: (activeImgIdx - 1 + galleryList.length) % galleryList.length,
-                                }));
-                              }}
-                              title="Previous image"
-                              aria-label="Previous image"
-                              className="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 backdrop-blur-xs z-20 cursor-pointer shadow-md"
-                            >
-                              <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setCardImgIdx((prev) => ({
-                                  ...prev,
-                                  [hamper.id]: (activeImgIdx + 1) % galleryList.length,
-                                }));
-                              }}
-                              title="Next image"
-                              aria-label="Next image"
-                              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 backdrop-blur-xs z-20 cursor-pointer shadow-md"
-                            >
-                              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" />
-                            </button>
-                          </>
-                        )}
-
-                        {/* Hover Details Overlay pinned at the bottom end of the image - only shown on front center card */}
-                        <div
-                          className={`absolute bottom-0 inset-x-0 z-30 bg-gradient-to-t from-black/85 via-black/55 to-transparent pt-8 pb-3 px-3 sm:px-3.5 transition-all duration-300 ${
-                            isCenter
-                              ? "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 max-sm:opacity-100 max-sm:translate-y-0 pointer-events-auto"
-                              : "opacity-0 pointer-events-none translate-y-2"
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
-                            <div className="space-y-0.5 sm:space-y-1 min-w-0 flex-1">
-                              <h3 className="font-serif text-xs sm:text-[13.5px] font-medium text-white transition-colors truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                                {hamper.name}
-                              </h3>
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-xs sm:text-[12.5px] font-medium text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                                  RS. {hamper.price.toLocaleString("en-IN")}
-                                </span>
-                                {hamper.originalPrice && (
-                                  <span className="text-[10px] sm:text-[11px] text-white/70 line-through drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
-                                    {hamper.originalPrice}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Add to Cart Quick Icon (+ icon) */}
-                            <button
-                              type="button"
-                              onClick={(e) => handleAddToCart(e, hamper)}
-                              aria-label={`Add ${hamper.name} to cart`}
-                              className="p-1 text-white hover:text-white/80 transition-transform hover:scale-110 cursor-pointer shrink-0 mt-0.5 active:scale-95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
-                              title="Add to Cart"
-                            >
-                              {addedIds[hamper.id] ? (
-                                <Check className="w-4 h-4 text-white stroke-[2.5]" />
-                              ) : (
-                                <Plus className="w-4 h-4 text-white stroke-[2.2]" />
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                        {activeHamper.name}
+                      </Link>
+                      <p className="text-xs sm:text-sm font-bold text-[#eed08e] mt-0.5">
+                        {activeHamper.priceDisplay}
+                      </p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAddToCart(e, activeHamper);
+                      }}
+                      className="w-8 h-8 rounded-full bg-white/20 hover:bg-[#092B20] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      title="Add to Cart"
+                    >
+                      {addedIds[activeHamper.id] ? (
+                        <Check className="w-4 h-4 stroke-[2.5]" />
+                      ) : (
+                        <Plus className="w-4 h-4 stroke-[2.2]" />
+                      )}
+                    </button>
                   </div>
+                  </motion.div>
                 );
-              })}
-            </div>
+              })()}
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom Small Thumbnail Strip (ppphantom.com style) */}
+          <div className="mt-6 flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap px-2">
+            {HAMPER_ITEMS.map((hamper, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={hamper.id}
+                  type="button"
+                  onClick={() => {
+                    setDirection(idx >= activeIndex ? 1 : -1);
+                    setActiveIndex(idx);
+                  }}
+                  aria-label={`View ${hamper.name}`}
+                  className={`relative w-11 h-11 sm:w-13 sm:h-13 rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer bg-[#E3E5EA] ${
+                    isSelected
+                      ? "opacity-100 border-[#092B20] ring-2 ring-[#092B20]/30 scale-105"
+                      : "opacity-45 hover:opacity-85 border-stone-200"
+                  }`}
+                >
+                  <Image
+                    src={hamper.image}
+                    alt={hamper.name}
+                    fill
+                    className="object-cover object-center"
+                    sizes="52px"
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

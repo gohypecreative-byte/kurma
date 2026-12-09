@@ -417,3 +417,204 @@ html,
 body {
   font-family: "Times New Roman", Times, serif !important;
 }
+
+/* Fan Deck Card Styles */
+.fd {
+  --fd-bg: #FAF7F2;
+  --fd-card: #FFFFFF;
+  --fd-ink: #1C1B18;
+  --fd-muted: #6B665C;
+  --fd-border: rgba(28, 27, 24, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  user-select: none;
+}
+
+.fd--night {
+  --fd-bg: #092B20;
+  --fd-card: #123D2D;
+  --fd-ink: #FAF7F2;
+  --fd-muted: #E8D9AE;
+  --fd-border: rgba(232, 217, 174, 0.2);
+}
+
+.fd__hand {
+  position: relative;
+  width: min(270px, 78vw);
+  height: 460px;
+  perspective: 1200px;
+  touch-action: pan-y;
+}
+
+.fd__card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  background: var(--fd-card);
+  color: var(--fd-ink);
+  border: 1px solid var(--fd-border);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  transform-origin: 50% 88%;
+  transform: translate3d(
+      calc(var(--i, 0) * -6px),
+      calc(var(--i, 0) * 3px),
+      calc(var(--i, 0) * -12px)
+    )
+    rotate(var(--r, 0deg));
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.fd[data-open] .fd__card {
+  transform: translate3d(
+      calc(var(--f, 0) * -220px),
+      calc(abs(var(--f, 0)) * 28px),
+      calc(var(--i, 0) * -10px)
+    )
+    rotate(calc(var(--f, 0) * -24deg));
+}
+
+.fd__card[data-over] {
+  transform: translate3d(
+      calc(var(--f, 0) * -220px),
+      calc(abs(var(--f, 0)) * 28px - 22px),
+      24px
+    )
+    rotate(calc(var(--f, 0) * -20deg))
+    scale(1.03) !important;
+  box-shadow: 0 22px 40px -12px rgba(0, 0, 0, 0.24);
+}
+
+.fd__card[data-lift] {
+  transform: translate3d(0, -48px, 40px) rotate(0deg) scale(1.04) !important;
+  box-shadow: 0 28px 48px -12px rgba(0, 0, 0, 0.28);
+}
+
+.fd__art {
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  background: #E3E5EA;
+  border-bottom: 1px solid var(--fd-border);
+  flex-shrink: 0;
+}
+
+.fd__art img,
+.fd__art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.fd__body {
+  padding: 0.95rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.fd__meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tint, #092B20);
+}
+
+.fd__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fd-ink);
+}
+
+.fd__blurb {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--fd-muted);
+  margin-top: 0.15rem;
+}
+
+.fd__ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--fd-border);
+  background: var(--fd-card);
+  color: var(--fd-ink);
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.fd__ctl button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--fd-border);
+  background: transparent;
+  color: var(--fd-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fd__ctl button:hover {
+  background: #092B20;
+  color: #FFFFFF;
+}
+
+/* Habit FAQ Scroller Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-horizontal-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-horizontal {
+  animation: scroll-horizontal var(--scroll-duration, 40s) linear infinite;
+}
+
+.animate-scroll-horizontal-reverse {
+  animation: scroll-horizontal-reverse var(--scroll-duration, 40s) linear infinite;
+}

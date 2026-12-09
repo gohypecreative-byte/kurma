@@ -702,189 +702,70 @@ const FAQ_ITEMS = [
   },
 ];
 
-const KURMA_FAQ_CATEGORIES = [
-  {
-    id: "craft",
-    label: "CRAFT & PURITY",
-    items: [
-      {
-        question: "What makes Kurma incense 100% charcoal-free?",
-        answer:
-          "Every Kurma stick is hand-rolled in Mysore using pure botanical resins, sacred wood powders, and natural essential oils—with zero charcoal, zero synthetic binders, and zero toxic black smoke.",
-      },
-      {
-        question: "How long does each incense stick burn?",
-        answer:
-          "Each handcrafted stick burns slowly and evenly for 55 to 65 minutes, filling your space with a clean, lingering aroma.",
-      },
-      {
-        question: "Are Kurma fragrances safe for daily indoor rituals?",
-        answer:
-          "Yes. Because our sticks are 100% charcoal-free and crafted from natural temple flora and resins, they are gentle for daily meditation, yoga, and indoor living.",
-      },
-      {
-        question: "What is the solid brass turtle burner made of?",
-        answer:
-          "Our signature Kurma turtle burner is solid cast brass crafted by master artisans in Moradabad, finished with an antique hand patina designed to last generations.",
-      },
-    ],
-  },
-  {
-    id: "elements",
-    label: "THE 5 ELEMENTS",
-    items: [
-      {
-        question: "What are the 5 Elements in Kurma's collection?",
-        answer:
-          "Our collection is inspired by the five sacred elements: Earth (warm & woody), Water (floral & serene), Fire (spiced amber & saffron), Air (camphor & morning dew), and Space (deep meditative resins).",
-      },
-      {
-        question: "Which element should I choose for meditation?",
-        answer:
-          "Space and Earth are our most popular blends for deep meditation and grounding, while Air is ideal for morning clarity and fresh energy.",
-      },
-      {
-        question: "How many sticks come in each element box?",
-        answer:
-          "Each individual element box contains 27 handcrafted luxury incense sticks.",
-      },
-    ],
-  },
-  {
-    id: "gifting",
-    label: "GIFTING & CUSTOM",
-    items: [
-      {
-        question: "Can I customize a Kurma gift box for weddings or corporate events?",
-        answer:
-          "Yes. You can customize our keepsake trunks and marble boxes with custom monogram engraving, curated element selections, and personalized greeting cards.",
-      },
-      {
-        question: "What is included in the Elements in Harmony Keepsake Suite?",
-        answer:
-          "The complete suite includes all 5 element incense boxes, the solid cast brass Kurma turtle burner, the 5 Elements medallion, and a luxury keepsake box.",
-      },
-    ],
-  },
-  {
-    id: "orders",
-    label: "ORDERS & CARE",
-    items: [
-      {
-        question: "How should I store my Kurma incense sticks?",
-        answer:
-          "Keep your incense sticks inside their original Kurma box in a cool, dry place away from direct sunlight to preserve the natural essential oils.",
-      },
-      {
-        question: "Do you offer shipping across India?",
-        answer:
-          "Yes, we ship pan-India with protective eco-friendly packaging so your keepsake boxes and brassware arrive in pristine condition.",
-      },
-    ],
-  },
-];
+import FaqSection, { type FaqSectionData } from "@/components/ui/habit-faq-scroller";
 
 export function KurmaFAQSection() {
-  const [activeCategory, setActiveCategory] = useState<string>("craft");
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const currentCategory =
-    KURMA_FAQ_CATEGORIES.find((c) => c.id === activeCategory) || KURMA_FAQ_CATEGORIES[0];
-
-  const handleCategoryChange = (catId: string) => {
-    setActiveCategory(catId);
-    setOpenIndex(null);
-  };
-
-  const handleToggle = (idx: number) => {
-    setOpenIndex((prev) => (prev === idx ? null : idx));
+  const faqData: FaqSectionData = {
+    mainTitle: "Frequently Asked Questions",
+    mainSubtitle:
+      "Everything you need to know about Kurma's 100% charcoal-free incense, brassware, and bespoke gifting.",
+    rows: [
+      {
+        id: "row1",
+        speed: "55s",
+        direction: "left",
+        faqItems: [
+          {
+            id: "q1",
+            question: "What makes Kurma incense 100% charcoal-free?",
+            answer:
+              "Every Kurma stick is hand-rolled in Mysore using pure botanical resins, sacred wood powders, and natural essential oils—with zero charcoal or toxic black smoke.",
+          },
+          {
+            id: "q2",
+            question: "How long does each incense stick burn?",
+            answer:
+              "Each handcrafted stick burns slowly and evenly for 55 to 65 minutes, filling your space with a clean, lingering aroma.",
+          },
+          {
+            id: "q3",
+            question: "Are Kurma fragrances safe for daily indoor rituals?",
+            answer:
+              "Yes. Crafted from natural temple flora and resins, they are gentle for daily meditation, yoga, and indoor living.",
+          },
+        ],
+      },
+      {
+        id: "row2",
+        speed: "45s",
+        direction: "right",
+        faqItems: [
+          {
+            id: "q4",
+            question: "What are the 5 Elements in Kurma's collection?",
+            answer:
+              "Inspired by the five sacred elements: Earth (woody), Water (floral), Fire (spiced amber), Air (camphor & dew), and Space (meditative resins).",
+          },
+          {
+            id: "q5",
+            question: "What is the solid brass turtle burner made of?",
+            answer:
+              "Our signature Kurma turtle burner is solid cast brass crafted by master artisans in Moradabad with an antique hand patina.",
+          },
+          {
+            id: "q6",
+            question: "Can I customize a Kurma gift box for events?",
+            answer:
+              "Yes. You can customize our keepsake trunks and marble boxes with custom monogram engraving and curated element selections.",
+          },
+        ],
+      },
+    ],
   };
 
   return (
-    <section
-      id="faq"
-      className="bg-[#FAF7F2] py-16 sm:py-24 px-4 sm:px-6 md:px-12 border-t border-[#EAE3D5] overflow-hidden"
-    >
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Heading & Subtitle */}
-          <div className="lg:col-span-4">
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1C1B18]">
-              FAQs
-            </h2>
-            <p className="text-sm sm:text-base text-stone-500 mt-3 max-w-xs leading-relaxed">
-              Here are the most common questions before getting started with Kurma.
-            </p>
-          </div>
-
-          {/* Right Column: Category Tabs + Clean Divider Accordion */}
-          <div className="lg:col-span-8">
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
-              {KURMA_FAQ_CATEGORIES.map((cat) => {
-                const isActive = cat.id === activeCategory;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat.id)}
-                    className={`px-4 py-2 rounded-md text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer border ${
-                      isActive
-                        ? "bg-[#ECEAE4] text-[#1C1B18] border-stone-300 shadow-2xs"
-                        : "bg-transparent text-stone-500 border-stone-200/80 hover:text-[#1C1B18] hover:border-stone-300"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Accordion List */}
-            <div className="border-t border-stone-200/80">
-              {currentCategory.items.map((faq, idx) => {
-                const isOpen = openIndex === idx;
-
-                return (
-                  <div
-                    key={`${activeCategory}-${idx}`}
-                    className="border-b border-stone-200/80"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleToggle(idx)}
-                      className="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer select-none group"
-                    >
-                      <span className="text-base sm:text-lg font-medium text-[#1C1B18] group-hover:text-[#092B20] transition-colors pr-4">
-                        {faq.question}
-                      </span>
-                      <span className="text-stone-400 group-hover:text-[#1C1B18] text-xl font-light shrink-0 transition-colors">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25, ease: "easeInOut" }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-5 text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="faq" className="w-full overflow-hidden">
+      <FaqSection data={faqData} />
     </section>
   );
 }

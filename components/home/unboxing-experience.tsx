@@ -816,7 +816,7 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
       {/* ================= MOBILE RESPONSIVE VIEW (HORIZONTAL AUTO & SIDE SCROLL) ================= */}
       <section
         id="elements-collection-mobile"
-        className="block md:hidden bg-[#E4DCD0] text-[#1C1B18] select-none py-8 border-t border-[#DDD4C6] overflow-hidden"
+        className="block md:hidden bg-[#FAF7F2] text-[#1C1B18] select-none py-8 border-t border-[#EAE3D5] overflow-hidden"
       >
         <div className="w-full">
           {/* Section Header */}
@@ -1005,16 +1005,8 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
       <section
         ref={sectionRef}
         id="unboxing-ritual"
-        className="hidden md:flex relative z-30 w-full h-[100dvh] min-h-[560px] bg-[#E4DCD0] text-[#1C1B18] select-none flex-col justify-between border-t border-[#DDD4C6] overflow-hidden"
+        className="hidden md:flex relative z-30 w-full h-[100dvh] min-h-[560px] bg-[#FAF7F2] text-[#1C1B18] select-none flex-col justify-between border-t border-[#EAE3D5] overflow-hidden"
       >
-        {/* Ambient Luxury Lighting Backdrop (Clean Warm Studio Vignette) */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 48%, #EAE2D6 0%, #E4DCD0 65%, #DDD4C6 100%)",
-          }}
-        />
 
         {/* Golden Aura Glow (Illuminates the opened chest and emerging products) */}
         <div

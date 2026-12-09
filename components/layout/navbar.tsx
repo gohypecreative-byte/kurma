@@ -400,7 +400,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation Links (>= 1024px) - Perfectly Centered */}
-          <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center space-x-7 xl:space-x-8 text-[13px] xl:text-[13.5px] font-semibold uppercase tracking-wider">
+          <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center space-x-7 xl:space-x-8 text-[15px] xl:text-[16px] font-semibold uppercase tracking-wider">
             {desktopNavLinks.map((link) => {
               const isActive =
                 link.href === "/"

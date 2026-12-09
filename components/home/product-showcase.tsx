@@ -166,7 +166,7 @@ export function ProductCardItem({
       {/* Modern Image Canvas */}
       <div
         className={`relative w-full ${containerAspect || "aspect-[3/4]"} overflow-hidden rounded-sm sm:rounded-md flex items-center justify-center ${
-          cardBg || (isDark ? "bg-[#092B20] border border-[#28513B]/50 shadow-md" : "bg-[#FAF7F2] border border-[#DDD3C2] shadow-sm hover:shadow-md transition-shadow")
+          cardBg || (isDark ? "bg-[#E3E5EA] border border-[#28513B]/50 shadow-md" : "bg-[#E3E5EA] border border-[#DDD3C2] shadow-sm hover:shadow-md transition-shadow")
         }`}
       >
         <Image
@@ -398,7 +398,7 @@ export function ProductShowcase({
       {/* SECTION 1: Our Four Initial Products */}
       <section
         id="our-initial-products"
-        className="w-full bg-[#123D2D] py-8 sm:py-12 lg:py-16 text-[#E8D9AE] border-t border-b border-[#28513B]/40 flex flex-col justify-center overflow-hidden"
+        className="w-full bg-[#FAF7F2] py-8 sm:py-12 lg:py-16 text-[#1C1B18] border-t border-b border-[#EAE3D5] flex flex-col justify-center overflow-hidden"
       >
         <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 space-y-4 sm:space-y-6">
           {/* Section Header */}
@@ -406,7 +406,7 @@ export function ProductShowcase({
             <AnimatedWords
               text="Our Four Initial Products"
               as="h2"
-              className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#E8D9AE] justify-center"
+              className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#1C1B18] justify-center"
             />
           </div>
 

@@ -185,7 +185,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#123D2D] hover:bg-[#092B20] text-[#E8D9AE] hover:text-[#FFE7A8] flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#1C1B18] hover:text-[#E1306C] flex items-center justify-center transition-all cursor-pointer active:scale-95"
               >
                 <InstagramIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </a>
@@ -194,7 +194,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#123D2D] hover:bg-[#092B20] text-[#E8D9AE] hover:text-[#FFE7A8] flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#1C1B18] hover:text-[#1877F2] flex items-center justify-center transition-all cursor-pointer active:scale-95"
               >
                 <FacebookIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </a>
