@@ -821,12 +821,9 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
         <div className="w-full">
           {/* Section Header */}
           <div className="text-center px-4 mb-4">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#1C1B18]">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#1C1B18]">
               The 5 Elements Collection
             </h2>
-            <p className="text-xs text-stone-600 mt-1">
-              Handcrafted 100% Charcoal-Free Elemental Incense Suites
-            </p>
           </div>
 
           {/* Carousel Viewport Wrapper with side padding & clipping */}
@@ -1032,7 +1029,7 @@ export function UnboxingExperience({ onAddToCart }: UnboxingExperienceProps) {
           ref={titleRef}
           className="absolute top-0 inset-x-0 z-40 pt-16 min-[380px]:pt-18 sm:pt-20 lg:pt-24 px-3 sm:px-6 max-w-4xl mx-auto text-center pointer-events-none"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#1C1B18]">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#1C1B18]">
             The 5 Elements Collection
           </h2>
         </div>

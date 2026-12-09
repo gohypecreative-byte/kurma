@@ -465,12 +465,12 @@ export function GiftingGallery() {
     <section
       ref={sectionRef}
       id="gifting-gallery"
-      className="bg-[#123D2D] py-8 sm:py-10 px-2 sm:px-6 md:px-8 border-t border-b border-[#28513B]/40 text-[#E8D9AE] w-full overflow-hidden"
+      className="py-8 sm:py-10 px-2 sm:px-6 md:px-8 text-[#E8D9AE] w-full overflow-hidden"
     >
       <div className="mx-auto max-w-[1700px] w-full">
         {/* Section Header */}
         <div className="text-center max-w-5xl mx-auto mb-4 sm:mb-6 px-4">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#E8D9AE]">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-black">
             Sacred Gifting Suites
           </h2>
         </div>
@@ -587,7 +587,7 @@ export function GiftingGallery() {
                     <div className="relative rounded-lg sm:rounded-2xl transition-all duration-300 flex flex-col w-full">
                       {/* Portrait Product Image Canvas (Aspect 3:4) */}
                       <div
-                        className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg sm:rounded-2xl bg-[#092B20] border transition-all duration-300 flex items-center justify-center group/img ${isCenter
+                        className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg sm:rounded-2xl bg-transparent border transition-all duration-300 flex items-center justify-center group/img ${isCenter
                           ? "border-[#C5A45B]/90 shadow-xl"
                           : "border-white/20"
                           }`}

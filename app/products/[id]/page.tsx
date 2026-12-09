@@ -159,7 +159,7 @@ export default function ProductDetailPage() {
   } = useCart();
   const [localStockWarning, setLocalStockWarning] = useState<string | null>(null);
 
-  const { getProduct } = useProducts();
+  const { getProduct, products } = useProducts();
 
   // Load product definition with live DB synchronization
   const product: ProductSKU = useMemo(() => {
@@ -482,7 +482,9 @@ export default function ProductDetailPage() {
     };
     try {
       localStorage.setItem("kurma_buy_now_item", JSON.stringify(buyNowItem));
-    } catch {}
+    } catch {
+
+    }
     router.push(`/checkout?productId=${encodeURIComponent(product.id)}&quantity=${quantity}`);
   };
 
@@ -624,9 +626,9 @@ export default function ProductDetailPage() {
           /* MAIN TWO-COLUMN PRODUCT DETAIL & CUSTOMIZATION STAGE (Balanced 6-Col / 6-Col Grid) */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-start w-full">
             {/* LEFT COLUMN: Luxury Studio Gallery with Interactive Canvas & Heritage Guarantee */}
-            <div className="lg:col-span-5 xl:col-span-5 space-y-3 sm:space-y-4 lg:sticky lg:top-24 min-w-0 max-w-[480px] sm:max-w-[520px] lg:max-w-none mx-auto w-full">
+            <div className="lg:col-span-5 xl:col-span-5 space-y-3 sm:space-y-4 lg:sticky lg:top-24 min-w-0 max-w-[380px] sm:max-w-[420px] lg:max-w-[420px] mx-auto w-full">
               {/* Main Hero Showcase Canvas */}
-              <div className="relative w-full aspect-[3/4] max-h-[560px] sm:max-h-[640px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-stone-200/90 shadow-xs flex items-center justify-center p-0 group select-none">
+              <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-stone-200/90 shadow-xs group select-none">
                 {/* Visual Perspective Badge (Top-Left) */}
                 {!hidePromotionalElements && (
                   <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10">
@@ -647,17 +649,14 @@ export default function ProductDetailPage() {
                 )}
 
                 {/* Main Centered Product Image */}
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+                <div className="relative w-full overflow-hidden">
                   <Image
                     src={selectedImage || galleryImages[0]?.src || product.image}
                     alt={galleryImages[activeIndex]?.title || product.name}
-                    fill
+                    width={1000}
+                    height={1200}
                     priority
-                    className={`w-full h-full ${
-                      isFragrance || selectedImage?.includes("-3d") || selectedImage?.includes("-clean")
-                        ? "object-contain p-2 sm:p-4"
-                        : "object-cover"
-                    } object-center drop-shadow-[0_8px_20px_rgba(0,0,0,0.06)] transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
+                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     sizes="(max-width: 1024px) 100vw, 700px"
                   />
                 </div>
@@ -710,11 +709,10 @@ export default function ProductDetailPage() {
                         key={img.src + idx}
                         type="button"
                         onClick={() => setSelectedImage(img.src)}
-                        className={`relative aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] border p-1 sm:p-2 transition-all duration-200 cursor-pointer flex items-center justify-center group ${
-                          isSelected
-                            ? "border-[#c0881b] ring-2 ring-[#c0881b]/35 shadow-xs bg-white"
-                            : "border-stone-200/80 hover:border-stone-400 hover:bg-white/60 shadow-2xs"
-                        }`}
+                        className={`relative aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] border p-1 sm:p-2 transition-all duration-200 cursor-pointer flex items-center justify-center group ${isSelected
+                          ? "border-[#c0881b] ring-2 ring-[#c0881b]/35 shadow-xs bg-white"
+                          : "border-stone-200/80 hover:border-stone-400 hover:bg-white/60 shadow-2xs"
+                          }`}
                         title={img.title}
                       >
                         <div className="relative w-full h-full">
@@ -735,44 +733,7 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              {/* Heritage Craftsmanship Guarantee Bar */}
-              {!isHamper && (
-                <div className="bg-[#fcfaf6] sm:bg-[#fbf6ea]/40 rounded-xl sm:rounded-2xl border border-stone-200/90 sm:border-[#eed08e]/50 p-2 sm:p-3.5 shadow-2xs grid grid-cols-3 divide-x divide-stone-200/80 sm:divide-[#eed08e]/40 text-center">
-                  <div className="px-1 sm:px-2 flex flex-col items-center justify-center text-center">
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#fbf6ea] border border-[#eed08e]/70 flex items-center justify-center mb-1 shadow-2xs">
-                      <Leaf className="w-3 h-3 sm:w-4 sm:h-4 text-[#c0881b]" />
-                    </div>
-                    <span className="text-[8.5px] sm:text-[11px] font-cinzel font-bold text-stone-900 tracking-wider uppercase leading-tight">
-                      Charcoal-Free
-                    </span>
-                    <p className="text-[7.5px] sm:text-[10px] text-stone-500 font-sans leading-tight mt-0.5">
-                      Temple Flora
-                    </p>
-                  </div>
-                  <div className="px-1 sm:px-2 flex flex-col items-center justify-center text-center">
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#fbf6ea] border border-[#eed08e]/70 flex items-center justify-center mb-1 shadow-2xs">
-                      <Droplets className="w-3 h-3 sm:w-4 sm:h-4 text-[#c0881b]" />
-                    </div>
-                    <span className="text-[8.5px] sm:text-[11px] font-cinzel font-bold text-stone-900 tracking-wider uppercase leading-tight">
-                      Mysore Guilds
-                    </span>
-                    <p className="text-[7.5px] sm:text-[10px] text-stone-500 font-sans leading-tight mt-0.5">
-                      Master Rolled
-                    </p>
-                  </div>
-                  <div className="px-1 sm:px-2 flex flex-col items-center justify-center text-center">
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#fbf6ea] border border-[#eed08e]/70 flex items-center justify-center mb-1 shadow-2xs">
-                      <ShieldCheck className="w-3 h-3 sm:w-4 sm:h-4 text-[#c0881b]" />
-                    </div>
-                    <span className="text-[8.5px] sm:text-[11px] font-cinzel font-bold text-stone-900 tracking-wider uppercase leading-tight">
-                      Solid Brass
-                    </span>
-                    <p className="text-[7.5px] sm:text-[10px] text-stone-500 font-sans leading-tight mt-0.5">
-                      Moradabad Cast
-                    </p>
-                  </div>
-                </div>
-              )}
+
             </div>
 
             {/* RIGHT COLUMN: Customization, Products to Add into the Element & Express Pay */}
@@ -833,11 +794,10 @@ export default function ProductDetailPage() {
                           type="button"
                           key={element.id}
                           onClick={() => toggleAdditionalElement(element.id)}
-                          className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
-                            isAdded
-                              ? "border-[#c0881b] bg-[#fbf6ea] shadow-xs"
-                              : "border-stone-200 bg-white hover:border-stone-300"
-                          }`}
+                          className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${isAdded
+                            ? "border-[#c0881b] bg-[#fbf6ea] shadow-xs"
+                            : "border-stone-200 bg-white hover:border-stone-300"
+                            }`}
                         >
                           <div className="relative w-9 h-11 rounded-lg overflow-hidden bg-[#FAF8F5] shrink-0 border border-stone-200 p-0.5">
                             <Image src={element.image} alt={element.name} fill className="object-contain" />
@@ -878,11 +838,10 @@ export default function ProductDetailPage() {
                           type="button"
                           key={element.id}
                           onClick={() => toggleSuiteElement(element.id)}
-                          className={`p-2 rounded-xl border text-left transition-all flex items-center gap-2 cursor-pointer ${
-                            isIncluded
-                              ? "border-[#c0881b] bg-[#fbf6ea]"
-                              : "border-stone-200 bg-stone-50 opacity-60"
-                          } ${idx === 4 ? "col-span-2 sm:col-span-1" : ""}`}
+                          className={`p-2 rounded-xl border text-left transition-all flex items-center gap-2 cursor-pointer ${isIncluded
+                            ? "border-[#c0881b] bg-[#fbf6ea]"
+                            : "border-stone-200 bg-stone-50 opacity-60"
+                            } ${idx === 4 ? "col-span-2 sm:col-span-1" : ""}`}
                         >
                           <div className="relative w-7 h-9 rounded overflow-hidden shrink-0 border border-stone-200 bg-white p-0.5">
                             <Image src={element.image} alt={element.name} fill className="object-contain" />
@@ -902,55 +861,7 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              {/* Optional Sacred Keepsake Addons */}
-              {!isMarbleBox && (
-                <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-900">
-                      Sacred Keepsakes &amp; Burners
-                    </span>
-                    {!hidePromotionalElements && (
-                      <span className="text-[10px] text-stone-400 uppercase tracking-wider font-cinzel">
-                        Optional Add-ons
-                      </span>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {ACCESSORY_ADDONS.slice(0, 2).map((addon) => {
-                      const isSelected = !!selectedAddons[addon.id];
-                      return (
-                        <button
-                          type="button"
-                          key={addon.id}
-                          onClick={() => toggleAddon(addon.id)}
-                          className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                            isSelected
-                              ? "border-[#c0881b] bg-[#fbf6ea] shadow-xs"
-                              : "border-stone-200 bg-white hover:border-stone-300"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
-                              <Image src={addon.image} alt={addon.name} fill className="object-cover" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <span className="text-xs font-semibold text-stone-900 block">
-                                {addon.name}
-                              </span>
-                              <span className="text-[10px] text-stone-500 font-sans block">
-                                {addon.id === "turtle-incense-holder" ? "Solid cast brass stand" : "Heirloom brass token"}
-                              </span>
-                            </div>
-                          </div>
-                          <span className="text-xs font-bold text-[#8b5f10] font-mono shrink-0">
-                            {isSelected ? "✓ Added" : `+${formatPrice(addon.price)}`}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+
 
               {/* Quantity Stepper matching reference layout with stock validation */}
               <div className="space-y-1.5 pt-1">
@@ -1002,45 +913,19 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              {/* Services and benefits 2x2 grid matching reference */}
-              {!isTurtleHolder && !isMarbleBox && (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-stone-900">Services and benefits</h4>
-                  <div className="rounded-2xl border border-stone-200/90 bg-stone-50/60 p-4">
-                    <div className="grid grid-cols-2 gap-y-3.5 gap-x-4 text-xs text-stone-700">
-                      <div className="flex items-center gap-2.5">
-                        <Truck className="w-4 h-4 text-stone-900 shrink-0" />
-                        <span className="font-medium text-stone-800">Fast, Free Shipping</span>
-                      </div>
-                      <div className="flex items-center gap-2.5">
-                        <ShieldCheck className="w-4 h-4 text-stone-900 shrink-0" />
-                        <span className="font-medium text-stone-800">100% Charcoal-Free</span>
-                      </div>
-                      <div className="flex items-center gap-2.5">
-                        <CreditCard className="w-4 h-4 text-stone-900 shrink-0" />
-                        <span className="font-medium text-stone-800">Lowest Price Guarantee</span>
-                      </div>
-                      <div className="flex items-center gap-2.5">
-                        <ShieldCheck className="w-4 h-4 text-stone-900 shrink-0" />
-                        <span className="font-medium text-stone-800">Mysore Artisan Crafted</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
 
-                            {/* Dual Action CTAs matching reference layout */}
+
+              {/* Dual Action CTAs matching reference layout */}
               <div className="space-y-2 pt-1">
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={handleAddToCart}
                     style={{ backgroundColor: added ? undefined : "#28513B" }}
-                    className={`w-full py-3 sm:py-3.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-98 ${
-                      added
-                        ? "bg-emerald-700 text-white"
-                        : "bg-[#28513B] hover:bg-[#1e3e2d] text-white"
-                    }`}
+                    className={`w-full py-3 sm:py-3.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-98 ${added
+                      ? "bg-emerald-700 text-white"
+                      : "bg-[#28513B] hover:bg-[#1e3e2d] text-white"
+                      }`}
                   >
                     {added ? (
                       <>
@@ -1082,7 +967,7 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion("description")}
-                    className="w-full p-4 text-left flex items-center justify-between text-xs font-bold text-stone-900 cursor-pointer hover:bg-stone-50 transition-colors"
+                    className="w-full p-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-stone-900 cursor-pointer hover:bg-stone-50 transition-colors"
                   >
                     <span>Description</span>
                     <div className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center text-xs">
@@ -1090,11 +975,11 @@ export default function ProductDetailPage() {
                     </div>
                   </button>
                   {openAccordions["description"] && (
-                    <div className="px-4 pb-4 text-xs text-stone-600 space-y-2 leading-relaxed border-t border-stone-100 pt-3">
+                    <div className="px-4 pb-5 text-sm sm:text-base text-stone-700 space-y-3 leading-relaxed border-t border-stone-100 pt-4">
                       <p>{product.description}</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                         {product.details.map((detail, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-[11px] text-stone-600">
+                          <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
                             <span className="text-[#c0881b] mt-0.5">•</span>
                             <span>{detail}</span>
                           </div>
@@ -1106,6 +991,57 @@ export default function ProductDetailPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* Suggested Products Section */}
+        {product && (
+          <section className="mt-14 sm:mt-20 pt-10 sm:pt-12 border-t border-stone-200/80">
+            <div className="mb-6 sm:mb-8 text-center">
+              <h2 className="text-xl sm:text-2xl font-cinzel font-semibold tracking-wide text-stone-900 uppercase">
+                You May Also Like
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              {(products.length > 0 ? products : PRODUCTS)
+                .filter((p) => p.id !== product.id)
+                .slice(0, 4)
+                .map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/products/${item.id}`}
+                    className="group block rounded-2xl bg-white border border-stone-200/80 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300"
+                  >
+                    <div className="relative aspect-[3/4] w-full bg-[#FAF8F5] overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      />
+                    </div>
+                    <div className="p-3 sm:p-4">
+                      <h3 className="text-xs sm:text-sm font-semibold text-stone-900 line-clamp-1 group-hover:text-[#092B20] transition-colors">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-bold text-[#092B20] mt-1">
+                        {formatPrice(item.price)}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-[#092B20] text-xs sm:text-sm font-medium text-[#092B20] hover:bg-[#092B20] hover:text-white transition-colors"
+              >
+                View All <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </section>
         )}
       </main>
 

@@ -185,7 +185,7 @@ export function ReviewsSection({ onExploreProducts }: ReviewsSectionProps) {
       <div className="w-full max-w-[1520px] mx-auto px-3 sm:px-6 md:px-10 lg:px-14">
         {/* Header Title Matching Website Theme */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 px-4">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase text-[#E8D9AE] leading-tight">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase text-[#E8D9AE] leading-tight">
             WHAT OUR CUSTOMERS SAY
           </h2>
         </div>

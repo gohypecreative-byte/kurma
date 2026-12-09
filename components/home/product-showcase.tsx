@@ -406,7 +406,7 @@ export function ProductShowcase({
             <AnimatedWords
               text="Our Four Initial Products"
               as="h2"
-              className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-[0.16em] uppercase leading-tight text-[#E8D9AE] justify-center"
+              className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#E8D9AE] justify-center"
             />
           </div>
 

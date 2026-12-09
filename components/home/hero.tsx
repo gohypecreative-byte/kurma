@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { RealisticSmoke } from "@/components/home/realistic-smoke";
 
 interface HeroProps {
   onExploreGifts?: () => void;
@@ -29,14 +28,15 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
     <section
       ref={heroRef}
       id="home"
-      className="sticky top-16 sm:top-20 z-0 w-full h-[calc(100dvh-64px)] sm:h-[calc(100vh-80px)] min-h-[500px] sm:min-h-[620px] bg-[#EDE1D1] border-b border-[#28513B]/40 overflow-hidden flex items-center text-[#092B20] transform-gpu [transform:translate3d(0,0,0)]"
+      className="relative z-0 w-full h-[380px] min-h-[360px] sm:h-[calc(100vh-80px)] sm:min-h-[620px] bg-[#EDE1D1] border-b border-[#28513B]/40 overflow-hidden flex items-end sm:items-center text-[#092B20]"
     >
       <div className="w-full h-full flex items-end sm:items-center relative">
         {/* Full-Bleed Editorial Background Banner */}
         <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
           {/* Desktop/Tablet Editorial Background Banner */}
           <Image
-            src="/images/hero/kurma-hero-banner-new.jpg"
+            src="/Banner%20image/Gemini_Generated_Image_l4daidl4daidl4da-clean.png"
+            unoptimized
             alt="Kurma 5 Elements Sacred Incense Suite & Brass Turtle Burner"
             fill
             priority
@@ -46,27 +46,18 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
 
           {/* Mobile-Only Portrait Editorial Background Banner (Clean Zero-Static-Smoke Image) */}
           <Image
-            src="/images/hero/kurma-hero-banner-mobile-v4.jpg"
+            src="/Banner%20image/mobile/Gemini_Generated_Image_6dyv3b6dyv3b6dyv-clean.png"
+            unoptimized
             alt="Kurma 5 Elements Sacred Incense Suite & Brass Turtle Burner"
             fill
             priority
-            className="block sm:hidden object-cover object-center"
+            className="block sm:hidden object-cover object-bottom"
             sizes="100vw"
           />
-
-          {/* Realistic Flowing Sandalwood Smoke Animation (Calibrated for Desktop Canvas) */}
-          <div className="hidden sm:block absolute inset-0 pointer-events-none">
-            <RealisticSmoke preset="hero" />
-          </div>
-
-          {/* Realistic Flowing Sandalwood Smoke Animation (Dynamic Real-Time Smoke for Mobile Canvas) */}
-          <div className="block sm:hidden absolute inset-0 pointer-events-none z-[5]">
-            <RealisticSmoke preset="hero-mobile" />
-          </div>
         </div>
 
         {/* Content Container (Headline, Subtitle, and Action CTAs) */}
-        <div className="relative w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 z-10 pb-28 min-[400px]:pb-32 sm:pb-16 lg:pb-20 pt-0 sm:pt-16 lg:pt-20">
+        <div className="relative w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 z-10 pt-4 sm:pt-16 lg:pt-20 pb-5 sm:pb-16 lg:pb-20">
           <div className="max-w-xl lg:max-w-[560px] xl:max-w-[640px] space-y-3.5 min-[380px]:space-y-4 sm:space-y-6">
             {/* Framer Motion Animated Headline */}
             {shouldReduceMotion ? (
@@ -87,7 +78,7 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
                     transition: { staggerChildren: 0.14, delayChildren: 0.1 },
                   },
                 }}
-                className="text-xl min-[360px]:text-2xl min-[410px]:text-[26px] sm:text-4xl md:text-[44px] lg:text-[46px] xl:text-[54px] 2xl:text-[58px] font-serif font-medium text-[#FFFDF8] sm:text-[#092B20] drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)] sm:drop-shadow-none leading-[1.2] tracking-normal"
+                className="text-lg min-[360px]:text-xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-serif font-medium text-[#FFFDF8] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] leading-[1.2] tracking-normal max-w-[340px] sm:max-w-[420px] lg:max-w-[460px]"
               >
                 <motion.span
                   variants={{
@@ -98,7 +89,7 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
                       transition: { duration: 0.85, ease: LUXURY_EASE },
                     },
                   }}
-                  className="block text-[#FFFDF8] sm:text-[#092B20]"
+                  className="block text-[#FFFDF8]"
                 >
                   Elements in Harmony
                 </motion.span>
@@ -111,37 +102,20 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
                       transition: { duration: 0.9, ease: LUXURY_EASE },
                     },
                   }}
-                  className="block font-medium text-[#FFFDF8] sm:text-[#092B20] sm:whitespace-nowrap mt-0.5 sm:mt-0"
+                  className="block font-medium text-[#FFFDF8] mt-0.5 sm:mt-0"
                 >
                   Higher Consciousness
                 </motion.span>
               </motion.h1>
             )}
 
-            {/* Framer Motion Animated Subtext */}
-            {shouldReduceMotion ? (
-              <p className="text-[10px] min-[360px]:text-[10.5px] min-[390px]:text-[11px] sm:text-sm md:text-base text-[#F5EDE0] sm:text-[#3E362D] drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:drop-shadow-none leading-relaxed max-w-xl lg:max-w-2xl font-normal sm:font-light">
-                Handcrafted 100% charcoal-free sacred incense suites, pure botanical resins,
-                <br className="hidden sm:inline" /> and solid cast brassware made for quiet living.
-              </p>
-            ) : (
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.35, ease: LUXURY_EASE }}
-                className="text-[10px] min-[360px]:text-[10.5px] min-[390px]:text-[11px] sm:text-sm md:text-base text-[#F5EDE0] sm:text-[#3E362D] drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:drop-shadow-none leading-relaxed max-w-xl lg:max-w-2xl font-normal sm:font-light"
-              >
-                Handcrafted 100% charcoal-free sacred incense suites, pure botanical resins,
-                <br className="hidden sm:inline" /> and solid cast brassware made for quiet living.
-              </motion.p>
-            )}
 
             {/* Action Button - Shop */}
             {shouldReduceMotion ? (
               <div className="pt-1 sm:pt-1">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-7 py-3 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-3.5 bg-[#092B20] hover:bg-[#28513B] text-[#E8D9AE] hover:text-white border border-[#C5A45B]/40 hover:border-[#28513B] text-[11px] min-[360px]:text-xs sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-4 py-1.5 sm:px-10 sm:py-3.5 bg-transparent hover:bg-[#092B20] active:bg-[#092B20] text-white hover:text-white active:text-white border border-white/60 hover:border-[#092B20] text-[9.5px] sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   Shop
                 </Link>
@@ -155,7 +129,7 @@ export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
               >
                 <Link
                   href="/shop"
-                  className="inline-flex items-center justify-center px-7 py-3 min-[360px]:px-8 min-[360px]:py-3 sm:px-10 sm:py-3.5 bg-[#092B20] hover:bg-[#28513B] text-[#E8D9AE] hover:text-white border border-[#C5A45B]/40 hover:border-[#28513B] text-[11px] min-[360px]:text-xs sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-4 py-1.5 sm:px-10 sm:py-3.5 bg-transparent hover:bg-[#092B20] active:bg-[#092B20] text-white hover:text-white active:text-white border border-white/60 hover:border-[#092B20] text-[9.5px] sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   Shop
                 </Link>
