@@ -6,7 +6,7 @@ import { MotionConfig } from "motion/react";
 import { RitualAndQuestions, ScrollProgress, KurmaFAQSection } from "@/components/home/experience";
 import { Navbar } from "@/components/layout/navbar";
 import { Hero } from "@/components/home/hero";
-import { ProductShowcase } from "@/components/home/product-showcase";
+import { CategoryShowcase } from "@/components/home/category-showcase";
 import { UnboxingExperience } from "@/components/home/unboxing-experience";
 import { TrustStats } from "@/components/home/trust-stats";
 import { ReviewsSection } from "@/components/home/reviews-section";
@@ -64,12 +64,9 @@ export default function Home() {
           >
             {/* Promo Banner Carousel Section */}
 
-            {/* Master Catalog & 5 Elements Spotlight */}
+            {/* Category Showcase Section (Right below Hero Banner) */}
             <div id="catalog">
-              <ProductShowcase
-                onAddToCart={addToCart}
-                onCustomizeProduct={(product) => router.push(`/elements?box=${product.id}`)}
-              />
+              <CategoryShowcase onAddToCart={addToCart} />
             </div>
 
             {/* Premium Scroll-Triggered 3D Box Unboxing Experience */}

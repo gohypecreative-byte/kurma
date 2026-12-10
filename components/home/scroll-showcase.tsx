@@ -53,7 +53,7 @@ export function ScrollShowcase() {
           className="text-center mb-10 sm:mb-12"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-[#1C1B18]">
-            Pure Sacred Incense, Crafted Smarter
+            Pure Sacred Incense Crafted Smarter
           </h2>
         </motion.div>
 
@@ -93,7 +93,7 @@ export function ScrollShowcase() {
         >
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#092B20] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-[#123D2D] transition-colors shadow-sm"
+            className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-stone-700 border border-stone-200 text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-[#123D2D] hover:text-white hover:border-[#123D2D] active:bg-[#123D2D] active:text-white transition-all shadow-sm"
           >
             Explore Collection
           </Link>

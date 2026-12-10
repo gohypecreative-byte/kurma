@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { useCurrency } from "@/lib/currency";
 
 export interface CartItem {
   id: string;
@@ -49,6 +50,7 @@ export function CartDrawer({
   stockWarning,
   onClearStockWarning,
 }: CartDrawerProps) {
+  const { region, formatAmount } = useCurrency();
   const [couponCode, setCouponCode] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [couponDiscount, setCouponDiscount] = useState<number>(0);
@@ -73,11 +75,12 @@ export function CartDrawer({
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const freeShippingThreshold = 499;
+  const freeShippingThreshold = region === "US" ? 50 : 499;
   const isFreeShipping = subtotal >= freeShippingThreshold;
 
   const discountAmount = appliedCoupon ? couponDiscount : 0;
-  const shippingFee = items.length === 0 ? 0 : (isFreeShipping || isCouponFreeShipping) ? 0 : 49;
+  const defaultShippingFee = region === "US" ? 5 : 49;
+  const shippingFee = items.length === 0 ? 0 : (isFreeShipping || isCouponFreeShipping) ? 0 : defaultShippingFee;
   const grandTotal = Math.max(0, subtotal - discountAmount + shippingFee);
 
   const handleApplyCoupon = async (e: React.FormEvent) => {
@@ -319,7 +322,7 @@ export function CartDrawer({
                         </div>
 
                         <div className="text-xs font-bold text-[#c0881b] mt-1.5">
-                          ₹{item.price}
+                          {formatAmount(item.price)}
                         </div>
 
                         {/* Quantity Stepper */}
@@ -345,7 +348,7 @@ export function CartDrawer({
                           </div>
 
                           <span className="text-xs sm:text-sm font-semibold text-stone-900 shrink-0">
-                            ₹{item.price * item.quantity}
+                            {formatAmount(item.price * item.quantity)}
                           </span>
                         </div>
                       </div>
@@ -361,13 +364,13 @@ export function CartDrawer({
                   <div className="space-y-1.5 text-xs text-stone-600 pt-0.5">
                     <div className="flex justify-between">
                       <span>Subtotal</span>
-                      <span className="font-medium text-stone-900">₹{subtotal}</span>
+                      <span className="font-medium text-stone-900">{formatAmount(subtotal)}</span>
                     </div>
 
                     {appliedCoupon && (
                       <div className="flex justify-between text-[#7A5A28]">
                         <span>Discount (10%)</span>
-                        <span className="font-semibold">-₹{discountAmount}</span>
+                        <span className="font-semibold">-{formatAmount(discountAmount)}</span>
                       </div>
                     )}
 
@@ -377,14 +380,14 @@ export function CartDrawer({
                         {isFreeShipping ? (
                           <span className="text-[#7A5A28] font-semibold">FREE</span>
                         ) : (
-                          "₹49"
+                          formatAmount(defaultShippingFee)
                         )}
                       </span>
                     </div>
 
                     <div className="flex justify-between text-sm font-bold text-stone-900 pt-2 border-t border-stone-200">
                       <span>Total Amount</span>
-                      <span className="text-[#c0881b]">₹{grandTotal}</span>
+                      <span className="text-[#c0881b]">{formatAmount(grandTotal)}</span>
                     </div>
                   </div>
 
@@ -538,7 +541,7 @@ export function CartDrawer({
                 <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs space-y-1 text-stone-700 mt-3">
                   <div className="flex justify-between font-bold text-stone-900">
                     <span>Payable Total</span>
-                    <span className="text-[#c0881b]">₹{grandTotal}</span>
+                    <span className="text-[#c0881b]">{formatAmount(grandTotal)}</span>
                   </div>
                   <div className="text-[11px] text-stone-500">
                     Includes all taxes &amp; sacred fragile-proof gift packaging.
@@ -558,7 +561,7 @@ export function CartDrawer({
                     disabled={isSubmittingOrder}
                     className="flex-1 py-3 px-3 sm:px-4 bg-[#1E1E1C] hover:bg-[#33312D] disabled:opacity-50 text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md transition-all cursor-pointer text-center"
                   >
-                    {isSubmittingOrder ? "Confirming Sacred Order..." : `Place Sacred Order (₹${grandTotal})`}
+                    {isSubmittingOrder ? "Confirming Sacred Order..." : `Place Sacred Order (${formatAmount(grandTotal)})`}
                   </button>
                 </div>
               </form>
@@ -580,7 +583,7 @@ export function CartDrawer({
                   Thank You, {shippingDetails.name}!
                 </h3>
                 <p className="text-xs text-stone-500 mt-2 max-w-xs mx-auto leading-relaxed">
-                  Your order for {totalCount} sacred item(s) worth ₹{grandTotal} has been confirmed. We are packing your pure incense with delicate care.
+                  Your order for {totalCount} sacred item(s) worth {formatAmount(grandTotal)} has been confirmed. We are packing your pure incense with delicate care.
                 </p>
               </div>
 

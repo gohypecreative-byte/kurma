@@ -12,6 +12,7 @@ import {
   PRODUCTS,
 } from "@/lib/products";
 import { useProducts } from "@/lib/products-context";
+import { useCurrency } from "@/lib/currency";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { useCart } from "@/lib/cart-context";
@@ -157,6 +158,12 @@ export default function ProductDetailPage() {
     getProductStock,
     triggerStockWarning,
   } = useCart();
+  const {
+    formatPrice: formatRegionalPrice,
+    getUnitPrice: getRegionalUnitPrice,
+    getOriginalPrice: getRegionalOriginalPrice,
+    formatAmount,
+  } = useCurrency();
   const [localStockWarning, setLocalStockWarning] = useState<string | null>(null);
 
   const { getProduct, products } = useProducts();
@@ -455,8 +462,8 @@ export default function ProductDetailPage() {
       id: createCartItemId(product.id),
       skuId: product.id,
       name: product.name,
-      price: unitPrice,
-      priceDisplay: formatPrice(unitPrice),
+      price: getRegionalUnitPrice(unitPrice, product.id, product.name),
+      priceDisplay: formatRegionalPrice(unitPrice, product.id, product.name),
       image: selectedImage || product.image,
       quantity,
       stock: productStock,
@@ -474,8 +481,8 @@ export default function ProductDetailPage() {
       id: createCartItemId(product.id),
       skuId: product.id,
       name: product.name,
-      price: unitPrice,
-      priceDisplay: formatPrice(unitPrice),
+      price: getRegionalUnitPrice(unitPrice, product.id, product.name),
+      priceDisplay: formatRegionalPrice(unitPrice, product.id, product.name),
       image: selectedImage || product.image,
       quantity,
       customizations: getReadableCustomizations(),
@@ -514,8 +521,8 @@ export default function ProductDetailPage() {
         id: createCartItemId(product.id),
         skuId: product.id,
         name: product.name,
-        price: unitPrice,
-        priceDisplay: formatPrice(unitPrice),
+        price: getRegionalUnitPrice(unitPrice, product.id, product.name),
+        priceDisplay: formatRegionalPrice(unitPrice, product.id, product.name),
         image: selectedImage || product.image,
         quantity,
         customizations: getReadableCustomizations(),
@@ -759,12 +766,15 @@ export default function ProductDetailPage() {
               <div className="space-y-0.5 pt-0.5">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-2xl sm:text-3xl font-bold font-serif text-stone-900 tracking-tight">
-                    {formatPrice(unitPrice)}
+                    {formatRegionalPrice(unitPrice, product.id, product.name)}
                   </span>
                   {product.originalPrice && product.originalPrice > unitPrice && (
                     <>
                       <span className="text-sm sm:text-base text-stone-400 line-through font-sans">
-                        {formatPrice(product.originalPrice)}
+                        {formatAmount(
+                          getRegionalOriginalPrice(product.originalPrice, product.id, product.name) ||
+                            product.originalPrice
+                        )}
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-emerald-600 font-sans">
                         {Math.round(((product.originalPrice - unitPrice) / product.originalPrice) * 100)}% off
@@ -1026,7 +1036,7 @@ export default function ProductDetailPage() {
                         {item.name}
                       </h3>
                       <p className="text-xs sm:text-sm font-bold text-[#092B20] mt-1">
-                        {formatPrice(item.price)}
+                        {formatRegionalPrice(item.price, item.id, item.name)}
                       </p>
                     </div>
                   </Link>

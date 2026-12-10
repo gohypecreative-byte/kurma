@@ -618,3 +618,12 @@ body {
 .animate-scroll-horizontal-reverse {
   animation: scroll-horizontal-reverse var(--scroll-duration, 40s) linear infinite;
 }
+
+/* Home page section titles: 32px, uppercase, tight letter spacing */
+#home-content-stack h2 {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.2 !important;
+}

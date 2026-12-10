@@ -90,12 +90,15 @@ export default function ShopPage() {
       </section>
 
       {/* Main Content Area - Luxury Dark Green Section */}
-      <main className="flex-1 w-full bg-[#123D2D] border-t border-b border-[#28513B]/40 text-[#E8D9AE] py-8 sm:py-14 lg:py-16 px-3 min-[400px]:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+      <main
+        className="relative z-10 -mt-6 rounded-t-[28px] flex-1 w-full bg-cover bg-center bg-no-repeat border-t border-b border-[#EAE3D5] text-[#1C1B18] py-10 sm:py-14 lg:py-16 px-3 min-[400px]:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
+        style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
+      >
         <div className="w-full max-w-[1520px] mx-auto space-y-10 sm:space-y-12">
           {/* UNIFIED SECTION: SHOP ALL PRODUCTS */}
           <section className="space-y-8 sm:space-y-10">
-            <div className="relative text-center border-b border-[#28513B]/40 pb-5 max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-serif text-[#E8D9AE] font-normal tracking-tight text-center">
+            <div className="relative text-center border-b border-[#EAE3D5] pb-5 max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-serif text-[#1C1B18] font-normal tracking-tight text-center">
                 Shop All Products
               </h2>
             </div>
@@ -116,7 +119,7 @@ export default function ShopPage() {
                   )}
                   cleanTitle={getCleanTitle(product)}
                   variant="minimal"
-                  theme="dark"
+                  theme="light"
                   containerAspect="aspect-[3/4]"
                   objectFit="object-cover object-center"
                   imagePadding="p-0"
@@ -140,7 +143,7 @@ export default function ShopPage() {
                   )}
                   cleanTitle={getCleanTitle(product)}
                   variant="minimal"
-                  theme="dark"
+                  theme="light"
                   containerAspect="aspect-[3/4]"
                   objectFit="object-cover object-center"
                   imagePadding="p-0"

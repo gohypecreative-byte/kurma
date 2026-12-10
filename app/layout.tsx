@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { CartProvider } from "@/lib/cart-context";
 import { WishlistProvider } from "@/lib/wishlist-context";
 import { ProductsProvider } from "@/lib/products-context";
+import { CurrencyProvider } from "@/lib/currency";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 
 const geistSans = Geist({
@@ -53,11 +54,13 @@ export default function RootLayout({
     >
       <body className="min-h-screen w-full max-w-full overflow-x-clip relative flex flex-col bg-[#FAF7F2] text-[#1C1B18] selection:bg-[#EADBCC] selection:text-[#1C1B18]">
         <SmoothScrollProvider>
-          <ProductsProvider>
-            <CartProvider>
-              <WishlistProvider>{children}</WishlistProvider>
-            </CartProvider>
-          </ProductsProvider>
+          <CurrencyProvider>
+            <ProductsProvider>
+              <CartProvider>
+                <WishlistProvider>{children}</WishlistProvider>
+              </CartProvider>
+            </ProductsProvider>
+          </CurrencyProvider>
         </SmoothScrollProvider>
       </body>
     </html>

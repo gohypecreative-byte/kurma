@@ -1,198 +1,143 @@
 "use client";
 
-import { useState, useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { useCart } from "@/lib/cart-context";
 
-const CORE_PILLARS = [
+const TURTLE_TRADITIONS = [
   {
-    id: "air-incense",
-    title: "AIR LUXURY INCENSE",
-    description: "Desi gulab petals, camphor, and morning dew for freshness and clarity — 100% charcoal-free.",
-    image: "/kurma-images/elements-mobile/air.jpg",
+    title: "Hinduism",
+    description:
+      "Lord Vishnu's second avatar, Kurma, took the form of a turtle to support the mountain during the churning of the ocean. It symbolises stability, patience, strength and the support that sustains life's greater purpose.",
+    image: "/kurma-images/brass-square-holder/main.jpg",
   },
   {
-    id: "earth-incense",
-    title: "EARTH LUXURY INCENSE",
-    description: "Grounding Mysore sandalwood, vetiver, and pure botanical resins — 100% charcoal-free.",
+    title: "Chinese Tradition & Feng Shui",
+    description:
+      "In Feng Shui, the turtle (Xuan Wu) is one of the four celestial guardians. It represents protection, wisdom, longevity and a steady flow of prosperity. Placing a turtle in the home or workspace is believed to bring stability, support and positive energy.",
+    image: "/kurma-images/bestsellers/bestseller-2.jpg",
+  },
+  {
+    title: "Native American Traditions",
+    description:
+      "The turtle is considered a symbol of Mother Earth, representing creation, endurance and a deep connection to nature. It teaches us to move through life with patience, wisdom and respect for all living beings.",
     image: "/kurma-images/elements-mobile/earth.jpg",
   },
   {
-    id: "fire-incense",
-    title: "FIRE LUXURY INCENSE",
-    description: "Warm saffron, camphor, and sacred temple resins cured for a clean, steady burn.",
+    title: "Japanese Traditions",
+    description:
+      "The turtle is a sacred symbol of long life, good fortune and protection. It is often associated with endurance and the blessing of steady progress through life's journey.",
+    image: "/kurma-images/elements-mobile/water.jpg",
+  },
+];
+
+const FIVE_ELEMENTS = [
+  {
+    name: "EARTH",
+    tagline: "Stay rooted. Create with care.",
+    image: "/kurma-images/elements-mobile/earth.jpg",
+  },
+  {
+    name: "WATER",
+    tagline: "Flow with life. Embrace change.",
+    image: "/kurma-images/elements-mobile/water.jpg",
+  },
+  {
+    name: "FIRE",
+    tagline: "Ignite intention. Move forward.",
     image: "/kurma-images/elements-mobile/fire.jpg",
   },
   {
-    id: "space-incense",
-    title: "SPACE LUXURY INCENSE",
-    description: "Rare wild oudh, frankincense, and myrrh crafted for deep meditation and tranquility.",
+    name: "AIR",
+    tagline: "Breathe deeper. Find clarity.",
+    image: "/kurma-images/elements-mobile/air.jpg",
+  },
+  {
+    name: "SPACE",
+    tagline: "Be present. Feel infinite.",
     image: "/kurma-images/elements-mobile/space.jpg",
   },
 ];
 
-const STATEMENT_WORDS =
-  "WE'RE COMMITTED TO EVERYTHING WE MAKE, CHOSEN WITH CARE, CHECKED BEFORE IT EVER REACHES YOU. THAT'S WHAT WE ACTUALLY STAND ON. NOT A CLAIM, JUST THE WORK BEHIND IT.".split(
-    " "
-  );
-
-function ScrollWord({
-  word,
-  progress,
-  range,
-}: {
-  word: string;
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  range: [number, number];
-}) {
-  const opacity = useTransform(progress, range, [0.15, 1]);
+function WavyLines({ className = "text-white/80" }: { className?: string }) {
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.28em]">
-      {word}
-    </motion.span>
-  );
-}
-
-function ScrollRevealStatement() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 0.85", "end 0.45"],
-  });
-
-  return (
-    <div ref={containerRef} className="max-w-5xl mx-auto px-4 sm:px-8 py-20 sm:py-28 text-center">
-      <p className="text-2xl sm:text-4xl lg:text-[42px] font-semibold uppercase leading-[1.35] tracking-tight text-[#111110]">
-        {STATEMENT_WORDS.map((word, idx) => {
-          const start = idx / STATEMENT_WORDS.length;
-          const end = start + 1 / STATEMENT_WORDS.length;
-          return (
-            <ScrollWord
-              key={`${word}-${idx}`}
-              word={word}
-              progress={scrollYProgress}
-              range={[start, end]}
-            />
-          );
-        })}
-      </p>
-    </div>
+    <svg
+      viewBox="0 0 96 36"
+      fill="none"
+      className={`w-20 sm:w-24 h-8 pointer-events-none ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M2 7C10 2 18 2 26 7C34 12 42 12 50 7C58 2 66 2 74 7C82 12 88 12 94 7"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M2 18C10 13 18 13 26 18C34 23 42 23 50 18C58 13 66 13 74 18C82 23 88 23 94 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M2 29C10 24 18 24 26 29C34 34 42 34 50 29C58 24 66 24 74 29C82 34 88 34 94 29"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
 export default function AboutPage() {
   const { cartCount, setIsCartOpen } = useCart();
-  const [activePillar, setActivePillar] = useState<string>("air-incense");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111110] selection:bg-[#EADBCC] font-sans">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1C1B18] selection:bg-[#C5A45B] selection:text-[#092B20] font-serif">
       <Navbar cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="flex-1 w-full overflow-x-hidden">
         {/* ================================================================= */}
-        {/* 1. OUR STORY                                                      */}
+        {/* 1. HERO BANNER                                                    */}
         {/* ================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-16 sm:pb-20">
-          <div className="pb-6 border-b border-black/10">
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight uppercase text-[#092B20]">
-              OUR STORY
-            </h1>
-          </div>
+        <section className="relative w-full min-h-[72vh] sm:min-h-[82vh] flex items-center bg-[#092B20] text-white overflow-hidden">
+          <Image
+            src="/kurma-images/about-hero-banner-v2.jpg"
+            alt="Kurma Luxury Charcoal-Free Incense Collection"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#092B20]/90 via-[#092B20]/65 to-transparent" />
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-5 space-y-3"
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="max-w-xl space-y-4"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F6F3] border border-black/5">
-                <Image
-                  src="/kurma-images/about/story.jpg"
-                  alt="Kurma Keepsake Chest"
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-7 bg-[#F7F6F3] p-6 sm:p-10 lg:p-12 space-y-6 border border-black/5"
-            >
-              <h2 className="text-xl sm:text-2xl lg:text-[26px] font-medium leading-snug text-[#111110]">
-                <span className="font-bold text-[#092B20]">Kurma</span> started with a simple idea.
-                The things we choose to keep in our homes should feel distinctive, sacred and worth
-                keeping.
-              </h2>
-
-              <div className="space-y-4 text-sm sm:text-[15px] text-black/65 leading-relaxed">
-                <p>
-                  We started by asking a simple question. Why does so much of modern gifting rely
-                  on synthetic fragrances, loud packaging and disposable trends? We wanted to take
-                  a quieter, more intentional path.
-                </p>
-                <p>
-                  We began with handcrafted 100% charcoal-free incense and solid Moradabad
-                  brassware because scent and ritual are among the most personal things you bring
-                  into your space.
-                </p>
-                <p>
-                  But Kurma was never meant to stop there. Over time, we continue to introduce
-                  heirloom keepsake trunks and sacred pieces that belong to the same world — guided
-                  by the same standard.
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-black/45 mb-1">
-                    ALWAYS
-                  </p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#111110]">
-                    THOUGHTFULLY MADE
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-black/45 mb-1">
-                    STARTING WITH
-                  </p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#111110]">
-                    SACRED INCENSE
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-black/45 mb-1">
-                    BUILDING TOWARD
-                  </p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#111110]">
-                    A LIFESTYLE BRAND
-                  </p>
-                </div>
-              </div>
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.12] tracking-tight text-white">
+                More Than Fragrance. A Way of Life.
+              </h1>
+              <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-md pt-1">
+                Kurma is inspired by the timeless wisdom of nature, the balance
+                within the universe, and humanity&apos;s deep connection to the
+                elements.
+              </p>
             </motion.div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* 2. BEHIND KURMA                                                   */}
+        {/* 2. CHAPTER 01: THE ESSENCE OF KURMA                               */}
         {/* ================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 border-t border-black/10">
-          <div className="pb-6 border-b border-black/10">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight uppercase text-[#092B20]">
-              BEHIND KURMA
-            </h2>
-          </div>
+        <section className="relative z-10 -mt-6 rounded-t-[28px] bg-[#FDF0E9] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
+          <WavyLines className="text-[#EE6A95] absolute top-10 right-6 sm:right-12" />
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -200,10 +145,10 @@ export default function AboutPage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-5"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1C1B18]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-md bg-[#E8DDD4]">
                 <Image
-                  src="/kurma-images/brass-square-holder/dark.jpg"
-                  alt="Kurma Atelier & Studio"
+                  src="/kurma-images/about/story.jpg"
+                  alt="The Essence of Kurma — Sacred Keepsake Chest"
                   fill
                   className="object-cover"
                 />
@@ -215,169 +160,192 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-7 bg-[#F7F6F3] p-6 sm:p-10 lg:p-12 space-y-6 border border-black/5"
+              className="lg:col-span-7 space-y-4 lg:pl-6"
             >
-              <blockquote className="text-xl sm:text-2xl lg:text-[26px] font-medium uppercase leading-snug tracking-tight text-[#111110]">
-                &ldquo;KURMA BEGAN WITH A SIMPLE BELIEF. THE THINGS WE CHOOSE TO LIVE WITH SHOULD
-                FEEL CONSIDERED, USEFUL AND WORTH KEEPING.&rdquo;
-              </blockquote>
-
-              <div className="space-y-4 text-sm sm:text-[15px] text-black/65 leading-relaxed">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#3A555C]">
+                The Essence of Kurma
+              </h2>
+              <div className="space-y-3.5 text-sm sm:text-base text-[#3D3935] leading-relaxed">
                 <p>
-                  We didn&apos;t set out to build another trend-driven gifting brand. We set out to
-                  build something we would be proud to put our name behind.
+                  The turtle, or Kurma, is the second avatar of Lord Vishnu in
+                  Indian philosophy — a symbol of stability, patience and
+                  support. Just as the Kurma holds the mountain during the
+                  churning of the ocean, our fragrances are crafted to ground
+                  you amidst life&apos;s chaos, and to remind you to pause,
+                  breathe and reconnect.
                 </p>
                 <p>
-                  We&apos;re starting with pure botanical incense and heirloom brassware, built the
-                  way we intend to build everything that follows.
+                  At Kurma, we believe fragrance is more than a pleasant scent.
+                  It is a bridge between the outer world and your inner self,
+                  between nature and consciousness, between the everyday and the
+                  eternal.
+                </p>
+                <p>
+                  Each incense stick is a handcrafted expression of this belief,
+                  blending the finest natural ingredients, ancient traditions
+                  and modern craftsmanship to create an experience that
+                  transcends time and place. Kurma is an invitation to slow
+                  down, to be present, and to rediscover the harmony that
+                  already exists within and around you.
                 </p>
               </div>
+              <blockquote className="pt-3 border-t border-[#3A555C]/20 italic text-base sm:text-lg text-[#092B20]">
+                &ldquo;Rooted in nature. Guided by tradition. Created for a
+                more conscious tomorrow.&rdquo;
+              </blockquote>
             </motion.div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* 3. TICKER STRIP (AUTO HORIZONTAL MARQUEE)                         */}
+        {/* 3. CHAPTER 02: THE TURTLE ACROSS CULTURES & BELIEFS               */}
         {/* ================================================================= */}
-        <div className="w-full border-y border-black/10 bg-[#F7F6F3] py-3.5 overflow-hidden">
-          <motion.div
-            className="flex w-max items-center gap-8 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.22em] text-black/60"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 22 }}
-          >
-            {[0, 1].map((dupIdx) => (
-              <div key={dupIdx} className="flex items-center gap-8 shrink-0">
-                <span>100% CHARCOAL-FREE INCENSE</span>
-                <span className="text-black/25">•</span>
-                <span>LIMITED BATCH DROPS</span>
-                <span className="text-black/25">•</span>
-                <span>THE KURMA GUARANTEE</span>
-                <span className="text-black/25">•</span>
-                <span>QUIET DISTINCTION</span>
-                <span className="text-black/25">•</span>
-                <span>MORADABAD SOLID BRASSWARE</span>
-                <span className="text-black/25">•</span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        <section
+          className="relative z-20 -mt-6 rounded-t-[28px] bg-cover bg-center bg-no-repeat text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden"
+          style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
+        >
+          <WavyLines className="text-[#092B20]/40 absolute top-10 left-6 sm:left-12" />
 
-        {/* ================================================================= */}
-        {/* 4. BOLD STATEMENT SECTION (SCROLL-LINKED WORD REVEAL)             */}
-        {/* ================================================================= */}
-        <section>
-          <ScrollRevealStatement />
-        </section>
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight text-[#092B20]">
+                The Turtle Across Cultures &amp; Beliefs
+              </h2>
+              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed">
+                Across cultures and ancient traditions, the turtle has been
+                revered as a sacred symbol. It represents stability, longevity,
+                protection and the harmonious balance between the earthly and
+                the divine.
+              </p>
+            </div>
 
-        {/* ================================================================= */}
-        {/* 5. OUR APPROACH                                                   */}
-        {/* ================================================================= */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 border-t border-black/10">
-          <div className="pb-6 border-b border-black/10">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight uppercase text-[#092B20]">
-              OUR APPROACH
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-              {[
-                { src: "/kurma-images/about/craft.jpg", alt: "Air Luxury Incense" },
-                { src: "/kurma-images/Kurma Water/White background/DSC09481.JPG", alt: "Water Luxury Incense" },
-                { src: "/kurma-images/about/philosophy.jpg", alt: "Brass Turtle Burner" },
-              ].map((img) => (
-                <div
-                  key={img.src}
-                  className="relative aspect-square w-full overflow-hidden bg-[#F7F6F3] border border-black/5"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {TURTLE_TRADITIONS.map((tradition, idx) => (
+                <motion.div
+                  key={tradition.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="flex flex-col gap-4"
                 >
-                  <Image src={img.src} alt={img.alt} fill className="object-cover" />
-                </div>
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+                    <Image
+                      src={tradition.image}
+                      alt={tradition.title}
+                      fill
+                      className="object-contain transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-base sm:text-lg font-semibold uppercase tracking-wide text-[#092B20]">
+                      {tradition.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#3D3935] leading-relaxed">
+                      {tradition.description}
+                    </p>
+                  </div>
+                </motion.div>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-7 space-y-5">
-              <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111110] leading-snug">
-                WE REFUSE TO FLOOD THE MARKET WITH DISPOSABLE RELEASES.
-              </h3>
-              <p className="text-sm sm:text-[15px] text-black/65 leading-relaxed">
-                Every release starts with a distinct sacred concept and is honed over months of
-                testing. We evaluate botanical purity, burn consistency, brass weight, and tactile
-                finish.
+        {/* ================================================================= */}
+        {/* 4. CHAPTER 03: FIVE ELEMENTS. ONE ESSENCE.                        */}
+        {/* ================================================================= */}
+        <section className="relative z-40 -mt-6 rounded-t-[28px] bg-[#E4DCD0] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
+          <WavyLines className="text-[#092B20]/40 absolute top-10 right-6 sm:right-12" />
+
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#092B20]">
+                Different Elements. A More Conscious World.
+              </h2>
+              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed max-w-md">
+                Through the five elements, we invite you to create everyday
+                rituals that bring balance, beauty and meaning for yourself,
+                for your loved ones, and for the world we share.
               </p>
-              <div className="pt-4 border-t border-black/10">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#111110]">
-                  THE CATEGORY MAY EVOLVE. THE APPROACH WILL STAY UNYIELDING.
-                </p>
+              <p className="pt-2 italic text-sm sm:text-base text-[#092B20]">
+                &ldquo;A more conscious world is a more beautiful world.&rdquo;
+                — Kurma Luxury
+              </p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="bg-[#FDF0E9] text-[#1C1B18] rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
+                {FIVE_ELEMENTS.map((el) => (
+                  <div
+                    key={el.name}
+                    className="flex items-center gap-4 sm:gap-5 p-3 rounded-2xl bg-white/75 border border-[#3A555C]/10"
+                  >
+                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex-shrink-0 border border-[#C5A45B]/50">
+                      <Image
+                        src={el.image}
+                        alt={el.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-bold tracking-wider text-[#092B20]">
+                        {el.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#3D3935]">
+                        {el.tagline}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* 6. THE CORE PILLARS (DARK GREEN SECTION)                          */}
+        {/* 6. OUR CRAFT & THANK YOU                                          */}
         {/* ================================================================= */}
-        <section className="w-full bg-[#123D2D] text-white py-16 sm:py-24 px-4 sm:px-8 lg:px-12 mt-8">
-          <div className="max-w-7xl mx-auto space-y-10">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-tight">
-                EVERY PIECE, BUILT TO{" "}
-                <span className="text-[#C5A45B] underline decoration-[#C5A45B]/60 underline-offset-8">
-                  THE SAME STANDARD.
-                </span>
+        <section className="relative z-50 -mt-6 rounded-t-[28px] bg-[#FDF0E9] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
+          <WavyLines className="text-[#EE6A95] absolute top-10 left-6 sm:left-12" />
+
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-6"
+            >
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl shadow-md bg-[#E8DDD4]">
+                <Image
+                  src="/kurma-images/about/craft.jpg"
+                  alt="Kurma Solid Brassware and Luxury Gifting Craftsmanship"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-6 space-y-5 lg:pl-6"
+            >
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#3A555C]">
+                Originality at the Heart of Every Box
               </h2>
-            </div>
-
-            {/* Interactive Expanding Pillars */}
-            <div className="flex flex-col lg:flex-row gap-3 h-auto lg:h-[420px]">
-              {CORE_PILLARS.map((pillar) => {
-                const isActive = activePillar === pillar.id;
-                return (
-                  <div
-                    key={pillar.id}
-                    onMouseEnter={() => setActivePillar(pillar.id)}
-                    onTouchStart={() => setActivePillar(pillar.id)}
-                    className={`relative overflow-hidden rounded-xl cursor-pointer transition-all duration-500 ease-out bg-transparent ${
-                      isActive
-                        ? "lg:flex-[2] aspect-[3/4] lg:aspect-auto min-h-[340px]"
-                        : "lg:flex-[1] min-h-[90px] lg:min-h-full"
-                    }`}
-                  >
-                    <Image
-                      src={pillar.image}
-                      alt={pillar.title}
-                      fill
-                      className={`object-cover lg:object-contain transition-all duration-700 ${
-                        isActive ? "opacity-100" : "opacity-65"
-                      }`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-
-                    {isActive ? (
-                      <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8">
-                        <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-white/80 mt-1.5 max-w-md">
-                          {pillar.description}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="relative z-10 h-full flex items-end lg:items-center justify-start lg:justify-center p-4">
-                        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-white/90 lg:-rotate-90 whitespace-nowrap">
-                          {pillar.title}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="pt-8 border-t border-white/10 text-center">
-              <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-white/80 max-w-2xl mx-auto leading-relaxed">
-                KURMA TRANSFORMS DAILY RITUALS INTO AN ARCHITECTURAL STATEMENT OF QUIET CONFIDENCE.
+              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed max-w-lg">
+                At Kurma, every offering begins with intention, not imitation. We
+                pair hand-rolled Mysore botanical incense with solid cast brass
+                turtle burners crafted in Moradabad and heirloom keepsake trunks.
               </p>
-            </div>
+              <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#8B5F10] pt-1">
+                Thank you for being a part of a more beautiful tomorrow.
+              </p>
+            </motion.div>
           </div>
         </section>
       </main>

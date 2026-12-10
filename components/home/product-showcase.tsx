@@ -4,7 +4,8 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ShoppingCart, Plus, Check, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, Flame, RotateCcw, Sun, CheckCircle2, Heart } from "lucide-react";
-import { PRODUCTS, ProductSKU, formatPrice, createCartItemId } from "@/lib/products";
+import { PRODUCTS, ProductSKU, createCartItemId } from "@/lib/products";
+import { useCurrency } from "@/lib/currency";
 import { useProducts } from "@/lib/products-context";
 import { useWishlist } from "@/lib/wishlist-context";
 import { AnimatedWords } from "@/components/ui/animated-text";
@@ -130,6 +131,7 @@ export function ProductCardItem({
 }: ProductCardItemProps) {
   const router = useRouter();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { formatPrice: formatRegionalPrice, getUnitPrice, getOriginalPrice, formatAmount } = useCurrency();
   const isWishlisted = isInWishlist(product.id);
   const isDark = theme ? theme === "dark" : variant === "dark";
   const primarySrc = product.image ? `${product.image}?v=4` : "/images/product/image9.png";
@@ -193,8 +195,8 @@ export function ProductCardItem({
             toggleWishlist({
               id: product.id,
               name: product.name,
-              price: product.price,
-              priceDisplay: `RS. ${product.price.toLocaleString("en-IN")}`,
+              price: getUnitPrice(product.price, product.id, product.name),
+              priceDisplay: formatRegionalPrice(product.price, product.id, product.name),
               image: currentDisplayImg,
               skuId: product.id,
             });
@@ -275,14 +277,14 @@ export function ProductCardItem({
               className={`text-xs sm:text-[12.5px] font-medium ${isDark ? "text-[#C5A45B]" : "text-stone-700"
                 }`}
             >
-              RS. {product.price.toLocaleString("en-IN")}
+              {formatRegionalPrice(product.price, product.id, product.name)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
               <span
                 className={`text-[11px] line-through ${isDark ? "text-[#E8D9AE]/60" : "text-stone-400"
                   }`}
               >
-                RS. {product.originalPrice.toLocaleString("en-IN")}
+                {formatAmount(getOriginalPrice(product.originalPrice, product.id, product.name) || product.originalPrice)}
               </span>
             )}
           </div>
@@ -324,6 +326,7 @@ export function ProductShowcase({
   const [activeMode, setActiveMode] = useState<PurchasingMode>("direct");
   const [addedId, setAddedId] = useState<string | null>(null);
   const { products, getProduct } = useProducts();
+  const { formatPrice: formatRegionalPrice, getUnitPrice } = useCurrency();
 
   // 1. The Four Initial Flagship Products (Gift Boxes & Complete Suites) with Live DB Sync
   const initialGiftBoxes = useMemo(() => {
@@ -384,8 +387,8 @@ export function ProductShowcase({
       id: createCartItemId(product.id),
       skuId: product.id,
       name: product.name,
-      price: product.price,
-      priceDisplay: formatPrice(product.price),
+      price: getUnitPrice(product.price, product.id, product.name),
+      priceDisplay: formatRegionalPrice(product.price, product.id, product.name),
       image: product.image,
       quantity: 1,
     });

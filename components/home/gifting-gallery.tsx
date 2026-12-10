@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Plus, Check, Heart } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { useWishlist } from "@/lib/wishlist-context";
+import { useCurrency } from "@/lib/currency";
+import { useProducts } from "@/lib/products-context";
 
 export interface HamperItem {
   id: string;
@@ -209,6 +211,31 @@ export function GiftingGallery() {
   const router = useRouter();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { formatPrice, getUnitPrice } = useCurrency();
+  const { products } = useProducts();
+
+  const galleryItems: HamperItem[] =
+    products.length > 0
+      ? products
+          .filter(
+            (p) => p.category !== "Brassware" && p.category !== "Accessories"
+          )
+          .map((p) => ({
+          id: p.id,
+          skuId: p.id,
+          name: p.name,
+          subtitle: p.subtitle || "",
+          price: p.price,
+          priceDisplay: `₹${p.price.toLocaleString("en-IN")}`,
+          category: "all",
+          tag: p.badge || p.category,
+          rating: 5.0,
+          reviewsCount: 12,
+          image: p.image,
+          description: p.description,
+          inclusions: p.details || [],
+        }))
+      : HAMPER_ITEMS;
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [cardImgIdx, setCardImgIdx] = useState<Record<string, number>>({});
 
@@ -247,13 +274,13 @@ export function GiftingGallery() {
   // Navigation handlers
   const goToNext = useCallback(() => {
     setDirection(1);
-    setActiveIndex((prev) => (prev + 1) % HAMPER_ITEMS.length);
-  }, []);
+    setActiveIndex((prev) => (prev + 1) % galleryItems.length);
+  }, [galleryItems.length]);
 
   const goToPrev = useCallback(() => {
     setDirection(-1);
-    setActiveIndex((prev) => (prev - 1 + HAMPER_ITEMS.length) % HAMPER_ITEMS.length);
-  }, []);
+    setActiveIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+  }, [galleryItems.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -418,7 +445,7 @@ export function GiftingGallery() {
   const handleCardClick = (idx: number) => {
     if (hasMovedRef.current) return;
     if (idx === activeIndex) {
-      router.push(`/products/${HAMPER_ITEMS[idx].skuId}`);
+      router.push(`/products/${galleryItems[idx].skuId}`);
     } else {
       setActiveIndex(idx);
     }
@@ -430,8 +457,8 @@ export function GiftingGallery() {
       id: hamper.id,
       skuId: hamper.skuId,
       name: hamper.name,
-      price: hamper.price,
-      priceDisplay: hamper.priceDisplay,
+      price: getUnitPrice(hamper.price, hamper.skuId, hamper.name),
+      priceDisplay: formatPrice(hamper.price, hamper.skuId, hamper.name),
       image: hamper.image,
       quantity: 1,
     });
@@ -448,8 +475,8 @@ export function GiftingGallery() {
     toggleWishlist({
       id: hamper.id,
       name: hamper.name,
-      price: hamper.price,
-      priceDisplay: hamper.priceDisplay,
+      price: getUnitPrice(hamper.price, hamper.skuId, hamper.name),
+      priceDisplay: formatPrice(hamper.price, hamper.skuId, hamper.name),
       image: hamper.image,
       skuId: hamper.skuId,
     });
@@ -475,7 +502,7 @@ export function GiftingGallery() {
           <div className="relative mx-auto w-[280px] sm:w-[340px] md:w-[380px] aspect-[3/4]">
             <AnimatePresence mode="popLayout" custom={direction}>
               {(() => {
-                const activeHamper = HAMPER_ITEMS[activeIndex] || HAMPER_ITEMS[0];
+                const activeHamper = galleryItems[activeIndex] || galleryItems[0];
                 const isWishlisted =
                   isInWishlist(activeHamper.id) ||
                   (activeHamper.skuId ? isInWishlist(activeHamper.skuId) : false);
@@ -545,7 +572,7 @@ export function GiftingGallery() {
                         {activeHamper.name}
                       </Link>
                       <p className="text-xs sm:text-sm font-bold text-[#eed08e] mt-0.5">
-                        {activeHamper.priceDisplay}
+                        {formatPrice(activeHamper.price, activeHamper.skuId, activeHamper.name)}
                       </p>
                     </div>
                     <button
@@ -572,7 +599,7 @@ export function GiftingGallery() {
 
           {/* Bottom Small Thumbnail Strip (ppphantom.com style) */}
           <div className="mt-6 flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap px-2">
-            {HAMPER_ITEMS.map((hamper, idx) => {
+            {galleryItems.map((hamper, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button
