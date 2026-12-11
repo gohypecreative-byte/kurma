@@ -218,7 +218,9 @@ export function GiftingGallery() {
     products.length > 0
       ? products
           .filter(
-            (p) => p.category !== "Brassware" && p.category !== "Accessories"
+            (p) =>
+              (p.category as string) !== "Brassware" &&
+              (p.category as string) !== "Accessories"
           )
           .map((p) => ({
           id: p.id,

@@ -24,7 +24,7 @@ export function CategoryShowcase({ onAddToCart }: CategoryShowcaseProps) {
     return Array.from(
       new Set(
         products
-          .map((p) => p.category)
+          .map((p) => p.category as string)
           .filter((c) => c && c !== "Brassware" && c !== "Accessories")
       )
     );

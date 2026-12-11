@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { useCart } from "@/lib/cart-context";
+import TimelineBlock01 from "@/components/ui/timeline-01";
 
 const TURTLE_TRADITIONS = [
   {
@@ -30,34 +31,6 @@ const TURTLE_TRADITIONS = [
     description:
       "The turtle is a sacred symbol of long life, good fortune and protection. It is often associated with endurance and the blessing of steady progress through life's journey.",
     image: "/kurma-images/elements-mobile/water.jpg",
-  },
-];
-
-const FIVE_ELEMENTS = [
-  {
-    name: "EARTH",
-    tagline: "Stay rooted. Create with care.",
-    image: "/kurma-images/elements-mobile/earth.jpg",
-  },
-  {
-    name: "WATER",
-    tagline: "Flow with life. Embrace change.",
-    image: "/kurma-images/elements-mobile/water.jpg",
-  },
-  {
-    name: "FIRE",
-    tagline: "Ignite intention. Move forward.",
-    image: "/kurma-images/elements-mobile/fire.jpg",
-  },
-  {
-    name: "AIR",
-    tagline: "Breathe deeper. Find clarity.",
-    image: "/kurma-images/elements-mobile/air.jpg",
-  },
-  {
-    name: "SPACE",
-    tagline: "Be present. Feel infinite.",
-    image: "/kurma-images/elements-mobile/space.jpg",
   },
 ];
 
@@ -200,8 +173,62 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* 3. CHAPTER 02: THE TURTLE ACROSS CULTURES & BELIEFS               */}
         {/* ================================================================= */}
+        {/* ================================================================= */}
+        {/* 4. THE 5 ELEMENTS INCENSE TIMELINE                                */}
+        {/* ================================================================= */}
+        <TimelineBlock01 />
+
+        {/* ================================================================= */}
+        {/* 6. OUR CRAFT & THANK YOU                                          */}
+        {/* ================================================================= */}
+        <section className="relative z-50 -mt-6 rounded-t-[28px] bg-[#FDF0E9] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
+          <WavyLines className="text-[#EE6A95] absolute top-10 left-6 sm:left-12" />
+
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-6"
+            >
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl shadow-md bg-[#E8DDD4]">
+                <Image
+                  src="/kurma-images/about/craft.jpg"
+                  alt="Kurma Solid Brassware and Luxury Gifting Craftsmanship"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-6 space-y-5 lg:pl-6"
+            >
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#3A555C]">
+                Originality at the Heart of Every Box
+              </h2>
+              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed max-w-lg">
+                At Kurma, every offering begins with intention, not imitation. We
+                pair hand-rolled Mysore botanical incense with solid cast brass
+                turtle burners crafted in Moradabad and heirloom keepsake trunks.
+              </p>
+              <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#8B5F10] pt-1">
+                Thank you for being a part of a more beautiful tomorrow.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* THE TURTLE ACROSS CULTURES & BELIEFS (LAST SECTION)               */}
+        {/* ================================================================= */}
         <section
-          className="relative z-20 -mt-6 rounded-t-[28px] bg-cover bg-center bg-no-repeat text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden"
+          className="relative z-[60] -mt-6 rounded-t-[28px] bg-cover bg-center bg-no-repeat text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden"
           style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
         >
           <WavyLines className="text-[#092B20]/40 absolute top-10 left-6 sm:left-12" />
@@ -248,104 +275,6 @@ export default function AboutPage() {
                 </motion.div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 4. CHAPTER 03: FIVE ELEMENTS. ONE ESSENCE.                        */}
-        {/* ================================================================= */}
-        <section className="relative z-40 -mt-6 rounded-t-[28px] bg-[#E4DCD0] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
-          <WavyLines className="text-[#092B20]/40 absolute top-10 right-6 sm:right-12" />
-
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#092B20]">
-                Different Elements. A More Conscious World.
-              </h2>
-              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed max-w-md">
-                Through the five elements, we invite you to create everyday
-                rituals that bring balance, beauty and meaning for yourself,
-                for your loved ones, and for the world we share.
-              </p>
-              <p className="pt-2 italic text-sm sm:text-base text-[#092B20]">
-                &ldquo;A more conscious world is a more beautiful world.&rdquo;
-                — Kurma Luxury
-              </p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="bg-[#FDF0E9] text-[#1C1B18] rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
-                {FIVE_ELEMENTS.map((el) => (
-                  <div
-                    key={el.name}
-                    className="flex items-center gap-4 sm:gap-5 p-3 rounded-2xl bg-white/75 border border-[#3A555C]/10"
-                  >
-                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex-shrink-0 border border-[#C5A45B]/50">
-                      <Image
-                        src={el.image}
-                        alt={el.name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-sm sm:text-base font-bold tracking-wider text-[#092B20]">
-                        {el.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#3D3935]">
-                        {el.tagline}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 6. OUR CRAFT & THANK YOU                                          */}
-        {/* ================================================================= */}
-        <section className="relative z-50 -mt-6 rounded-t-[28px] bg-[#FDF0E9] text-[#1C1B18] py-16 sm:py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
-          <WavyLines className="text-[#EE6A95] absolute top-10 left-6 sm:left-12" />
-
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-6"
-            >
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl shadow-md bg-[#E8DDD4]">
-                <Image
-                  src="/kurma-images/about/craft.jpg"
-                  alt="Kurma Solid Brassware and Luxury Gifting Craftsmanship"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-6 space-y-5 lg:pl-6"
-            >
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.12] text-[#3A555C]">
-                Originality at the Heart of Every Box
-              </h2>
-              <p className="text-sm sm:text-base text-[#3D3935] leading-relaxed max-w-lg">
-                At Kurma, every offering begins with intention, not imitation. We
-                pair hand-rolled Mysore botanical incense with solid cast brass
-                turtle burners crafted in Moradabad and heirloom keepsake trunks.
-              </p>
-              <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#8B5F10] pt-1">
-                Thank you for being a part of a more beautiful tomorrow.
-              </p>
-            </motion.div>
           </div>
         </section>
       </main>
