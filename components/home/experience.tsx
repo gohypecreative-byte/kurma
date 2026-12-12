@@ -30,12 +30,12 @@ const BESTSELLER_ITEMS = [
     price: 4299,
     priceDisplay: "₹4,299",
     originalPrice: "₹4,999",
-    image: "/kurma-images/bestsellers/bestseller-3.jpg",
-    cleanImage: "/kurma-images/bestsellers/bestseller-3.jpg",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
+    cleanImage: "/uploads/product-1796625730918-ex50rwp.png",
     video: "/videos/incense-burn.mp4",
     images: [
-      "/kurma-images/bestsellers/bestseller-3.jpg",
-      "/kurma-images/bestsellers/bestseller-4.jpg",
+      "/uploads/product-1796625730918-ex50rwp.png",
+      "/uploads/product-1796626526892-93fe7oc.jpg",
     ],
   },
   {
@@ -46,12 +46,12 @@ const BESTSELLER_ITEMS = [
     shortDesc: "Slatted wooden chest, natural jute sack & brass turtle incense stand",
     price: 4599,
     priceDisplay: "₹4,599",
-    image: "/kurma-images/bestsellers/bestseller-4.jpg",
-    cleanImage: "/kurma-images/bestsellers/bestseller-4.jpg",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
+    cleanImage: "/uploads/product-1796626526892-93fe7oc.jpg",
     video: "/videos/incense-burn.mp4",
     images: [
-      "/kurma-images/bestsellers/bestseller-4.jpg",
-      "/kurma-images/bestsellers/bestseller-3.jpg",
+      "/uploads/product-1796626526892-93fe7oc.jpg",
+      "/uploads/product-1796625730918-ex50rwp.png",
     ],
   },
   {
@@ -63,12 +63,12 @@ const BESTSELLER_ITEMS = [
     price: 2899,
     priceDisplay: "₹2,899",
     originalPrice: "₹5,699",
-    image: "/kurma-images/Kurma Air/White background/DSC09506.JPG",
-    cleanImage: "/kurma-images/Kurma Air/White background/DSC09506.JPG",
+    image: "/uploads/product-1796625241333-ty6qxfv.jpg",
+    cleanImage: "/uploads/product-1796625241333-ty6qxfv.jpg",
     video: "/videos/incense-burn.mp4",
     images: [
-      "/kurma-images/Kurma Air/White background/DSC09506.JPG",
-      "/kurma-images/Kurma Air/White background/DSC09507.JPG",
+      "/uploads/product-1796625241333-ty6qxfv.jpg",
+      "/uploads/product-1796625241333-ty6qxfv.jpg",
     ],
   },
   {
@@ -79,12 +79,12 @@ const BESTSELLER_ITEMS = [
     shortDesc: "Carved teakwood tray, spherical brass incense urn & oil lamp",
     price: 4899,
     priceDisplay: "₹4,899",
-    image: "/kurma-images/Kurma Water/White background/DSC09481.JPG",
-    cleanImage: "/kurma-images/Kurma Water/White background/DSC09481.JPG",
+    image: "/uploads/product-1796624894941-ekaafdi.jpg",
+    cleanImage: "/uploads/product-1796624894941-ekaafdi.jpg",
     video: "/videos/incense-burn.mp4",
     images: [
-      "/kurma-images/Kurma Water/White background/DSC09481.JPG",
-      "/kurma-images/Kurma Water/White background/DSC09483.JPG",
+      "/uploads/product-1796624894941-ekaafdi.jpg",
+      "/uploads/product-1796624894941-ekaafdi.jpg",
     ],
   },
 ];
@@ -589,82 +589,6 @@ export function RitualAndQuestions({ onExploreGifts }: { onExploreGifts?: () => 
 
   return (
     <>
-      {/* Curated Gifting Galerie Section */}
-      <GiftingGallery />
-
-      {/* 'Our Bestsellers' Section */}
-      <section id="bestsellers" className="bg-white py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 border-t border-[#EAE3D8]">
-        <div className="mx-auto max-w-[1520px] w-full">
-          {/* Section Header */}
-          <div className="text-center mb-8">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-tight uppercase leading-tight text-[#1C1B18]">
-              Our Bestsellers
-            </h2>
-          </div>
-
-          {/* Carousel Viewport Wrapper with Mobile Navigation Arrows */}
-          <div className="relative w-full">
-            {/* Left Chevron Button (Mobile/Tablet Only) */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleBestsellersScroll("left");
-              }}
-              className="lg:hidden absolute left-1 sm:left-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white active:scale-90 transition-all border border-stone-300/80 shadow-md flex items-center justify-center text-stone-800 cursor-pointer backdrop-blur-xs"
-              aria-label="Previous bestseller"
-            >
-              <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
-            </button>
-
-            {/* Right Chevron Button (Mobile/Tablet Only) */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleBestsellersScroll("right");
-              }}
-              className="lg:hidden absolute right-1 sm:right-2 top-[38%] -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white active:scale-90 transition-all border border-stone-300/80 shadow-md flex items-center justify-center text-stone-800 cursor-pointer backdrop-blur-xs"
-              aria-label="Next bestseller"
-            >
-              <ChevronRight className="w-5 h-5 stroke-[2.2]" />
-            </button>
-
-            {/* 4 Card Bestsellers Horizontal Carousel with Smooth Snapping on Desktop & Continuous Auto-Scroll on Mobile */}
-            <div
-              ref={bestsellersScrollRef}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-              onTouchCancel={handleTouchEnd}
-              onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pb-3 pt-1 lg:snap-x lg:snap-mandatory lg:scroll-smooth no-scrollbar"
-              style={{
-                touchAction: "pan-x pan-y",
-                scrollbarWidth: "none",
-                msOverflowStyle: "none",
-                WebkitOverflowScrolling: "touch",
-              }}
-            >
-              {BESTSELLER_ITEMS.map((item) => (
-                <BestsellerCard
-                  key={item.id}
-                  item={item}
-                  isLiked={!!likedItems[item.id]}
-                  isAdded={!!addedIds[item.id]}
-                  onToggleWishlist={toggleWishlist}
-                  onAddToCart={handleAddToCart}
-                />
-              ))}
-            </div>
-          </div>
-
-
-        </div>
-      </section>
     </>
   );
 }
@@ -702,70 +626,77 @@ const FAQ_ITEMS = [
   },
 ];
 
-import FaqSection, { type FaqSectionData } from "@/components/ui/habit-faq-scroller";
+function FAQItem({ item, isOpen, onToggle }: { item: { question: string; answer: string }; isOpen: boolean; onToggle: () => void }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
 
-export function KurmaFAQSection() {
-  const faqData: FaqSectionData = {
-    mainTitle: "Frequently Asked Questions",
-    mainSubtitle:
-      "Everything you need to know about Kurma's 100% charcoal-free incense, brassware, and bespoke gifting.",
-    rows: [
-      {
-        id: "row1",
-        speed: "55s",
-        direction: "left",
-        faqItems: [
-          {
-            id: "q1",
-            question: "What makes Kurma incense 100% charcoal-free?",
-            answer:
-              "Every Kurma stick is hand-rolled in Mysore using pure botanical resins, sacred wood powders, and natural essential oils—with zero charcoal or toxic black smoke.",
-          },
-          {
-            id: "q2",
-            question: "How long does each incense stick burn?",
-            answer:
-              "Each handcrafted stick burns slowly and evenly for 55 to 65 minutes, filling your space with a clean, lingering aroma.",
-          },
-          {
-            id: "q3",
-            question: "Are Kurma fragrances safe for daily indoor rituals?",
-            answer:
-              "Yes. Crafted from natural temple flora and resins, they are gentle for daily meditation, yoga, and indoor living.",
-          },
-        ],
-      },
-      {
-        id: "row2",
-        speed: "45s",
-        direction: "right",
-        faqItems: [
-          {
-            id: "q4",
-            question: "What are the 5 Elements in Kurma's collection?",
-            answer:
-              "Inspired by the five sacred elements: Earth (woody), Water (floral), Fire (spiced amber), Air (camphor & dew), and Space (meditative resins).",
-          },
-          {
-            id: "q5",
-            question: "What is the solid brass turtle burner made of?",
-            answer:
-              "Our signature Kurma turtle burner is solid cast brass crafted by master artisans in Moradabad with an antique hand patina.",
-          },
-          {
-            id: "q6",
-            question: "Can I customize a Kurma gift box for events?",
-            answer:
-              "Yes. You can customize our keepsake trunks and marble boxes with custom monogram engraving and curated element selections.",
-          },
-        ],
-      },
-    ],
-  };
+  useEffect(() => {
+    if (contentRef.current) {
+      setHeight(contentRef.current.scrollHeight);
+    }
+  }, [isOpen]);
 
   return (
-    <section id="faq" className="w-full overflow-hidden">
-      <FaqSection data={faqData} />
+    <div>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer group"
+      >
+        <span className={`text-[16px] sm:text-[18px] lg:text-[20px] font-medium leading-snug tracking-[-0.01em] transition-colors duration-300 ${
+          isOpen ? "text-[#092B20]" : "text-[#092B20]"
+        }`}>
+          {item.question}
+        </span>
+        <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[20px] font-light transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen
+            ? "bg-[#C5A45B] text-white rotate-45"
+            : "bg-[#092B20]/8 text-[#092B20]"
+        }`}>
+          +
+        </span>
+      </button>
+      <div
+        ref={contentRef}
+        className="overflow-hidden transition-[max-height] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{ maxHeight: isOpen ? `${height}px` : "0px" }}
+      >
+        <p
+          className="text-[14px] sm:text-[15px] lg:text-[16px] text-[#1C1B18]/55 leading-[1.8] tracking-[0.01em] pb-6 pr-10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            opacity: isOpen ? 1 : 0,
+            transform: isOpen ? "translateY(0)" : "translateY(-12px)",
+            transitionDelay: isOpen ? "150ms" : "0ms",
+          }}
+        >
+          {item.answer}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function KurmaFAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <section id="faq" className="w-full bg-[#FAF7F2] py-16 sm:py-20 lg:py-28 px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-[800px]">
+        <h2 className="font-serif font-normal text-[#092B20] text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.1] tracking-tight mb-10 text-center">
+          Frequently Asked<br />Questions
+        </h2>
+
+        <div className="divide-y divide-[#092B20]/10">
+          {FAQ_ITEMS.map((item, index) => (
+            <FAQItem
+              key={index}
+              item={item}
+              isOpen={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

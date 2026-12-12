@@ -200,7 +200,7 @@ const INITIAL_ORDERS: AdminOrder[] = [
     itemsCount: 4,
     items: [
       { sku: "mysore-chandan", name: "Royal Mysore Chandan Incense", quantity: 2, price: 650, image: "/images/product/image.png" },
-      { sku: "brass-turtle", name: "Solid Brass Turtle Burner", quantity: 1, price: 1250, image: "/images/product/turtle-burner.png" },
+      { sku: "brass-turtle", name: "Solid Brass Turtle Burner", quantity: 1, price: 1250, image: "/uploads/product-1796633164057-xr9qpp4.jpg" },
       { sku: "scent-water", name: "Water (Jal) Luxury Scent Sticks", quantity: 1, price: 550, image: "/images/product/image.png" },
     ],
     totalAmount: 3840,
@@ -227,12 +227,12 @@ const INITIAL_ORDERS: AdminOrder[] = [
     city: "Bengaluru, KA",
     date: "Aug 04 at 3:34 pm",
     boxTitle: "Elements in Harmony Marble Gift Box",
-    boxImage: "/images/product/marble-box-clean.png",
+    boxImage: "/uploads/product-1796625730918-ex50rwp.png",
     itemsCount: 5,
     items: [
-      { sku: "pancha-5-elements", name: "5 Elements Luxury Incense Suite", quantity: 1, price: 2890, image: "/images/product/marble-box-clean.png" },
-      { sku: "brass-turtle", name: "Handcrafted Solid Brass Turtle Stand", quantity: 1, price: 1250, image: "/images/product/turtle-burner.png" },
-      { sku: "temple-urn", name: "Sacred Moradabad Dhoop Urn", quantity: 1, price: 1750, image: "/images/product/mdf-box-clean.png" },
+      { sku: "pancha-5-elements", name: "5 Elements Luxury Incense Suite", quantity: 1, price: 2890, image: "/uploads/product-1796625730918-ex50rwp.png" },
+      { sku: "brass-turtle", name: "Handcrafted Solid Brass Turtle Stand", quantity: 1, price: 1250, image: "/uploads/product-1796633164057-xr9qpp4.jpg" },
+      { sku: "temple-urn", name: "Sacred Moradabad Dhoop Urn", quantity: 1, price: 1750, image: "/uploads/product-1796626526892-93fe7oc.jpg" },
     ],
     totalAmount: 5890,
     paymentMethod: "Card",
@@ -258,12 +258,12 @@ const INITIAL_ORDERS: AdminOrder[] = [
     city: "New Delhi, DL",
     date: "Aug 03 at 2:15 pm",
     boxTitle: "Kurma MDF Keepsake Gift Box",
-    boxImage: "/images/product/mdf-box-clean.png",
+    boxImage: "/uploads/product-1796626526892-93fe7oc.jpg",
     itemsCount: 6,
     items: [
-      { sku: "scent-space", name: "Space (Akash) Cosmic Incense", quantity: 2, price: 650, image: "/images/product/mdf-box-clean.png" },
+      { sku: "scent-space", name: "Space (Akash) Cosmic Incense", quantity: 2, price: 650, image: "/uploads/product-1796626526892-93fe7oc.jpg" },
       { sku: "scent-earth", name: "Earth (Prithvi) Pure Sandalwood", quantity: 2, price: 650, image: "/images/product/image.png" },
-      { sku: "brass-turtle", name: "Cast Brass Turtle Burner", quantity: 2, price: 1250, image: "/images/product/turtle-burner.png" },
+      { sku: "brass-turtle", name: "Cast Brass Turtle Burner", quantity: 2, price: 1250, image: "/uploads/product-1796633164057-xr9qpp4.jpg" },
     ],
     totalAmount: 7450,
     paymentMethod: "UPI",
@@ -319,7 +319,7 @@ const INITIAL_ORDERS: AdminOrder[] = [
     city: "Ahmedabad, GJ",
     date: "Aug 02 at 6:40 pm",
     boxTitle: "Kurma MDF Keepsake Gift Box",
-    boxImage: "/images/product/mdf-box-clean.png",
+    boxImage: "/uploads/product-1796626526892-93fe7oc.jpg",
     itemsCount: 4,
     items: [
       { sku: "scent-water", name: "Water (Jal) Scent Sticks", quantity: 2, price: 550, image: "/images/product/image.png" },
@@ -349,10 +349,10 @@ const INITIAL_ORDERS: AdminOrder[] = [
     city: "Jaipur, RJ",
     date: "Aug 04 at 1:10 pm",
     boxTitle: "Custom Marble Trunks (x20 Suites)",
-    boxImage: "/images/product/marble-box-clean.png",
+    boxImage: "/uploads/product-1796625730918-ex50rwp.png",
     itemsCount: 20,
     items: [
-      { sku: "marble-gift-box", name: "Elements in Harmony Marble Box", quantity: 20, price: 3499, image: "/images/product/marble-box-clean.png" },
+      { sku: "marble-gift-box", name: "Elements in Harmony Marble Box", quantity: 20, price: 3499, image: "/uploads/product-1796625730918-ex50rwp.png" },
     ],
     totalAmount: 69980,
     paymentMethod: "Net Banking",
@@ -382,7 +382,7 @@ const INITIAL_ORDERS: AdminOrder[] = [
     boxImage: "/images/product/image.png",
     itemsCount: 15,
     items: [
-      { sku: "mdf-gift-box", name: "Kurma MDF Keepsake Box", quantity: 15, price: 1899, image: "/images/product/mdf-box-clean.png" },
+      { sku: "mdf-gift-box", name: "Kurma MDF Keepsake Box", quantity: 15, price: 1899, image: "/uploads/product-1796626526892-93fe7oc.jpg" },
     ],
     totalAmount: 28485,
     paymentMethod: "UPI",
@@ -410,11 +410,11 @@ const INITIAL_ORDERS: AdminOrder[] = [
     city: "Pune, MH",
     date: "Aug 04 at 10:14 am",
     boxTitle: "Elements in Harmony Marble Gift Box",
-    boxImage: "/images/product/marble-box-clean.png",
+    boxImage: "/uploads/product-1796625730918-ex50rwp.png",
     itemsCount: 2,
     items: [
-      { sku: "marble-gift-box", name: "Marble Keepsake Trunk", quantity: 1, price: 3499, image: "/images/product/marble-box-clean.png" },
-      { sku: "brass-turtle", name: "Solid Brass Turtle Burner", quantity: 1, price: 1250, image: "/images/product/turtle-burner.png" },
+      { sku: "marble-gift-box", name: "Marble Keepsake Trunk", quantity: 1, price: 3499, image: "/uploads/product-1796625730918-ex50rwp.png" },
+      { sku: "brass-turtle", name: "Solid Brass Turtle Burner", quantity: 1, price: 1250, image: "/uploads/product-1796633164057-xr9qpp4.jpg" },
     ],
     totalAmount: 4749,
     paymentMethod: "Card",
@@ -521,7 +521,7 @@ const INITIAL_CATEGORIES: AdminCategory[] = [
     targetRevenue: 150000,
     salesProgress: 84,
     description: "Curated heirloom keepsake chests, gold-foil debossed trunks, and festive celebration caskets crafted for memorable gifting.",
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     badge: "Best Seller",
     channels: ["Online Storefront", "Corporate Concierge"],
   },
@@ -549,7 +549,7 @@ const INITIAL_CATEGORIES: AdminCategory[] = [
     targetRevenue: 65000,
     salesProgress: 72,
     description: "Authentic Moradabad solid brass ritual turtle burners, sacred bell chimers, and antique-finished dhoop accessories.",
-    image: "/images/product/turtle-burner.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     badge: "Artisan Heirloom",
     channels: ["Online Storefront", "Corporate Concierge", "Private Atelier"],
   },
@@ -577,7 +577,7 @@ const INITIAL_CATEGORIES: AdminCategory[] = [
     targetRevenue: 30000,
     salesProgress: 56,
     description: "Custom engraved brass plaques, hand-lettered deckle-edge scrolls, and wax-sealed benedictions.",
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     badge: "Bespoke",
     channels: ["Online Storefront", "Corporate Concierge"],
   },
@@ -600,7 +600,7 @@ const INITIAL_COLLECTIONS: AdminCollection[] = [
     itemsCount: 3,
     description: "Handcrafted marble trunks and gold foil brass burners for auspicious gifting.",
     status: "Active",
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
   },
   {
     id: "col-3",
@@ -609,7 +609,7 @@ const INITIAL_COLLECTIONS: AdminCollection[] = [
     itemsCount: 4,
     description: "Heavy solid sand-cast brass turtle burners and ritual dhoop urns.",
     status: "Active",
-    image: "/images/product/turtle-burner.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
   },
   {
     id: "col-4",
@@ -618,7 +618,7 @@ const INITIAL_COLLECTIONS: AdminCollection[] = [
     itemsCount: 3,
     description: "Bamboo-free organic flora and pure essential oils for morning pooja.",
     status: "Active",
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
   },
 ];
 
@@ -640,7 +640,7 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "8 x 8 x 4 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
     active: true,
   },
@@ -660,7 +660,7 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "9 x 7 x 2.5 cm",
     capacity: 3,
     price: 550,
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     description: "Solid natural pine wood keepsake box with brass hinged lid.",
     active: true,
   },
@@ -670,7 +670,7 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "12 x 10 x 4 cm",
     capacity: 7,
     price: 750,
-    image: "/images/product/suite-clean.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Expansive luxury teakwood storage trunk for grand gift ensembles.",
     active: true,
   },
@@ -690,7 +690,7 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "12 x 12 x 3 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/five-boxes-3d.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Eco-elegant hand-braided jute round basket with cotton liner.",
     active: true,
   },
@@ -700,7 +700,7 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "13 x 7 x 3 cm",
     capacity: 5,
     price: 950,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Artisan cross-weave jute & burlap tokri with satin ribbon trim.",
     active: true,
   },
@@ -757,13 +757,13 @@ const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
 ];
 
 const BOX_IMAGE_PRESETS = [
-  { label: "Celebration", url: "/images/product/mdf-box-clean.png" },
+  { label: "Celebration", url: "/uploads/product-1796626526892-93fe7oc.jpg" },
   { label: "Heritage", url: "/images/product/image.png" },
-  { label: "Wood Small", url: "/images/product/marble-box-clean.png" },
-  { label: "Wood Large", url: "/images/product/suite-clean.png" },
+  { label: "Wood Small", url: "/uploads/product-1796625730918-ex50rwp.png" },
+  { label: "Wood Large", url: "/uploads/product-1796625801794-x573mb8.png" },
   { label: "Rustic Basket", url: "/images/product/image9.png" },
-  { label: "Jute Round", url: "/images/product/five-boxes-3d.png" },
-  { label: "Cross Pattern", url: "/images/product/turtle-holder-clean.png" },
+  { label: "Jute Round", url: "/uploads/product-1796625801794-x573mb8.png" },
+  { label: "Cross Pattern", url: "/uploads/product-1796633164057-xr9qpp4.jpg" },
   { label: "Yellow Tray", url: "/images/product/image7.png" },
   { label: "Jute Tray", url: "/images/product/image8.png" },
 ];
@@ -838,7 +838,7 @@ export default function AdminDashboardPage() {
     size: "8 x 8 x 4 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
     active: true,
   });
@@ -1493,7 +1493,7 @@ export default function AdminDashboardPage() {
           name: createOrderForm.boxTitle,
           price: createOrderForm.amount,
           quantity: 1,
-          image: "/images/product/marble-box-clean.png",
+          image: "/uploads/product-1796625730918-ex50rwp.png",
         },
       ],
     };
@@ -1761,7 +1761,7 @@ export default function AdminDashboardPage() {
       size: newCustomBox.size || "10 x 8 x 3 cm",
       capacity: Number(newCustomBox.capacity) || 4,
       price: Number(newCustomBox.price) || 650,
-      image: newCustomBox.image || "/images/product/mdf-box-clean.png",
+      image: newCustomBox.image || "/uploads/product-1796626526892-93fe7oc.jpg",
       description: newCustomBox.description || "Handcrafted bespoke Kurma luxury presentation keepsake.",
       active: newCustomBox.active ?? true,
     };
@@ -1791,7 +1791,7 @@ export default function AdminDashboardPage() {
       size: "8 x 8 x 4 cm",
       capacity: 4,
       price: 650,
-      image: "/images/product/mdf-box-clean.png",
+      image: "/uploads/product-1796626526892-93fe7oc.jpg",
       description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
       active: true,
     });
@@ -4347,9 +4347,9 @@ export default function AdminDashboardPage() {
                 <div className="grid grid-cols-4 gap-2 mb-2">
                   {[
                     { label: "Celebration Box", path: "/images/product/image.png" },
-                    { label: "Marble Trunk", path: "/images/product/marble-box-clean.png" },
-                    { label: "Turtle Burner", path: "/images/product/turtle-burner.png" },
-                    { label: "MDF Keepsake", path: "/images/product/mdf-box-clean.png" },
+                    { label: "Marble Trunk", path: "/uploads/product-1796625730918-ex50rwp.png" },
+                    { label: "Turtle Burner", path: "/uploads/product-1796633164057-xr9qpp4.jpg" },
+                    { label: "MDF Keepsake", path: "/uploads/product-1796626526892-93fe7oc.jpg" },
                   ].map((imgItem) => (
                     <button
                       key={imgItem.path}
@@ -4806,7 +4806,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={editingCustomBox.image}
                     onChange={(e) => setEditingCustomBox({ ...editingCustomBox, image: e.target.value })}
-                    placeholder="/images/product/mdf-box-clean.png or data URL"
+                    placeholder="/uploads/product-1796626526892-93fe7oc.jpg or data URL"
                     className="flex-1 px-3 py-2 rounded-lg border border-black/20 outline-none text-[11px] font-mono focus:border-[#072515]"
                   />
                   <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 font-semibold cursor-pointer shrink-0">
@@ -4966,7 +4966,7 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={newCustomBox.image}
                     onChange={(e) => setNewCustomBox({ ...newCustomBox, image: e.target.value })}
-                    placeholder="/images/product/mdf-box-clean.png or data URL"
+                    placeholder="/uploads/product-1796626526892-93fe7oc.jpg or data URL"
                     className="flex-1 px-3 py-2 rounded-lg border border-black/20 outline-none text-[11px] font-mono focus:border-[#072515]"
                   />
                   <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 font-semibold cursor-pointer shrink-0">

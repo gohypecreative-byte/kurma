@@ -64,7 +64,7 @@ const BOX_OPTIONS: BoxOption[] = [
     size: "8 x 8 x 4 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
   },
   {
@@ -100,7 +100,7 @@ const BOX_OPTIONS: BoxOption[] = [
     size: "9 x 7 x 2.5 cm",
     capacity: 3,
     price: 550,
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     description: "Solid natural pine wood keepsake box with brass hinged lid.",
   },
   {
@@ -118,7 +118,7 @@ const BOX_OPTIONS: BoxOption[] = [
     size: "12 x 10 x 4 cm",
     capacity: 7,
     price: 750,
-    image: "/images/product/suite-clean.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Expansive luxury teakwood storage trunk for grand gift ensembles.",
   },
   {
@@ -127,7 +127,7 @@ const BOX_OPTIONS: BoxOption[] = [
     size: "12 x 12 x 3 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/five-boxes-3d.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Eco-elegant hand-braided jute round basket with cotton liner.",
   },
   {
@@ -136,7 +136,7 @@ const BOX_OPTIONS: BoxOption[] = [
     size: "13 x 7 x 3 cm",
     capacity: 5,
     price: 950,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Artisan cross-weave jute & burlap tokri with satin ribbon trim.",
   },
   {
@@ -174,7 +174,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Summer Breeze Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/fire-front.png",
+    image: "/uploads/product-1796624817091-hufpa6m.jpg",
     description: "Summer Breeze is like a deep breath of fresh ocean air and citrus.",
   },
   {
@@ -182,7 +182,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Tropical Island Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/earth-front.png",
+    image: "/uploads/product-1796625590279-lxg18z0.jpg",
     description: "Take a little escape with Tropical Island coconut & vanilla blooms.",
   },
   {
@@ -190,7 +190,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Memory Chamber Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/water-front.png",
+    image: "/uploads/product-1796624894941-ekaafdi.jpg",
     description: "Let Memory Chamber wrap you in a warm soothing sandalwood scent.",
   },
   {
@@ -198,7 +198,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Amalfi Coast Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/space-front.png",
+    image: "/uploads/product-1796625694607-wdq11t0.jpg",
     description: "Inspired by dreamy coastal mornings with Italian lemon & sea salt.",
   },
   {
@@ -230,7 +230,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Phool Natural Incense Sticks Refill Pack -...",
     category: "Incense",
     price: 245,
-    image: "/images/product/air-front.png",
+    image: "/uploads/product-1796625241333-ty6qxfv.jpg",
     description: "Nagchampa Incense Sticks emanate a sacred floral temple aroma.",
   },
   {
@@ -246,7 +246,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Soul & Scents 50ml Vanilla Reed Diffuse...",
     category: "Wellness",
     price: 339,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "This diffuser blends creamy vanilla with rich amber warmth.",
   },
   {
@@ -254,7 +254,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Soul & Scents 50ml Mahogany Reed...",
     category: "Wellness",
     price: 429,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Experience the warm, comforting scent of dark mahogany wood.",
   },
   {
@@ -262,7 +262,7 @@ const GOODIES_OPTIONS: GoodyOption[] = [
     name: "Llum Mahogany Teakwood 30ml Ree...",
     category: "Wellness",
     price: 349,
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     description: "ORGANIC TOXIN FREE: Llum reed diffuser with natural rattan reeds.",
   },
 ];

@@ -61,7 +61,7 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
     size: "8 x 8 x 4 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
     active: true,
   },
@@ -81,7 +81,7 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
     size: "9 x 7 x 2.5 cm",
     capacity: 3,
     price: 550,
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     description: "Solid natural pine wood keepsake box with brass hinged lid.",
     active: true,
   },
@@ -91,7 +91,7 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
     size: "12 x 10 x 4 cm",
     capacity: 7,
     price: 750,
-    image: "/images/product/suite-clean.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Expansive luxury teakwood storage trunk for grand gift ensembles.",
     active: true,
   },
@@ -111,7 +111,7 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
     size: "12 x 12 x 3 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/five-boxes-3d.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Eco-elegant hand-braided jute round basket with cotton liner.",
     active: true,
   },
@@ -121,7 +121,7 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
     size: "13 x 7 x 3 cm",
     capacity: 5,
     price: 950,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Artisan cross-weave jute & burlap tokri with satin ribbon trim.",
     active: true,
   },
@@ -178,13 +178,13 @@ const INITIAL_BOX_OPTIONS: AdminBoxOption[] = [
 ];
 
 const BOX_IMAGE_PRESETS = [
-  { label: "Celebration", url: "/images/product/mdf-box-clean.png" },
+  { label: "Celebration", url: "/uploads/product-1796626526892-93fe7oc.jpg" },
   { label: "Heritage", url: "/images/product/image.png" },
-  { label: "Wood Small", url: "/images/product/marble-box-clean.png" },
-  { label: "Wood Large", url: "/images/product/suite-clean.png" },
+  { label: "Wood Small", url: "/uploads/product-1796625730918-ex50rwp.png" },
+  { label: "Wood Large", url: "/uploads/product-1796625801794-x573mb8.png" },
   { label: "Rustic Basket", url: "/images/product/image9.png" },
-  { label: "Jute Round", url: "/images/product/five-boxes-3d.png" },
-  { label: "Cross Pattern", url: "/images/product/turtle-holder-clean.png" },
+  { label: "Jute Round", url: "/uploads/product-1796625801794-x573mb8.png" },
+  { label: "Cross Pattern", url: "/uploads/product-1796633164057-xr9qpp4.jpg" },
   { label: "Yellow Tray", url: "/images/product/image7.png" },
   { label: "Jute Tray", url: "/images/product/image8.png" },
 ];
@@ -195,7 +195,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Summer Breeze Soy Candle Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/fire-front.png",
+    image: "/uploads/product-1796624817091-hufpa6m.jpg",
     description: "Fresh ocean air and citrus notes with pure natural soy wax.",
     stock: 24,
     active: true,
@@ -205,7 +205,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Tropical Island Candle Refill",
     category: "Candle",
     price: 599,
-    image: "/images/product/earth-front.png",
+    image: "/uploads/product-1796625590279-lxg18z0.jpg",
     description: "Escape with toasted coconut & warm vanilla orchid blooms.",
     stock: 18,
     active: true,
@@ -215,7 +215,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Memory Chamber Sandalwood Candle",
     category: "Candle",
     price: 599,
-    image: "/images/product/water-front.png",
+    image: "/uploads/product-1796624894941-ekaafdi.jpg",
     description: "Warm soothing Mysore sandalwood scent for tranquil meditation.",
     stock: 32,
     active: true,
@@ -225,7 +225,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Solid Brass Turtle Burner",
     category: "Brassware",
     price: 899,
-    image: "/images/product/turtle-burner.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Handcrafted Moradabad solid brass sacred incense holder.",
     stock: 45,
     active: true,
@@ -235,7 +235,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Five Elements Brass Medallion",
     category: "Keepsake",
     price: 699,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Solid dual-tone antique brass coin engraved with 5 cosmic elements.",
     stock: 28,
     active: true,
@@ -255,7 +255,7 @@ const INITIAL_GOODIES_OPTIONS: AdminGoodyOption[] = [
     name: "Phool Natural Temple Flora Incense",
     category: "Incense",
     price: 245,
-    image: "/images/product/air-front.png",
+    image: "/uploads/product-1796625241333-ty6qxfv.jpg",
     description: "Charcoal-free temple flower sticks rolled with organic resins.",
     stock: 60,
     active: true,
@@ -295,7 +295,7 @@ function CustomiseAdminInner() {
     size: "10 x 8 x 3 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "",
     active: true,
   });
@@ -421,7 +421,7 @@ function CustomiseAdminInner() {
       size: newBoxData.size || "10 x 8 x 3 cm",
       capacity: Number(newBoxData.capacity) || 4,
       price: Number(newBoxData.price) || 650,
-      image: newBoxData.image || "/images/product/mdf-box-clean.png",
+      image: newBoxData.image || "/uploads/product-1796626526892-93fe7oc.jpg",
       description: newBoxData.description || "Handcrafted bespoke Kurma luxury presentation keepsake.",
       active: newBoxData.active ?? true,
     };
@@ -439,7 +439,7 @@ function CustomiseAdminInner() {
       size: "10 x 8 x 3 cm",
       capacity: 4,
       price: 650,
-      image: "/images/product/mdf-box-clean.png",
+      image: "/uploads/product-1796626526892-93fe7oc.jpg",
       description: "",
       active: true,
     });
@@ -559,7 +559,7 @@ function CustomiseAdminInner() {
                     type="text"
                     value={editingBox.image}
                     onChange={(e) => setEditingBox({ ...editingBox, image: e.target.value })}
-                    placeholder="/images/product/mdf-box-clean.png or data URL"
+                    placeholder="/uploads/product-1796626526892-93fe7oc.jpg or data URL"
                     className="flex-1 px-3 py-2 rounded-lg border border-black/20 outline-none text-[11px] font-mono focus:border-[#072515]"
                   />
                   <label className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 font-semibold cursor-pointer shrink-0">
@@ -719,7 +719,7 @@ function CustomiseAdminInner() {
                     type="text"
                     value={newBoxData.image}
                     onChange={(e) => setNewBoxData({ ...newBoxData, image: e.target.value })}
-                    placeholder="/images/product/mdf-box-clean.png or data URL"
+                    placeholder="/uploads/product-1796626526892-93fe7oc.jpg or data URL"
                     className="flex-1 px-3 py-2 rounded-lg border border-black/20 outline-none text-[11px] font-mono focus:border-[#072515]"
                   />
                   <label className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 font-semibold cursor-pointer shrink-0">

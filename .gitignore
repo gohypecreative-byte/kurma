@@ -42,3 +42,6 @@ next-env.d.ts
 node_modules/
 dist/
 .env
+
+# Local image audit and development-server logs
+/tmp/image-audit/

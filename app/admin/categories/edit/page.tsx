@@ -55,7 +55,7 @@ const DEFAULT_CATEGORIES: AdminCategory[] = [
     targetRevenue: 150000,
     salesProgress: 84,
     description: "Curated heirloom keepsake chests, gold-foil debossed trunks, and festive celebration caskets crafted for memorable gifting.",
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     badge: "Best Seller",
     channels: ["Online Storefront", "Corporate Concierge"],
   },
@@ -83,7 +83,7 @@ const DEFAULT_CATEGORIES: AdminCategory[] = [
     targetRevenue: 65000,
     salesProgress: 72,
     description: "Authentic Moradabad solid brass ritual turtle burners, sacred bell chimers, and antique-finished dhoop accessories.",
-    image: "/images/product/turtle-burner.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     badge: "Artisan Heirloom",
     channels: ["Online Storefront", "Corporate Concierge", "Private Atelier"],
   },
@@ -111,17 +111,17 @@ const DEFAULT_CATEGORIES: AdminCategory[] = [
     targetRevenue: 30000,
     salesProgress: 56,
     description: "Custom engraved brass plaques, hand-lettered deckle-edge scrolls, and wax-sealed benedictions.",
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     badge: "Bespoke",
     channels: ["Online Storefront", "Corporate Concierge"],
   },
 ];
 
 const PRESET_COLLECTION_IMAGES = [
-  { label: "Marble Trunk", path: "/images/product/marble-box-clean.png" },
-  { label: "MDF Keepsake", path: "/images/product/mdf-box-clean.png" },
+  { label: "Marble Trunk", path: "/uploads/product-1796625730918-ex50rwp.png" },
+  { label: "MDF Keepsake", path: "/uploads/product-1796626526892-93fe7oc.jpg" },
   { label: "Celebration Hamper", path: "/images/product/image.png" },
-  { label: "Turtle Burner", path: "/images/product/turtle-burner.png" },
+  { label: "Turtle Burner", path: "/uploads/product-1796633164057-xr9qpp4.jpg" },
   { label: "Temple Flora Incense", path: "/images/products/agarbatti-brass-burner.jpg" },
   { label: "Mysore Chandan", path: "/images/products/agarbatti-sandalwood.jpg" },
 ];
@@ -150,7 +150,7 @@ function CategoryEditorInner() {
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
-  const [image, setImage] = useState("/images/product/marble-box-clean.png");
+  const [image, setImage] = useState("/uploads/product-1796625730918-ex50rwp.png");
   const [parentId, setParentId] = useState<string | null>(null);
   const [visible, setVisible] = useState(true);
   const [targetRevenue, setTargetRevenue] = useState<number>(100000);
@@ -221,7 +221,7 @@ function CategoryEditorInner() {
         setTitle("");
         setSlug("");
         setDescription("");
-        setImage("/images/product/marble-box-clean.png");
+        setImage("/uploads/product-1796625730918-ex50rwp.png");
         setParentId(null);
         setVisible(true);
         setTargetRevenue(50000);
@@ -237,7 +237,7 @@ function CategoryEditorInner() {
             current.description ||
               "Handcrafted ceremonial creations designed for mindful spaces and sacred daily pooja rituals."
           );
-          setImage(current.image || "/images/product/marble-box-clean.png");
+          setImage(current.image || "/uploads/product-1796625730918-ex50rwp.png");
           setParentId(current.parentId || null);
           setVisible(current.visible !== false);
           setTargetRevenue(current.targetRevenue || 75000);

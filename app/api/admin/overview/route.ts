@@ -61,7 +61,7 @@ export async function GET(req: Request) {
       city: o.city || "Mumbai, MH",
       date: o.dateFormatted || new Date(o.createdAt).toLocaleDateString(),
       boxTitle: o.boxTitle || (o.items[0]?.name ? `${o.items[0].name} Suite` : "Bespoke Hamper"),
-      boxImage: o.boxImage || o.items[0]?.image || "/images/product/marble-box-clean.png",
+      boxImage: o.boxImage || o.items[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
       itemsCount: o.items.reduce((sum, it) => sum + it.quantity, 0) || 1,
       items: o.items.map((it) => ({
         sku: it.sku || it.productId,

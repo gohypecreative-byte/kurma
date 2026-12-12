@@ -34,10 +34,10 @@ export function SmoothScrollProvider({
       ref={lenisRef}
       root
       options={{
-        lerp: 0.09,
-        duration: 1.1,
+        // Follow input promptly without a long trailing glide.
+        lerp: 0.16,
         smoothWheel: true,
-        wheelMultiplier: 1.0,
+        wheelMultiplier: 1.15,
         touchMultiplier: 1.0,
         syncTouch: false,
         infinite: false,

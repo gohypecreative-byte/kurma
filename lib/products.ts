@@ -1,3 +1,5 @@
+import productImages from "./product-images.json";
+
 export interface CustomizationField {
   id: string;
   label: string;
@@ -35,11 +37,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Gift Boxes",
     price: 2499,
     originalPrice: 2999,
-    image: "/images/product/mdf-box-clean.png",
-    gallery: [
-      "/images/product/mdf-box-clean.png",
-      "/images/product/image.png",
-    ],
+    image: productImages["mdf-gift-box"].image,
+    gallery: productImages["mdf-gift-box"].gallery,
     badge: "Handcrafted Wood",
     description:
       "Artisanal rigid MDF keepsake gift trunk finished with warm natural wood grain, gold-foil stamped Kurma turtle insignia, and tailored compartments for sacred incense and heirloom accessories.",
@@ -88,13 +87,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Gift Boxes",
     price: 4999,
     originalPrice: 5999,
-    image: "/images/product/marble-box-clean.png",
-    gallery: [
-      "/images/product/marble-box-clean.png",
-      "/images/product/image9.png",
-      "/images/product/suite-clean.png",
-      "/images/product/image8.png",
-    ],
+    image: productImages["marble-gift-box"].image,
+    gallery: productImages["marble-gift-box"].gallery,
     badge: "Flagship Suite",
     description:
       "The definitive Kurma heirloom set. Housed in an emerald-veined green marble trunk with solid brass lock, containing all 5 Element luxury fragrance boxes, the solid brass turtle incense holder, keepsake medallion, premium bookmark, and guide booklet.",
@@ -156,13 +150,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Gift Boxes",
     price: 1799,
     originalPrice: 2199,
-    image: "/images/product/suite-clean.png",
-    gallery: [
-      "/images/product/suite-clean.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-      "/images/product/image7.png",
-    ],
+    image: productImages["5-elements-suite"].image,
+    gallery: productImages["5-elements-suite"].gallery,
     badge: "Complete Suite",
     description:
       "All 5 Element luxury fragrance boxes (Earth, Water, Fire, Air, Space) bundled in a golden keepsake presentation sleeve. 135 pure charcoal-free botanical incense sticks.",
@@ -235,12 +224,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 399,
     originalPrice: 499,
-    image: "/images/product/earth-front.png",
-    gallery: [
-      "/images/product/earth-front.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-    ],
+    image: productImages["fragrance-earth"].image,
+    gallery: productImages["fragrance-earth"].gallery,
     badge: "Element: Earth",
     description:
       "A warm and woody blend that connects you to nature's stability. Earth soothes the mind, calms the senses, and brings a profound sense of balance and rootedness into your sanctuary.",
@@ -294,12 +279,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 399,
     originalPrice: 499,
-    image: "/images/product/water-front.png",
-    gallery: [
-      "/images/product/water-front.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-    ],
+    image: productImages["fragrance-water"].image,
+    gallery: productImages["fragrance-water"].gallery,
     badge: "Element: Water",
     description:
       "A refreshing and tranquil blend inspired by sacred flowing waters. Water cleanses the mind, uplifts the spirit, and brings a serene sense of emotional clarity and peace.",
@@ -353,12 +334,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 399,
     originalPrice: 499,
-    image: "/images/product/fire-front.png",
-    gallery: [
-      "/images/product/fire-front.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-    ],
+    image: productImages["fragrance-fire"].image,
+    gallery: productImages["fragrance-fire"].gallery,
     badge: "Element: Fire",
     description:
       "A rich, warm, and intense blend that awakens inner strength. Fire ignites positivity, dispels lethargy, and creates a vibrant atmosphere of warmth, courage, and inspiration.",
@@ -412,12 +389,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 399,
     originalPrice: 499,
-    image: "/images/product/air-front.png",
-    gallery: [
-      "/images/product/air-front.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-    ],
+    image: productImages["fragrance-air"].image,
+    gallery: productImages["fragrance-air"].gallery,
     badge: "Element: Air",
     description:
       "A light, crisp, and airy blend that brings freshness and freedom. Air clears mental fatigue, uplifts the spirit, and fills your living spaces with openness and optimism.",
@@ -471,12 +444,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 399,
     originalPrice: 499,
-    image: "/images/product/space-front.png",
-    gallery: [
-      "/images/product/space-front.png",
-      "/images/product/five-boxes-3d.png",
-      "/images/product/turtle-holder-clean.png",
-    ],
+    image: productImages["fragrance-space"].image,
+    gallery: productImages["fragrance-space"].gallery,
     badge: "Element: Space",
     description:
       "A deep, cosmic, and mysterious blend that invites stillness and transcendent reflection. Space connects you to the infinite, heightening awareness and higher consciousness.",
@@ -530,11 +499,11 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 449,
     originalPrice: 549,
-    image: "/images/product/earth-3d.png",
+    image: "/uploads/product-1796625590279-lxg18z0.jpg",
     gallery: [
-      "/images/product/earth-3d.png",
-      "/images/product/earth-front.png",
-      "/images/product/five-boxes-3d.png",
+      "/uploads/product-1796625590279-lxg18z0.jpg",
+      "/uploads/product-1796625590279-lxg18z0.jpg",
+      "/uploads/product-1796625801794-x573mb8.png",
     ],
     badge: "Royal Chandan",
     description:
@@ -577,11 +546,11 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 449,
     originalPrice: 549,
-    image: "/images/product/air-3d.png",
+    image: "/uploads/product-1796625241333-ty6qxfv.jpg",
     gallery: [
-      "/images/product/air-3d.png",
-      "/images/product/air-front.png",
-      "/images/product/five-boxes-3d.png",
+      "/uploads/product-1796625241333-ty6qxfv.jpg",
+      "/uploads/product-1796625241333-ty6qxfv.jpg",
+      "/uploads/product-1796625801794-x573mb8.png",
     ],
     badge: "Temple Flora",
     description:
@@ -624,11 +593,11 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Fragrances",
     price: 499,
     originalPrice: 599,
-    image: "/images/product/space-3d.png",
+    image: "/uploads/product-1796625694607-wdq11t0.jpg",
     gallery: [
-      "/images/product/space-3d.png",
-      "/images/product/space-front.png",
-      "/images/product/five-boxes-3d.png",
+      "/uploads/product-1796625694607-wdq11t0.jpg",
+      "/uploads/product-1796625694607-wdq11t0.jpg",
+      "/uploads/product-1796625801794-x573mb8.png",
     ],
     badge: "Imperial Oudh",
     description:
@@ -671,14 +640,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Sacred Accessories",
     price: 499,
     originalPrice: 699,
-    image: "/kurma-images/brass-square-holder/main.jpg",
-    gallery: [
-      "/kurma-images/brass-square-holder/main.jpg",
-      "/kurma-images/brass-square-holder/dark.jpg",
-      "/kurma-images/brass-square-holder/stick-top.jpg",
-      "/kurma-images/brass-square-holder/stick-front.jpg",
-      "/kurma-images/brass-square-holder/stick-angle.jpg",
-    ],
+    image: productImages["square-brass-incense-holder"].image,
+    gallery: productImages["square-brass-incense-holder"].gallery,
     badge: "Pure Solid Brass",
     description:
       "Hand-engraved solid brass square incense holder featuring the sacred Kurma turtle emblem. Crafted in Moradabad for stability and timeless elegance.",
@@ -699,12 +662,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Sacred Accessories",
     price: 899,
     originalPrice: 1199,
-    image: "/images/product/turtle-holder-clean.png",
-    gallery: [
-      "/images/product/turtle-holder-clean.png",
-      "/images/product/image8.png",
-      "/images/product/image7.png",
-    ],
+    image: productImages["turtle-incense-holder"].image,
+    gallery: productImages["turtle-incense-holder"].gallery,
     badge: "Pure Solid Brass",
     description:
       "Heirloom incense burner forged in solid brass representing Kurma, the sacred tortoise of longevity and perseverance. Detailed with intricate paisley repoussé carvings and center burner aperture.",
@@ -847,12 +806,8 @@ export const PRODUCTS: ProductSKU[] = [
     category: "Gift Boxes",
     price: 2499,
     originalPrice: 2999,
-    image: "/images/product/empty-marble-clean.png",
-    gallery: [
-      "/images/product/empty-marble-clean.png",
-      "/images/product/image9.png",
-      "/images/product/image.png",
-    ],
+    image: productImages["empty-marble-box"].image,
+    gallery: productImages["empty-marble-box"].gallery,
     badge: "Heirloom Keepsake",
     description:
       "The signature Kurma Green Marble trunk presented in an open, empty configuration. Lined with rich plush velvet, this box is crafted for personal jewelry, treasured prayer beads, gemstones, or precious heirlooms.",

@@ -32,29 +32,10 @@ export default function GiftTrunksPage() {
 
   const { products } = useProducts();
 
-  // Gift Trunks & Suites synchronized with Neon database and curated portrait images
-  const trunkProducts = useMemo(() => {
-    const list = products.filter((p) => p.category === "Gift Boxes");
-    const imageOverrides: Record<string, string> = {
-      "mdf-gift-box": "/images/product/initial-box-mdf.jpg",
-      "marble-gift-box": "/images/product/initial-box-marble.jpg",
-      "5-elements-suite": "/images/product/initial-box-suite.jpg",
-      "empty-marble-box": "/images/product/initial-box-empty-marble.jpg",
-    };
-    return list.map((p) => {
-      if (imageOverrides[p.id]) {
-        return {
-          ...p,
-          image: imageOverrides[p.id],
-          gallery: [
-            imageOverrides[p.id],
-            ...(p.gallery?.filter((g) => g !== imageOverrides[p.id]) || []),
-          ],
-        };
-      }
-      return p;
-    });
-  }, [products]);
+  const trunkProducts = useMemo(
+    () => products.filter((product) => product.category === "Gift Boxes"),
+    [products]
+  );
 
   const bespokeFeatures = [
     {

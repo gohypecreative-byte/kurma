@@ -1,13 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Check } from "lucide-react";
+import { ShoppingBag, Check, Heart } from "lucide-react";
+import styles from "./category-showcase.module.css";
+import cutoutImages from "@/lib/product-cutouts.json";
 import { useProducts } from "@/lib/products-context";
 import { useCurrency } from "@/lib/currency";
+import { useWishlist } from "@/lib/wishlist-context";
 import { createCartItemId, ProductSKU } from "@/lib/products";
 import { CartItem } from "@/components/cart/cart-drawer";
+
+const productCutouts: Record<string, string> = cutoutImages;
 
 interface CategoryShowcaseProps {
   onAddToCart: (item: CartItem) => void;
@@ -15,28 +20,14 @@ interface CategoryShowcaseProps {
 
 export function CategoryShowcase({ onAddToCart }: CategoryShowcaseProps) {
   const { products } = useProducts();
-  const { formatPrice, getUnitPrice, getOriginalPrice, formatAmount } =
-    useCurrency();
-  const [activeCategory, setActiveCategory] = useState<string>("Gift Boxes");
+  const { formatPrice, getUnitPrice, getOriginalPrice, formatAmount } = useCurrency();
+  const { isInWishlist, toggleWishlist } = useWishlist();
   const [addedId, setAddedId] = useState<string | null>(null);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const categories = useMemo(() => {
-    return Array.from(
-      new Set(
-        products
-          .map((p) => p.category as string)
-          .filter((c) => c && c !== "Brassware" && c !== "Accessories")
-      )
-    );
-  }, [products]);
-
-  const filteredProducts = useMemo(() => {
-    const current = categories.includes(activeCategory)
-      ? activeCategory
-      : categories[0];
-    if (!current) return products;
-    return products.filter((p) => p.category === current);
-  }, [products, activeCategory, categories]);
+  useEffect(() => () => {
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+  }, []);
 
   const handleAdd = (product: ProductSKU) => {
     onAddToCart({
@@ -49,122 +40,70 @@ export function CategoryShowcase({ onAddToCart }: CategoryShowcaseProps) {
       quantity: 1,
     });
     setAddedId(product.id);
-    setTimeout(() => setAddedId(null), 1400);
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => setAddedId(null), 1400);
   };
 
   if (products.length === 0) return null;
 
   return (
-    <section
-      id="category-showcase"
-      className="relative w-full bg-cover bg-center bg-no-repeat text-[#1C1B18] py-14 sm:py-20 px-4 sm:px-8 lg:px-14"
-      style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
-    >
-      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
-        {/* Centered Heading */}
-        <div className="text-center space-y-2">
-          <h2 className="text-[#1C1B18] font-normal">Shop By Category</h2>
+    <section id="category-showcase" className={styles.section} aria-labelledby="collections-heading">
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <div>
+            <h2 id="collections-heading" className={styles.heading}>Discover all products</h2>
+            <p className={styles.description}>Thoughtful gifts, elemental scents, and pieces for your daily rituals.</p>
+          </div>
+          <p className={styles.count}>{products.length} products</p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {categories.map((cat) => {
-            const isActive = cat === activeCategory;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 sm:px-5 py-2 rounded-md text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#123D2D] text-white border border-[#123D2D] shadow-sm"
-                    : "bg-white text-stone-600 border border-stone-200 hover:bg-[#123D2D] hover:text-white hover:border-[#123D2D]"
-                }`}
-              >
-                {cat === "Fragrances" ? "Incense" : cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Product Cards Grid (Single Row of up to 4 Products) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          {filteredProducts.slice(0, 4).map((product) => {
-            const regOriginal = getOriginalPrice(
-              product.originalPrice,
-              product.id,
-              product.name
-            );
-            const regPrice = getUnitPrice(
-              product.price,
-              product.id,
-              product.name
-            );
+        <div id="collection-products" className={styles.grid}>
+          {products.map((product) => {
+            const original = getOriginalPrice(product.originalPrice, product.id, product.name);
+            const price = getUnitPrice(product.price, product.id, product.name);
             const isAdded = addedId === product.id;
+            const isSaved = isInWishlist(product.id);
+            const displayImage = productCutouts[product.image] ?? product.image;
+            const soldOut = product.stock !== undefined && product.stock <= 0;
 
             return (
-              <div key={product.id} className="flex flex-col group">
-                {/* Image Card */}
-                <Link
-                  href={`/products/${product.id}`}
-                  className="block relative aspect-[3/4] w-full overflow-hidden rounded-xl"
-                >
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  />
+              <article key={product.id} className={styles.card}>
+                <button type="button" className={styles.wishlist} aria-pressed={isSaved}
+                  aria-label={`${isSaved ? "Remove" : "Save"} ${product.name} ${isSaved ? "from" : "to"} wishlist`}
+                  onClick={() => toggleWishlist({
+                    id: product.id, skuId: product.id, name: product.name, image: product.image,
+                    price, priceDisplay: formatPrice(product.price, product.id, product.name),
+                  })}>
+                  <Heart size={21} strokeWidth={1.5} fill={isSaved ? "currentColor" : "none"} aria-hidden="true" />
+                </button>
+                <Link href={`/products/${product.id}`} className={styles.imageLink}>
+                  <Image src={displayImage} alt={product.name} fill className={styles.image}
+                    sizes="(max-width: 380px) 90vw, (max-width: 800px) 45vw, (max-width: 1100px) 30vw, 23vw" />
                 </Link>
-
-                {/* Minimal Footer: Title + Price on Left, Cart Icon on Right */}
-                <div className="mt-3 flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <Link href={`/products/${product.id}`} className="block">
-                      <h3 className="text-xs sm:text-sm font-semibold text-black line-clamp-1 group-hover:text-[#092B20] transition-colors">
-                        {product.name}
-                      </h3>
-                    </Link>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="text-xs sm:text-sm font-semibold text-black">
-                        {formatPrice(product.price, product.id, product.name)}
-                      </span>
-                      {regOriginal && regOriginal > regPrice && (
-                        <span className="text-[11px] text-stone-600 line-through">
-                          {formatAmount(regOriginal)}
-                        </span>
-                      )}
+                <div className={styles.details}>
+                  <Link href={`/products/${product.id}`} className={styles.nameLink}>
+                    <h3 className={styles.name}>{product.name}</h3>
+                  </Link>
+                  <p className={styles.subtitle}>{product.subtitle || product.description}</p>
+                  <div className={styles.purchaseRow}>
+                    <div className={styles.prices}>
+                      <span className={styles.price}>{formatPrice(product.price, product.id, product.name)}</span>
+                      {original && original > price ? <del className={styles.original}>{formatAmount(original)}</del> : null}
                     </div>
+                    <button type="button" onClick={() => handleAdd(product)} className={styles.addButton}
+                      disabled={soldOut}
+                      title={soldOut ? "Sold out" : isAdded ? "Added to bag" : "Add to bag"}
+                      aria-label={soldOut ? `${product.name} is sold out` : isAdded ? `${product.name} added to bag` : `Add ${product.name} to bag`}>
+                      {isAdded ? <Check size={20} strokeWidth={1.6} aria-hidden="true" /> : <ShoppingBag size={20} strokeWidth={1.6} aria-hidden="true" />}
+                    </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleAdd(product)}
-                    aria-label={`Add ${product.name} to cart`}
-                    className="p-1.5 text-black hover:text-[#092B20] transition-colors cursor-pointer shrink-0"
-                  >
-                    {isAdded ? (
-                      <Check className="w-4 h-4 text-emerald-700" />
-                    ) : (
-                      <ShoppingCart className="w-4 h-4 stroke-[1.75]" />
-                    )}
-                  </button>
+                  {soldOut && <span className={styles.stock}>Sold out</span>}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
-
-        {/* View All Button */}
-        <div className="flex justify-center pt-2">
-          <Link
-            href="/shop"
-            className="inline-flex items-center justify-center rounded-md bg-white border border-stone-200 px-8 py-3 text-xs font-semibold uppercase tracking-wider text-stone-700 hover:bg-[#123D2D] hover:text-white hover:border-[#123D2D] active:bg-[#123D2D] active:text-white transition-all shadow-sm"
-          >
-            View All
-          </Link>
-        </div>
+        <span className={styles.status} role="status">{addedId ? "Product added to bag" : ""}</span>
       </div>
     </section>
   );

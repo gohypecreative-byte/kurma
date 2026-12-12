@@ -41,7 +41,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Handwoven Classic",
     rating: 5.0,
     reviewsCount: 48,
-    image: "/kurma-images/Kurma Fire/White background/DSC09490.JPG",
+    image: "/uploads/product-1796624817091-hufpa6m.jpg",
     description: "An elegant gift presentation featuring a handwoven wicker basket lined with dark emerald raw silk, emerald silk gift pouch with gold tie, handcrafted Ganesha medallion, and 3 luxury agarbatti stick boxes.",
     inclusions: ["3 Packs Artisanal Agarbatti Sticks", "Handcrafted Silk Gift Pouch", "Brass-plated Ganesha Keepsake", "Handwoven Wicker Basket"]
   },
@@ -57,7 +57,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Spiritual Luxury",
     rating: 4.9,
     reviewsCount: 62,
-    image: "/kurma-images/Kurma Space/White background/DSC09499.JPG",
+    image: "/uploads/product-1796625694607-wdq11t0.jpg",
     description: "Elevate your meditation sanctuary with this serene rosewood pedestal set featuring an antique solid brass Buddha idol, traditional brass diya lamp, and five elemental agarbatti boxes.",
     inclusions: ["Meditative Brass Buddha Idol", "Polished Hardwood Burner Base", "5 Elemental Agarbatti Suites (135 sticks)", "Kurma Ritual Guide"]
   },
@@ -73,7 +73,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Signature Suite",
     rating: 5.0,
     reviewsCount: 39,
-    image: "/kurma-images/Other products ( white background)/Case/DSC09736.jpg",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "A thoughtful gift tray for tea lovers and mindfulness seekers, combining a premium artisan ceramic cup, embossed brass canister of Organic Tea, and 3 luxury agarbatti stick boxes.",
     inclusions: ["Handcrafted Leatherette Tray", "Artisan Ceramic Cup", "Embossed Brass Canister of Organic Tea", "3 Luxury Agarbatti Suites", "Brass Diya Holder"]
   },
@@ -89,7 +89,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Heirloom Edition",
     rating: 4.9,
     reviewsCount: 54,
-    image: "/kurma-images/Other products ( white background)/Kurma stands/DSC09562.JPG",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Unbox timeless tradition with this vintage slatted wooden chest housing premium agarbatti boxes, a rustic natural burlap pouch with a gold wax seal, and a solid brass turtle burner.",
     inclusions: ["Slatted Wooden Chest with Clasp", "Natural Jute Sack with Seal", "3 Agarbatti Suites (81 sticks)", "Brass Turtle Incense Holder"]
   },
@@ -105,7 +105,7 @@ export const HAMPER_ITEMS: HamperItem[] = [
     tag: "Ceremonial Suite",
     rating: 5.0,
     reviewsCount: 71,
-    image: "/kurma-images/Kurma Earth/White background/DSC09471.JPG",
+    image: "/uploads/product-1796625590279-lxg18z0.jpg",
     description: "Crafted for festive rituals and daily prayers, this tray includes an engraved brass thali, twin glowing brass oil lamps, a golden Ganesha idol, and fragrant agarbatti packs.",
     inclusions: ["Engraved Brass Puja Thali", "Twin Artisan Brass Diyas", "Solid Brass Ganesha Idol", "2 Premium Agarbatti Stick Boxes"]
   },

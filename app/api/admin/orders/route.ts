@@ -46,7 +46,7 @@ export async function GET(req: Request) {
       city: o.city || "Mumbai, MH",
       date: o.dateFormatted || new Date(o.createdAt).toLocaleDateString(),
       boxTitle: o.boxTitle || (o.items[0]?.name ? `${o.items[0].name} Suite` : "Bespoke Hamper"),
-      boxImage: o.boxImage || o.items[0]?.image || "/images/product/marble-box-clean.png",
+      boxImage: o.boxImage || o.items[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
       itemsCount: o.items.reduce((sum: number, it: any) => sum + it.quantity, 0) || 1,
       items: o.items.map((it: any) => ({
         sku: it.sku || it.productId,
@@ -147,7 +147,7 @@ export async function POST(req: Request) {
         city: city || "Mumbai, MH",
         dateFormatted: "Just now",
         boxTitle: boxTitle || "Celebration Hamper",
-        boxImage: boxImage || "/images/product/mdf-box-clean.png",
+        boxImage: boxImage || "/uploads/product-1796626526892-93fe7oc.jpg",
         totalAmount: Number(totalAmount) || 2499,
         paymentMethod: paymentMethod || "UPI",
         paymentStatus: paymentStatus || "Paid",

@@ -1,0 +1,1443 @@
+{
+  "removed": [
+    {
+      "path": "public/Banner image/Gemini_Generated_Image_l4daidl4daidl4da-clean.png",
+      "bytes": 8055252,
+      "reasons": []
+    },
+    {
+      "path": "public/images/scroll-air.jpg",
+      "bytes": 94784,
+      "reasons": []
+    },
+    {
+      "path": "public/images/scroll-water.jpg",
+      "bytes": 122806,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/about-hero-banner.jpg",
+      "bytes": 332887,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Gemini_Generated_Image_ds79pds79pds79pd.png",
+      "bytes": 5620907,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/about/corner-incense.png",
+      "bytes": 734175,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/about/corner-lotus.png",
+      "bytes": 1228472,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/about/corner-sandalwood.png",
+      "bytes": 1273108,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/about/philosophy.jpg",
+      "bytes": 90509,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/bestsellers/bestseller-1.jpg",
+      "bytes": 109911,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/bestsellers/bestseller-3.jpg",
+      "bytes": 158574,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/bestsellers/bestseller-4.jpg",
+      "bytes": 115660,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/brass-square-holder/dark.jpg",
+      "bytes": 75832,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/brass-square-holder/main.jpg",
+      "bytes": 81084,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/brass-square-holder/stick-angle.jpg",
+      "bytes": 74245,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/brass-square-holder/stick-front.jpg",
+      "bytes": 49555,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/brass-square-holder/stick-top.jpg",
+      "bytes": 93056,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/elements-mobile/air.jpg",
+      "bytes": 94784,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/elements-mobile/earth.jpg",
+      "bytes": 143578,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/elements-mobile/fire.jpg",
+      "bytes": 110246,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/elements-mobile/space.jpg",
+      "bytes": 124302,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/elements-mobile/water.jpg",
+      "bytes": 122806,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Bag/AA4145BE-9DCA-48C7-9061-19B158D9F652.png",
+      "bytes": 1307884,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Bag/B147F875-8031-4769-8167-A7D869AF836E.png",
+      "bytes": 1399788,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/12AE8679-8BC3-4BAC-B0E8-2AB08F75ED2F.png",
+      "bytes": 2035862,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/5BBA58A7-1C17-4E79-B1E2-BB64FBCD7676.png",
+      "bytes": 1775878,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/8159E8C6-CDB7-4408-8FC1-BA540575F1C1.png",
+      "bytes": 1989285,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/935251C5-4BDD-448C-A1F5-5F074A9AF606.png",
+      "bytes": 1619268,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/9AA27705-59BC-4028-A21A-270CD8F2AE64.png",
+      "bytes": 1948273,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/DSC09736.jpg",
+      "bytes": 4877725,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/DSC09757.jpg",
+      "bytes": 3490284,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/DSC09760.jpg",
+      "bytes": 801416,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/DSC09781.jpg",
+      "bytes": 5427358,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Case/Remove background project - 06 December 2026 at 22.05.04.jpg",
+      "bytes": 3045481,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09562.JPG",
+      "bytes": 4427891,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09652.JPG",
+      "bytes": 7053973,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09654.JPG",
+      "bytes": 7297344,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09656.JPG",
+      "bytes": 8034491,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09659.JPG",
+      "bytes": 5875374,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09662.JPG",
+      "bytes": 5231029,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09665.JPG",
+      "bytes": 4847897,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09667.JPG",
+      "bytes": 4588701,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09668.JPG",
+      "bytes": 4633928,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09671.JPG",
+      "bytes": 3615338,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09678.JPG",
+      "bytes": 3966823,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09679(1).JPG",
+      "bytes": 4743380,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Kurma stands/DSC09679.JPG",
+      "bytes": 4743380,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Medal/1D1A5410-F205-449E-A5FC-E7B41B31B6FF.png",
+      "bytes": 1587220,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Medal/3BC14936-EBE6-4C8D-8B42-2CF48116B792.png",
+      "bytes": 1753785,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Medal/DSC09687(1).jpg",
+      "bytes": 5029447,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/Medal/DSC09687.jpg",
+      "bytes": 5029447,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/12AE8679-8BC3-4BAC-B0E8-2AB08F75ED2F.png",
+      "bytes": 1579999,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/8159E8C6-CDB7-4408-8FC1-BA540575F1C1.png",
+      "bytes": 1310237,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/935251C5-4BDD-448C-A1F5-5F074A9AF606.png",
+      "bytes": 1032041,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/DSC09736.png",
+      "bytes": 10131985,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/DSC09757.png",
+      "bytes": 11257717,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/DSC09781.png",
+      "bytes": 17802140,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/kurma_product_1_transparent.png",
+      "bytes": 1090276,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/kurma_product_2_transparent.png",
+      "bytes": 1345310,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/case/Remove background project - 06 December 2026 at 22.05.04.png",
+      "bytes": 10024920,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/Kurma Air/DSC09513-Photoroom.png",
+      "bytes": 2350772,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/Kurma Earth/DSC09471-Photoroom.png",
+      "bytes": 3795820,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/Kurma Fire/DSC09491-Photoroom.png",
+      "bytes": 2721124,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/Kurma Space/DSC09517-Photoroom.png",
+      "bytes": 2889864,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Other products ( white background)/tranparent/Kurma Water/DSC09483-Photoroom.png",
+      "bytes": 2723995,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Water/White background/DSC09481.JPG",
+      "bytes": 8158534,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Water/White background/DSC09483.JPG",
+      "bytes": 7435856,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Water/White background/DSC09484.JPG",
+      "bytes": 8829645,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Water/White background/DSC09486.JPG",
+      "bytes": 8362073,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Water/White background/DSC09488.JPG",
+      "bytes": 8395636,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/Concept/5304BA71-63E8-4E58-BE0E-F5C5BA34C567.png",
+      "bytes": 335443,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/Concept/79310B13-BCB7-422B-8A5A-FB1521F5DFDF.png",
+      "bytes": 1852721,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/Concept/830B75A1-0296-487C-99F2-C1A9BE1C86A8.png",
+      "bytes": 275115,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/Concept/CE20D0F1-D800-416C-8246-6F5061AECE59.png",
+      "bytes": 2808988,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/White background/DSC09499.JPG",
+      "bytes": 7639280,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/White background/DSC09501.JPG",
+      "bytes": 7603732,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/White background/DSC09504.JPG",
+      "bytes": 7655270,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/White background/DSC09505.JPG",
+      "bytes": 7632587,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Space/White background/DSC09517.JPG",
+      "bytes": 5699597,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/Concept/DDFD7159-E71B-46C3-A148-C99D061C91B3.jpg",
+      "bytes": 684941,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/Concept/DSC09633.JPG",
+      "bytes": 11160666,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09490.JPG",
+      "bytes": 6745821,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09491.JPG",
+      "bytes": 7039660,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09492.JPG",
+      "bytes": 6682472,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09493.JPG",
+      "bytes": 6890873,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09495.JPG",
+      "bytes": 6906424,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Fire/White background/DSC09498.JPG",
+      "bytes": 6631975,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Earth/White background/DSC09471.JPG",
+      "bytes": 10043898,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Earth/White background/DSC09472.JPG",
+      "bytes": 8923822,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Earth/White background/DSC09479.JPG",
+      "bytes": 7036307,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Earth/White background/DSC09480.JPG",
+      "bytes": 8028936,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09506.JPG",
+      "bytes": 6315386,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09507.JPG",
+      "bytes": 7049337,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09509.JPG",
+      "bytes": 6980117,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09510.JPG",
+      "bytes": 6901466,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09511.JPG",
+      "bytes": 6854440,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09513.JPG",
+      "bytes": 7130496,
+      "reasons": []
+    },
+    {
+      "path": "public/kurma-images/Kurma Air/White background/DSC09514.JPG",
+      "bytes": 6917037,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-banner-1.jpg",
+      "bytes": 717173,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-banner-2.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-banner-3.jpg",
+      "bytes": 656371,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner-alt.jpg",
+      "bytes": 684039,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner-new.jpg",
+      "bytes": 816639,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner-no-smoke.jpg",
+      "bytes": 752320,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner-v2.jpg",
+      "bytes": 717173,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner-with-smoke.jpg",
+      "bytes": 816639,
+      "reasons": []
+    },
+    {
+      "path": "public/images/about/about-hero-banner.jpg",
+      "bytes": 717173,
+      "reasons": []
+    },
+    {
+      "path": "public/images/contact/contact-banner-1.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/contact/contact-banner-2.jpg",
+      "bytes": 717173,
+      "reasons": []
+    },
+    {
+      "path": "public/images/contact/contact-banner-3.jpg",
+      "bytes": 661227,
+      "reasons": []
+    },
+    {
+      "path": "public/images/contact/contact-banner-no-smoke.jpg",
+      "bytes": 661227,
+      "reasons": []
+    },
+    {
+      "path": "public/images/contact/contact-hero-banner.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-5-elements-widescreen.jpg",
+      "bytes": 588185,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-5-elements.jpg",
+      "bytes": 706543,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-corporate-marble-widescreen.jpg",
+      "bytes": 340480,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-corporate-marble.jpg",
+      "bytes": 716806,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-elements-banner-v4.jpg",
+      "bytes": 784465,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-wedding-trunk-banner-v2.jpg",
+      "bytes": 490300,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-wedding-trunk-widescreen.jpg",
+      "bytes": 490300,
+      "reasons": []
+    },
+    {
+      "path": "public/images/customizer/customise-wedding-trunk.jpg",
+      "bytes": 744652,
+      "reasons": []
+    },
+    {
+      "path": "public/images/footer/kurma-footer-landscape.jpg",
+      "bytes": 681444,
+      "reasons": []
+    },
+    {
+      "path": "public/images/footer/kurma-footer-products.jpg",
+      "bytes": 770902,
+      "reasons": []
+    },
+    {
+      "path": "public/images/gifting/suite-1.png",
+      "bytes": 667094,
+      "reasons": []
+    },
+    {
+      "path": "public/images/gifting/suite-2.png",
+      "bytes": 787478,
+      "reasons": []
+    },
+    {
+      "path": "public/images/gifting/suite-3.png",
+      "bytes": 560524,
+      "reasons": []
+    },
+    {
+      "path": "public/images/gifting/suite-4.png",
+      "bytes": 485091,
+      "reasons": []
+    },
+    {
+      "path": "public/images/gifting/suite-5.png",
+      "bytes": 466503,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-1.jpg",
+      "bytes": 875069,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-10.jpg",
+      "bytes": 771050,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-11.jpg",
+      "bytes": 791811,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-12.jpg",
+      "bytes": 726973,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-2.jpg",
+      "bytes": 685606,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-3.jpg",
+      "bytes": 783459,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-4.jpg",
+      "bytes": 918619,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-5.jpg",
+      "bytes": 953855,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-6.jpg",
+      "bytes": 748383,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-7.jpg",
+      "bytes": 817957,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-8.jpg",
+      "bytes": 824410,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hampers/hamper-9.jpg",
+      "bytes": 918114,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/agarbatti-hero.jpg",
+      "bytes": 807445,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-clean.jpg",
+      "bytes": 291436,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-custom.jpg",
+      "bytes": 299253,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-mobile-v2.jpg",
+      "bytes": 719606,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-mobile-v3.jpg",
+      "bytes": 721834,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-mobile-v4.jpg",
+      "bytes": 799966,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-mobile.jpg",
+      "bytes": 799966,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-new.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-no-smoke.jpg",
+      "bytes": 661620,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-refined.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-v2.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-v3.jpg",
+      "bytes": 291709,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-v4.jpg",
+      "bytes": 649516,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner-v5.jpg",
+      "bytes": 637452,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-hero-banner.jpg",
+      "bytes": 802211,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/kurma-walnut-campaign.png",
+      "bytes": 2214254,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/smoke-clean-crop.jpg",
+      "bytes": 14305,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/smoke-crop-v2.jpg",
+      "bytes": 15657,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/smoke-crop.jpg",
+      "bytes": 15657,
+      "reasons": []
+    },
+    {
+      "path": "public/images/hero/test-shifted-full.jpg",
+      "bytes": 398553,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/air-3d.png",
+      "bytes": 57924,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/air-front.png",
+      "bytes": 564390,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/air-portrait.jpg",
+      "bytes": 680626,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/banner-5-elements.jpg",
+      "bytes": 749530,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/banner-marble-box.jpg",
+      "bytes": 590495,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/bookmark.png",
+      "bytes": 103387,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/brass-turtle-banner-hd.jpg",
+      "bytes": 555856,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/brass-turtle-banner.jpg",
+      "bytes": 627444,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/earth-3d.png",
+      "bytes": 86252,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/earth-portrait.jpg",
+      "bytes": 735318,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/empty-marble-clean.png",
+      "bytes": 528292,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fire-3d.png",
+      "bytes": 65157,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fire-portrait.jpg",
+      "bytes": 680858,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-air.jpg",
+      "bytes": 680626,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-earth.jpg",
+      "bytes": 686392,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-fire.jpg",
+      "bytes": 702566,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-royal-oudh.jpg",
+      "bytes": 675417,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-sandalwood.jpg",
+      "bytes": 735318,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-space.jpg",
+      "bytes": 675417,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-temple-flora.jpg",
+      "bytes": 680626,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/fragrance-water.jpg",
+      "bytes": 668598,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/image1.png",
+      "bytes": 1752511,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/image2.png",
+      "bytes": 1854104,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/image3.png",
+      "bytes": 1620295,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/image4.png",
+      "bytes": 1612461,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/image5.png",
+      "bytes": 1817788,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/initial-box-empty-marble.jpg",
+      "bytes": 694635,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/initial-box-mdf.jpg",
+      "bytes": 633195,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/marble-portrait.jpg",
+      "bytes": 771351,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/medallion.png",
+      "bytes": 120934,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/shop-suite-showcase.jpg",
+      "bytes": 975676,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/space-3d.png",
+      "bytes": 66400,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/space-front.png",
+      "bytes": 666768,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/space-portrait.jpg",
+      "bytes": 675417,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-5-elements-banner.jpg",
+      "bytes": 816125,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-5-elements-fullscreen-dark.jpg",
+      "bytes": 808959,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-corporate-fullscreen-beige.jpg",
+      "bytes": 599852,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-corporate-fullscreen-dark.jpg",
+      "bytes": 779773,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-wedding-fullscreen-beige.jpg",
+      "bytes": 696977,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/suite-wedding-fullscreen-dark.jpg",
+      "bytes": 960942,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/turtle-holder-portrait.jpg",
+      "bytes": 616644,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/turtle-holder.png",
+      "bytes": 119327,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/water-3d.png",
+      "bytes": 73043,
+      "reasons": []
+    },
+    {
+      "path": "public/images/product/water-portrait.jpg",
+      "bytes": 696884,
+      "reasons": []
+    },
+    {
+      "path": "public/images/products/agarbatti-temple-flora.jpg",
+      "bytes": 864171,
+      "reasons": []
+    },
+    {
+      "path": "public/images/shop/shop-hero-banner-beige.jpg",
+      "bytes": 752115,
+      "reasons": []
+    },
+    {
+      "path": "public/images/shop/shop-hero-banner-new.jpg",
+      "bytes": 756191,
+      "reasons": []
+    },
+    {
+      "path": "public/images/shop/shop-hero-banner-v2.jpg",
+      "bytes": 838201,
+      "reasons": []
+    },
+    {
+      "path": "public/images/shop/shop-hero-banner-widescreen.jpg",
+      "bytes": 380485,
+      "reasons": []
+    },
+    {
+      "path": "public/images/shop/shop-hero-banner.jpg",
+      "bytes": 770902,
+      "reasons": []
+    },
+    {
+      "path": "public/images/textures/green-texture.png",
+      "bytes": 461396,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/box-front.png",
+      "bytes": 101340,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/box-lid-inner.png",
+      "bytes": 115306,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/box-lid-top.png",
+      "bytes": 250957,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/box-tray.png",
+      "bytes": 376021,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/boxes-only-test.png",
+      "bytes": 284204,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/full-marble-tray.png",
+      "bytes": 417395,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/kurma-brass-turtle-3d.png",
+      "bytes": 55703,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/product-suite-elevated.png",
+      "bytes": 608116,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/suite-5-elements-tray.png",
+      "bytes": 283934,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/velvet-products-tray.png",
+      "bytes": 322924,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-air.png",
+      "bytes": 65321,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-booklet.png",
+      "bytes": 82429,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-earth.png",
+      "bytes": 63057,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-fire.png",
+      "bytes": 63760,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-space.png",
+      "bytes": 72593,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-turtle.png",
+      "bytes": 101214,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/items/item-water.png",
+      "bytes": 72483,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/air-clean.jpg",
+      "bytes": 56812,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/air-v2.jpg",
+      "bytes": 56812,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/air.jpg",
+      "bytes": 31854,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/earth-clean.jpg",
+      "bytes": 83304,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/earth-v2.jpg",
+      "bytes": 83304,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/earth.jpg",
+      "bytes": 43859,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/fire-clean.jpg",
+      "bytes": 66179,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/fire-v2.jpg",
+      "bytes": 66179,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/fire.jpg",
+      "bytes": 38574,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/space-clean.jpg",
+      "bytes": 101447,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/space-v2.jpg",
+      "bytes": 101447,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/space.jpg",
+      "bytes": 47805,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/water-clean.jpg",
+      "bytes": 80452,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/water-v2.jpg",
+      "bytes": 80452,
+      "reasons": []
+    },
+    {
+      "path": "public/images/unboxing/products/water.jpg",
+      "bytes": 44163,
+      "reasons": []
+    },
+    {
+      "path": "public/Banner image/mobile/Gemini_Generated_Image_6dyv3b6dyv3b6dyv-clean.png",
+      "bytes": 7362399,
+      "reasons": []
+    },
+    {
+      "path": "scripts/crop-slots.png",
+      "bytes": 29682,
+      "reasons": []
+    },
+    {
+      "path": "scratch/crop_bot.jpg",
+      "bytes": 13460,
+      "reasons": []
+    },
+    {
+      "path": "scratch/crop_mid.jpg",
+      "bytes": 69859,
+      "reasons": []
+    },
+    {
+      "path": "scratch/crop_top.jpg",
+      "bytes": 12306,
+      "reasons": []
+    },
+    {
+      "path": "scratch/test_box_base_open.png",
+      "bytes": 406401,
+      "reasons": []
+    },
+    {
+      "path": "scratch/test_front.png",
+      "bytes": 104927,
+      "reasons": []
+    },
+    {
+      "path": "scratch/test_lid_inner.png",
+      "bytes": 198398,
+      "reasons": []
+    },
+    {
+      "path": "scratch/test_lid_top.png",
+      "bytes": 259362,
+      "reasons": []
+    }
+  ],
+  "retainedCount": 153,
+  "removedCount": 251,
+  "removedBytes": 509276372,
+  "reason": "Not referenced by source files or current database image fields. Uploads, logos, and brand assets preserved.",
+  "retainedUploads": 66,
+  "productImageChanges": [
+    {
+      "id": "marble-gift-box",
+      "before": {
+        "image": "/uploads/product-1796626526892-93fe7oc.jpg",
+        "gallery": [
+          "/uploads/product-1796626536848-mbq00hk.png",
+          "/uploads/product-1796626544683-zyzqjxu.jpg",
+          "/uploads/product-1796626560516-3vqemfk.jpg",
+          "/uploads/product-1796626614847-682ll4f.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796625730918-ex50rwp.png",
+        "gallery": [
+          "/uploads/product-1796625730918-ex50rwp.png",
+          "/uploads/product-1796625747284-srgo0l4.png",
+          "/uploads/product-1796625774305-ks7oriq.png",
+          "/uploads/product-1796625801794-x573mb8.png",
+          "/uploads/product-1796626566702-1gzzwpu.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fragrance-earth",
+      "before": {
+        "image": "/uploads/product-1796625590279-lxg18z0.jpg",
+        "gallery": [
+          "/uploads/product-1796625598563-g3tvt9w.jpg",
+          "/uploads/product-1796625603634-6ig3gbw.jpg",
+          "/uploads/product-1796625608709-8fhr3sa.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796625590279-lxg18z0.jpg",
+        "gallery": [
+          "/uploads/product-1796625590279-lxg18z0.jpg",
+          "/uploads/product-1796625598563-g3tvt9w.jpg",
+          "/uploads/product-1796625603634-6ig3gbw.jpg",
+          "/uploads/product-1796625608709-8fhr3sa.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fragrance-water",
+      "before": {
+        "image": "/uploads/product-1796624894941-ekaafdi.jpg",
+        "gallery": [
+          "/uploads/product-1796625487751-f8rq8rf.jpg",
+          "/uploads/product-1796625495080-54iqfvx.jpg",
+          "/uploads/product-1796625500548-99zr7qt.jpg",
+          "/uploads/product-1796625505913-mwn5yky.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796624894941-ekaafdi.jpg",
+        "gallery": [
+          "/uploads/product-1796624894941-ekaafdi.jpg",
+          "/uploads/product-1796625487751-f8rq8rf.jpg",
+          "/uploads/product-1796625495080-54iqfvx.jpg",
+          "/uploads/product-1796625500548-99zr7qt.jpg",
+          "/uploads/product-1796625505913-mwn5yky.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fragrance-fire",
+      "before": {
+        "image": "/uploads/product-1796624817091-hufpa6m.jpg",
+        "gallery": [
+          "/uploads/product-1796624825199-vr2ofqf.jpg",
+          "/uploads/product-1796624829864-kairmvy.jpg",
+          "/uploads/product-1796624838805-gevcp33.jpg",
+          "/uploads/product-1796624846000-9bn3qwl.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796624817091-hufpa6m.jpg",
+        "gallery": [
+          "/uploads/product-1796624817091-hufpa6m.jpg",
+          "/uploads/product-1796624825199-vr2ofqf.jpg",
+          "/uploads/product-1796624829864-kairmvy.jpg",
+          "/uploads/product-1796624838805-gevcp33.jpg",
+          "/uploads/product-1796624846000-9bn3qwl.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fragrance-air",
+      "before": {
+        "image": "/uploads/product-1796625196955-73jnupi.jpg",
+        "gallery": [
+          "/uploads/product-1796625177231-cxuqlhg.jpg",
+          "/uploads/product-1796625241333-ty6qxfv.jpg",
+          "/uploads/product-1796625215290-ke3a1uz.jpg",
+          "/uploads/product-1796625209728-oq33io3.jpg",
+          "/uploads/product-1796625187067-ufwjq83.jpg",
+          "/uploads/product-1796625220947-sjrj3s0.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796625241333-ty6qxfv.jpg",
+        "gallery": [
+          "/uploads/product-1796625241333-ty6qxfv.jpg",
+          "/uploads/product-1796625220947-sjrj3s0.jpg",
+          "/uploads/product-1796625196955-73jnupi.jpg",
+          "/uploads/product-1796625187067-ufwjq83.jpg",
+          "/uploads/product-1796625209728-oq33io3.jpg",
+          "/uploads/product-1796625215290-ke3a1uz.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fragrance-space",
+      "before": {
+        "image": "/uploads/product-1796625671276-klri5vg.jpg",
+        "gallery": [
+          "/uploads/product-1796625676484-brs58zs.jpg",
+          "/uploads/product-1796625681298-2hjfn94.jpg",
+          "/uploads/product-1796625686484-kis124r.jpg",
+          "/uploads/product-1796625694607-wdq11t0.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796625694607-wdq11t0.jpg",
+        "gallery": [
+          "/uploads/product-1796625694607-wdq11t0.jpg",
+          "/uploads/product-1796625671276-klri5vg.jpg",
+          "/uploads/product-1796625676484-brs58zs.jpg",
+          "/uploads/product-1796625681298-2hjfn94.jpg",
+          "/uploads/product-1796625686484-kis124r.jpg"
+        ]
+      }
+    },
+    {
+      "id": "kurma-brass-turtle",
+      "before": {
+        "image": "/kurma-images/Other products ( white background)/Kurma stands/DSC09652.JPG",
+        "gallery": [
+          "/kurma-images/Other products ( white background)/Kurma stands/DSC09652.JPG",
+          "/kurma-images/Other products ( white background)/Kurma stands/DSC09562.JPG",
+          "/kurma-images/Other products ( white background)/Kurma stands/DSC09654.JPG"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796633164057-xr9qpp4.jpg",
+        "gallery": [
+          "/uploads/product-1796633164057-xr9qpp4.jpg",
+          "/uploads/product-1796633157166-2piwxyw.jpg",
+          "/uploads/product-1796633187954-m9t8d8f.jpg",
+          "/uploads/product-1796633170101-x9hm7sm.jpg",
+          "/uploads/product-1796633175215-v10finm.jpg",
+          "/uploads/product-1796633182069-x9ti24p.jpg"
+        ]
+      }
+    },
+    {
+      "id": "kurma-mdf-box",
+      "before": {
+        "image": "/kurma-images/Other products ( white background)/Case/DSC09736.jpg",
+        "gallery": [
+          "/kurma-images/Other products ( white background)/Case/DSC09757.jpg",
+          "/kurma-images/Other products ( white background)/Case/DSC09736.jpg",
+          "/kurma-images/Other products ( white background)/Case/DSC09760.jpg"
+        ]
+      },
+      "after": {
+        "image": "/uploads/product-1796626526892-93fe7oc.jpg",
+        "gallery": [
+          "/uploads/product-1796626526892-93fe7oc.jpg",
+          "/uploads/product-1796626536848-mbq00hk.png",
+          "/uploads/product-1796626560516-3vqemfk.jpg",
+          "/uploads/product-1796626544683-zyzqjxu.jpg",
+          "/uploads/product-1796626577883-3gao3ez.jpg",
+          "/uploads/product-1796626614847-682ll4f.jpg"
+        ]
+      }
+    }
+  ]
+}

@@ -227,7 +227,7 @@ function TrackOrderContent() {
             name: order?.boxTitle || "5 Elements Luxury Incense Suite & Brass Turtle Burner",
             price: order?.totalAmount || 4999,
             quantity: 1,
-            image: order?.boxImage || "/images/product/suite-clean.png",
+            image: order?.boxImage || "/uploads/product-1796625801794-x573mb8.png",
           },
         ];
 
@@ -323,7 +323,7 @@ function TrackOrderContent() {
                         className="relative w-16 h-16 sm:w-28 sm:h-28 rounded-xl bg-[#FAF7F2] border border-[#EAE3D8] p-1.5 sm:p-2 overflow-hidden shrink-0 flex items-center justify-center shadow-2xs hover:border-[#C5A45B] transition-colors group cursor-pointer"
                       >
                         <Image
-                          src={item.image || "/images/product/suite-clean.png"}
+                          src={item.image || "/uploads/product-1796625801794-x573mb8.png"}
                           alt={item.name}
                           fill
                           className="object-contain p-1 sm:p-1.5 transition-transform group-hover:scale-105"
@@ -631,7 +631,7 @@ function TrackOrderContent() {
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="relative w-9 h-9 rounded-lg bg-white shrink-0 overflow-hidden border border-[#EAE3D8] p-1 flex items-center justify-center">
                             <Image
-                              src={it.image || "/images/product/suite-clean.png"}
+                              src={it.image || "/uploads/product-1796625801794-x573mb8.png"}
                               alt={it.name}
                               fill
                               className="object-contain p-0.5"

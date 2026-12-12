@@ -47,27 +47,6 @@ export default function ShopPage() {
     [products]
   );
 
-  const getGiftBoxCardBg = (id: string) => {
-    switch (id) {
-      case "mdf-gift-box":
-        return "bg-[#332A1E] border border-[#DDD3C2]/40 shadow-sm";
-      case "marble-gift-box":
-      case "empty-marble-box":
-        return "bg-[#1C241B] border border-[#DDD3C2]/40 shadow-sm";
-      case "5-elements-suite":
-        return "bg-[#231C16] border border-[#DDD3C2]/40 shadow-sm";
-      default:
-        return "bg-[#1E1915] border border-[#DDD3C2]/40 shadow-sm";
-    }
-  };
-
-  const getFragranceCardBg = () => {
-    return "bg-white border border-[#DDD3C2] shadow-sm hover:shadow-md transition-all";
-  };
-
-  const getAccessoryCardBg = () => {
-    return "bg-white border border-[#DDD3C2] shadow-sm hover:shadow-md transition-all";
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900 selection:bg-[#eed08e] selection:text-[#1C1B18]">
@@ -89,22 +68,18 @@ export default function ShopPage() {
         </div>
       </section>
 
-      {/* Main Content Area - Luxury Dark Green Section */}
-      <main
-        className="relative z-10 -mt-6 rounded-t-[28px] flex-1 w-full bg-cover bg-center bg-no-repeat border-t border-b border-[#EAE3D5] text-[#1C1B18] py-10 sm:py-14 lg:py-16 px-3 min-[400px]:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
-        style={{ backgroundImage: "url('/images/scroll-showcase-bg.jpg')" }}
-      >
-        <div className="w-full max-w-[1520px] mx-auto space-y-10 sm:space-y-12">
-          {/* UNIFIED SECTION: SHOP ALL PRODUCTS */}
-          <section className="space-y-8 sm:space-y-10">
-            <div className="relative text-center border-b border-[#EAE3D5] pb-5 max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-serif text-[#1C1B18] font-normal tracking-tight text-center">
+      {/* Main Content Area */}
+      <main className="relative z-10 -mt-6 rounded-t-[28px] flex-1 w-full bg-[#FAF7F2] border-t border-[#EAE3D5] text-[#1C1B18] py-10 sm:py-14 lg:py-16 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="w-full max-w-[1360px] mx-auto space-y-10 sm:space-y-12">
+          <section className="space-y-7 sm:space-y-9">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] font-serif text-[#092B20] font-medium tracking-tight leading-tight">
                 Shop All Products
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
-              {giftBoxes.map((product) => (
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-[22px] gap-y-8 sm:gap-y-10">
+              {products.map((product) => (
                 <ProductCardItem
                   key={product.id}
                   product={product}
@@ -123,41 +98,14 @@ export default function ShopPage() {
                   containerAspect="aspect-[3/4]"
                   objectFit="object-cover object-center"
                   imagePadding="p-0"
-                  imageScale="group-hover:scale-100"
-                  cardBg="bg-[#092B20] border border-[#28513B]/60 shadow-md"
-                />
-              ))}
-
-              {fragrances.map((product) => (
-                <ProductCardItem
-                  key={product.id}
-                  product={product}
-                  activeMode="direct"
-                  addedId={addedId}
-                  onQuickAdd={handleQuickAdd}
-                  onCustomize={handleCustomize}
-                  badge={getProductBadge(product.id)}
-                  discount={getDiscountPercent(
-                    product.price,
-                    product.originalPrice
-                  )}
-                  cleanTitle={getCleanTitle(product)}
-                  variant="minimal"
-                  theme="light"
-                  containerAspect="aspect-[3/4]"
-                  objectFit="object-cover object-center"
-                  imagePadding="p-0"
-                  imageScale="group-hover:scale-100"
-                  cardBg="bg-[#092B20] border border-[#28513B]/60 shadow-md"
+                  imageScale="group-hover:scale-[1.03]"
+                  cardBg="bg-[#FAF7F2] border border-[#EAE3D5] rounded-xl"
                 />
               ))}
             </div>
           </section>
         </div>
       </main>
-
-      {/* Spacer gap before Footer */}
-      <div className="w-full h-8 sm:h-12 lg:h-14 bg-[#FAF8F5]" />
 
       {/* Footer */}
       <Footer />

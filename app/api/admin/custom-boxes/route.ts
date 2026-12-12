@@ -45,7 +45,7 @@ export async function POST(req: Request) {
         size: size || "8 x 8 x 4 cm",
         capacity: Number(capacity) || 4,
         price: Number(price) || 650,
-        image: image || "/images/product/mdf-box-clean.png",
+        image: image || "/uploads/product-1796626526892-93fe7oc.jpg",
         description: description || "Artisanal keepsake box.",
         active: active !== undefined ? Boolean(active) : true,
       },

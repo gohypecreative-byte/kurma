@@ -44,7 +44,7 @@ export async function POST(req: Request) {
         title: title.trim(),
         slug: cleanSlug,
         description: description || "",
-        image: image || "/images/product/mdf-box-clean.png",
+        image: image || "/uploads/product-1796626526892-93fe7oc.jpg",
         badge: badge || null,
         targetRevenue: Number(targetRevenue) || 50000,
         channels: channels || ["Online Storefront"],

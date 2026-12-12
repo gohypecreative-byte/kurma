@@ -46,7 +46,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full max-w-full overflow-hidden bg-[#FAF7F2] text-[#1C1B18] border-t border-[#EAE3D8] font-sans select-none">
+    <footer className="relative w-full max-w-full overflow-hidden bg-[#092B20] text-[#E8D9AE] border-t border-[#1a4a38] font-sans select-none">
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 pt-3 sm:pt-4 lg:pt-5 pb-5 sm:pb-6">
 
         {/* ========================================================================= */}
@@ -102,42 +102,42 @@ export function Footer() {
 
           {/* COLUMN 1: Customer Service */}
           <div>
-            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#1C1B18] tracking-tight mb-2 sm:mb-3">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#C5A45B] tracking-tight mb-2 sm:mb-3">
               Customer Service
             </h3>
-            <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-[15px] lg:text-base text-stone-600 font-normal">
+            <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-[15px] lg:text-base text-[#c9c0ab] font-normal">
               <li>
-                <Link href="/contact" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/contact" className="hover:text-[#C5A45B] transition-colors block">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/refund-policy" className="hover:text-[#C5A45B] transition-colors block">
                   Refund Policy
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/privacy" className="hover:text-[#C5A45B] transition-colors block">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/shipping-policy" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/shipping-policy" className="hover:text-[#C5A45B] transition-colors block">
                   Shipping Policy
                 </Link>
               </li>
               {/* <li>
-                <Link href="/ritual" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/ritual" className="hover:text-[#C5A45B] transition-colors block">
                   Sacred Ritual Guide
                 </Link>
               </li> */}
               <li>
-                <Link href="/terms" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/terms" className="hover:text-[#C5A45B] transition-colors block">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/cancellation-policy" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/cancellation-policy" className="hover:text-[#C5A45B] transition-colors block">
                   Cancellation Policy
                 </Link>
               </li>
@@ -146,27 +146,27 @@ export function Footer() {
 
           {/* COLUMN 2: Company & Secure Payment */}
           <div>
-            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#1C1B18] tracking-tight mb-2 sm:mb-3">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#C5A45B] tracking-tight mb-2 sm:mb-3">
               Company
             </h3>
-            <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-[15px] lg:text-base text-stone-600 font-normal">
+            <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-[15px] lg:text-base text-[#c9c0ab] font-normal">
               <li>
-                <Link href="/about" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/about" className="hover:text-[#C5A45B] transition-colors block">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/elements" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/elements" className="hover:text-[#C5A45B] transition-colors block">
                   5 Elements Suite
                 </Link>
               </li>
               <li>
-                <Link href="/gift-trunks" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/gift-trunks" className="hover:text-[#C5A45B] transition-colors block">
                   Bespoke Trunks
                 </Link>
               </li>
               <li>
-                <Link href="/track-order" className="hover:text-[#8C6215] transition-colors block">
+                <Link href="/track-order" className="hover:text-[#C5A45B] transition-colors block">
                   Track Your Order
                 </Link>
               </li>
@@ -176,7 +176,7 @@ export function Footer() {
           {/* COLUMN 3: Follow Us & Office Address */}
           <div>
             {/* Follow Us */}
-            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#1C1B18] tracking-tight mb-2 sm:mb-3">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#C5A45B] tracking-tight mb-2 sm:mb-3">
               Follow Us
             </h3>
             <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
@@ -185,7 +185,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#1C1B18] hover:text-[#E1306C] flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#c9c0ab] hover:text-[#E1306C] flex items-center justify-center transition-all cursor-pointer active:scale-95"
               >
                 <InstagramIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </a>
@@ -194,7 +194,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#1C1B18] hover:text-[#1877F2] flex items-center justify-center transition-all cursor-pointer active:scale-95"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-transparent text-[#c9c0ab] hover:text-[#1877F2] flex items-center justify-center transition-all cursor-pointer active:scale-95"
               >
                 <FacebookIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </a>
@@ -202,10 +202,10 @@ export function Footer() {
             </div>
 
             {/* Office Address */}
-            <h4 className="font-serif text-sm sm:text-lg lg:text-[19px] font-semibold text-[#1C1B18] tracking-tight mb-1.5 sm:mb-2">
+            <h4 className="font-serif text-sm sm:text-lg lg:text-[19px] font-semibold text-[#C5A45B] tracking-tight mb-1.5 sm:mb-2">
               Office Address
             </h4>
-            <p className="text-xs sm:text-[15px] text-stone-600 leading-relaxed font-normal">
+            <p className="text-xs sm:text-[15px] text-[#c9c0ab] leading-relaxed font-normal">
               Shop No. 3, DLF Galleria,<br />
               Sector 28, Golf Course Road,<br />
               Gurugram, Haryana 122009
@@ -214,10 +214,10 @@ export function Footer() {
 
           {/* COLUMN 4: Join Our Newsletter */}
           <div>
-            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#1C1B18] tracking-tight mb-1.5 sm:mb-2.5">
+            <h3 className="font-serif text-base sm:text-xl lg:text-[22px] font-semibold text-[#C5A45B] tracking-tight mb-1.5 sm:mb-2.5">
               Join Our Newsletter
             </h3>
-            <p className="text-xs sm:text-[15px] text-stone-600 leading-relaxed mb-2.5 sm:mb-3">
+            <p className="text-xs sm:text-[15px] text-[#c9c0ab] leading-relaxed mb-2.5 sm:mb-3">
               Get drops, tips &amp; members-only offers. No spam.
             </p>
 
@@ -230,18 +230,18 @@ export function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. name@example.com"
                   required
-                  className="w-full min-[480px]:flex-1 min-w-0 px-3 py-2 sm:py-2.5 bg-white border border-stone-200/90 rounded-lg text-xs sm:text-[13px] text-stone-900 placeholder:text-stone-400 placeholder:text-xs sm:placeholder:text-[13px] focus:outline-none focus:border-[#C5A45B] transition-colors shadow-2xs"
+                  className="w-full min-[480px]:flex-1 min-w-0 px-3 py-2 sm:py-2.5 bg-[#123D2D] border border-[#1a4a38] rounded-lg text-xs sm:text-[13px] text-[#E8D9AE] placeholder:text-[#7a9486] placeholder:text-xs sm:placeholder:text-[13px] focus:outline-none focus:border-[#C5A45B] transition-colors"
                 />
                 <button
                   type="submit"
-                  className="w-full min-[480px]:w-auto px-4 py-2 sm:py-2.5 bg-[#123D2D] hover:bg-[#092B20] text-[#E8D9AE] hover:text-[#FFE7A8] rounded-lg text-xs sm:text-[13px] font-medium transition-all cursor-pointer shrink-0 shadow-xs active:scale-95 text-center"
+                  className="w-full min-[480px]:w-auto px-4 py-2 sm:py-2.5 bg-[#C5A45B] hover:bg-[#b8963f] text-[#092B20] rounded-lg text-xs sm:text-[13px] font-medium transition-all cursor-pointer shrink-0 active:scale-95 text-center"
                 >
                   Subscribe
                 </button>
               </div>
 
               {subscribed && (
-                <p className="text-sm text-emerald-700 font-medium animate-fadeIn">
+                <p className="text-sm text-[#C5A45B] font-medium animate-fadeIn">
                   &check; Thank you for joining Kurma&apos;s sacred circle.
                 </p>
               )}
@@ -253,7 +253,7 @@ export function Footer() {
         {/* ========================================================================= */}
         {/* 4. SUB-FOOTER BOTTOM BAR (Copyright & Brand Credits)                      */}
         {/* ========================================================================= */}
-        <div className="border-t border-[#EAE3D8] mt-6 sm:mt-7 pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500">
+        <div className="border-t border-[#1a4a38] mt-6 sm:mt-7 pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#7a9486]">
           <p>
             &copy; {new Date().getFullYear()} Kurma. All Rights Reserved.
           </p>

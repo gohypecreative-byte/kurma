@@ -176,7 +176,7 @@ export async function POST(req: Request) {
         city: resolvedCity,
         dateFormatted,
         boxTitle: items[0]?.name ? `${items[0].name} Suite` : "Kurma Sacred Collection",
-        boxImage: items[0]?.image || "/images/product/marble-box-clean.png",
+        boxImage: items[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
         totalAmount: finalTotal,
         paymentMethod: "Pending Online",
         paymentStatus: "Payment pending",

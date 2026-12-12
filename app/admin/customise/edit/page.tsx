@@ -45,7 +45,7 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "8 x 8 x 4 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/mdf-box-clean.png",
+    image: "/uploads/product-1796626526892-93fe7oc.jpg",
     description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
     active: true,
     features: ["Royal debossed Kurma emblem", "Plush velvet interior bedding", "Antiqued Moradabad brass clasp"],
@@ -69,7 +69,7 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "9 x 7 x 2.5 cm",
     capacity: 3,
     price: 550,
-    image: "/images/product/marble-box-clean.png",
+    image: "/uploads/product-1796625730918-ex50rwp.png",
     description: "Solid natural pine wood keepsake box with brass hinged lid.",
     active: true,
     features: ["Solid natural pine wood", "Magnetic flush latch", "Compact vanity footprint"],
@@ -81,7 +81,7 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "12 x 10 x 4 cm",
     capacity: 7,
     price: 750,
-    image: "/images/product/suite-clean.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Expansive luxury teakwood storage trunk for grand gift ensembles.",
     active: true,
     features: ["Expansive teakwood construction", "Double tiered removable insert", "Velvet base feet"],
@@ -105,7 +105,7 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "12 x 12 x 3 cm",
     capacity: 4,
     price: 650,
-    image: "/images/product/five-boxes-3d.png",
+    image: "/uploads/product-1796625801794-x573mb8.png",
     description: "Eco-elegant hand-braided jute round basket with cotton liner.",
     active: true,
     features: ["100% natural braided raw jute", "Circular vanity silhouette", "Artisan tassel cord"],
@@ -117,7 +117,7 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
     size: "13 x 7 x 3 cm",
     capacity: 5,
     price: 950,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
     description: "Artisan cross-weave jute & burlap tokri with satin ribbon trim.",
     active: true,
     features: ["Diamond cross-weave burlap", "Forest green satin ribbon edge", "Reinforced cane rim"],
@@ -186,13 +186,13 @@ export const INITIAL_CUSTOM_BOXES: AdminCustomBox[] = [
 ];
 
 const BOX_IMAGE_PRESETS = [
-  { label: "Celebration Box", url: "/images/product/mdf-box-clean.png" },
+  { label: "Celebration Box", url: "/uploads/product-1796626526892-93fe7oc.jpg" },
   { label: "Heritage Box", url: "/images/product/image.png" },
-  { label: "Wood Small", url: "/images/product/marble-box-clean.png" },
-  { label: "Wood Large", url: "/images/product/suite-clean.png" },
+  { label: "Wood Small", url: "/uploads/product-1796625730918-ex50rwp.png" },
+  { label: "Wood Large", url: "/uploads/product-1796625801794-x573mb8.png" },
   { label: "Rustic Basket", url: "/images/product/image9.png" },
-  { label: "Natural Jute", url: "/images/product/five-boxes-3d.png" },
-  { label: "Cross Pattern", url: "/images/product/turtle-holder-clean.png" },
+  { label: "Natural Jute", url: "/uploads/product-1796625801794-x573mb8.png" },
+  { label: "Cross Pattern", url: "/uploads/product-1796633164057-xr9qpp4.jpg" },
   { label: "Yellow Jute Tray", url: "/images/product/image7.png" },
   { label: "Premium Jute Tray", url: "/images/product/image8.png" },
 ];
@@ -216,7 +216,7 @@ function BoxEditorInner() {
   const [size, setSize] = useState("");
   const [capacity, setCapacity] = useState<number>(4);
   const [price, setPrice] = useState<number>(650);
-  const [image, setImage] = useState<string>("/images/product/mdf-box-clean.png");
+  const [image, setImage] = useState<string>("/uploads/product-1796626526892-93fe7oc.jpg");
   const [description, setDescription] = useState("");
   const [active, setActive] = useState<boolean>(true);
   const [features, setFeatures] = useState<string[]>([]);
@@ -273,7 +273,7 @@ function BoxEditorInner() {
         setSize("10 x 8 x 3 cm");
         setCapacity(4);
         setPrice(650);
-        setImage("/images/product/mdf-box-clean.png");
+        setImage("/uploads/product-1796626526892-93fe7oc.jpg");
         setDescription("Handcrafted bespoke Kurma luxury presentation keepsake.");
         setActive(true);
         setFeatures([
@@ -813,7 +813,7 @@ function BoxEditorInner() {
                   type="text"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
-                  placeholder="/images/product/mdf-box-clean.png or data URL"
+                  placeholder="/uploads/product-1796626526892-93fe7oc.jpg or data URL"
                   className="w-full px-3 py-2 rounded-xl border border-black/20 outline-none text-xs font-mono focus:border-[#072515] bg-[#FAF8F5]/30"
                 />
               </div>

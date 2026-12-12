@@ -167,7 +167,7 @@ export function ProductCardItem({
     >
       {/* Modern Image Canvas */}
       <div
-        className={`relative w-full ${containerAspect || "aspect-[3/4]"} overflow-hidden rounded-sm sm:rounded-md flex items-center justify-center ${
+        className={`relative w-full ${containerAspect || "aspect-[3/4]"} overflow-hidden rounded-xl flex items-center justify-center ${
           cardBg || (isDark ? "bg-[#E3E5EA] border border-[#28513B]/50 shadow-md" : "bg-[#E3E5EA] border border-[#DDD3C2] shadow-sm hover:shadow-md transition-shadow")
         }`}
       >
@@ -333,23 +333,23 @@ export function ProductShowcase({
     const defaultIds = [
       {
         id: "marble-gift-box",
-        img: "/images/product/initial-box-marble.jpg",
-        gal: ["/images/product/initial-box-marble.jpg", "/images/product/image8.png"],
+        img: "/uploads/product-1796625730918-ex50rwp.png",
+        gal: ["/uploads/product-1796625730918-ex50rwp.png", "/images/product/image8.png"],
       },
       {
         id: "fragrance-fire",
-        img: "/kurma-images/Kurma Fire/White background/DSC09490.JPG",
-        gal: ["/kurma-images/Kurma Fire/White background/DSC09490.JPG", "/kurma-images/Kurma Fire/White background/DSC09491.JPG"],
+        img: "/uploads/product-1796624817091-hufpa6m.jpg",
+        gal: ["/uploads/product-1796624817091-hufpa6m.jpg", "/uploads/product-1796624817091-hufpa6m.jpg"],
       },
       {
         id: "5-elements-suite",
-        img: "/images/product/initial-box-suite.jpg",
-        gal: ["/images/product/initial-box-suite.jpg", "/images/product/image7.png"],
+        img: "/uploads/product-1796625801794-x573mb8.png",
+        gal: ["/uploads/product-1796625801794-x573mb8.png", "/images/product/image7.png"],
       },
       {
         id: "fragrance-earth",
-        img: "/kurma-images/Kurma Earth/White background/DSC09471.JPG",
-        gal: ["/kurma-images/Kurma Earth/White background/DSC09471.JPG", "/kurma-images/Kurma Earth/White background/DSC09472.JPG"],
+        img: "/uploads/product-1796625590279-lxg18z0.jpg",
+        gal: ["/uploads/product-1796625590279-lxg18z0.jpg", "/uploads/product-1796625590279-lxg18z0.jpg"],
       },
     ];
 
@@ -357,13 +357,10 @@ export function ProductShowcase({
     for (const item of defaultIds) {
       const live = getProduct(item.id) || PRODUCTS.find((p) => p.id === item.id);
       if (live) {
-        const useOverride = item.id === "fragrance-fire" || item.id === "fragrance-earth";
         list.push({
           ...live,
-          image: useOverride ? item.img : live.image || item.img,
-          gallery: useOverride
-            ? item.gal
-            : live.gallery && live.gallery.length > 0
+          image: live.image || item.img,
+          gallery: live.gallery && live.gallery.length > 0
             ? live.gallery
             : item.gal,
         });

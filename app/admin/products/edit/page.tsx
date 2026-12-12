@@ -34,10 +34,10 @@ export interface AtelierPresetImage {
 }
 
 const DEFAULT_PRESET_IMAGES: AtelierPresetImage[] = [
-  { id: "preset-mdf", label: "MDF Keepsake", path: "/images/product/mdf-box-clean.png" },
-  { id: "preset-marble", label: "Marble Trunk", path: "/images/product/marble-box-clean.png" },
+  { id: "preset-mdf", label: "MDF Keepsake", path: "/uploads/product-1796626526892-93fe7oc.jpg" },
+  { id: "preset-marble", label: "Marble Trunk", path: "/uploads/product-1796625730918-ex50rwp.png" },
   { id: "preset-celebration", label: "Celebration Box", path: "/images/product/image.png" },
-  { id: "preset-turtle", label: "Turtle Burner", path: "/images/product/turtle-burner.png" },
+  { id: "preset-turtle", label: "Turtle Burner", path: "/uploads/product-1796633164057-xr9qpp4.jpg" },
   { id: "preset-temple", label: "Temple Agarbatti", path: "/images/products/agarbatti-brass-burner.jpg" },
   { id: "preset-hamper", label: "Gift Hamper Suite", path: "/images/products/agarbatti-gift-hamper.jpg" },
 ];
@@ -72,7 +72,7 @@ function ProductEditorInner() {
   const [originalPrice, setOriginalPrice] = useState<number>(2999);
   const [stock, setStock] = useState<number>(12);
   const [lowStockThreshold, setLowStockThreshold] = useState<number>(10);
-  const [image, setImage] = useState<string>("/images/product/mdf-box-clean.png");
+  const [image, setImage] = useState<string>("/uploads/product-1796626526892-93fe7oc.jpg");
   const [gallery, setGallery] = useState<string[]>([]);
   const [draggedGalleryIndex, setDraggedGalleryIndex] = useState<number | null>(null);
   const [dragOverGalleryIndex, setDragOverGalleryIndex] = useState<number | null>(null);
@@ -686,7 +686,7 @@ function ProductEditorInner() {
                       type="text"
                       value={image}
                       onChange={(e) => setImage(e.target.value)}
-                      placeholder="/images/product/custom-creation.png"
+                      placeholder="Upload a product photo or enter its image URL"
                       className="w-full px-3 py-2 rounded-xl border border-black/20 text-xs font-mono outline-none focus:border-[#072515] bg-white"
                     />
                   </div>

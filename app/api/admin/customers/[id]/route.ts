@@ -162,7 +162,7 @@ export async function GET(
       city: o.city || location,
       date: o.dateFormatted || new Date(o.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
       boxTitle: o.boxTitle || (o.items[0]?.name ? `${o.items[0].name} Suite` : "Bespoke Hamper"),
-      boxImage: o.boxImage || o.items[0]?.image || "/images/product/marble-box-clean.png",
+      boxImage: o.boxImage || o.items[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
       itemsCount: o.items.reduce((sum: number, it: any) => sum + it.quantity, 0) || 1,
       items: o.items.map((it: any) => ({
         sku: it.sku || it.productId,

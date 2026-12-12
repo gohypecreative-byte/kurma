@@ -1,151 +1,58 @@
 "use client";
 
-import { useRef } from "react";
+import type { FC } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { Barlow_Condensed } from "next/font/google";
+import { ArrowRight, Copy, Info, Plus, Share2 } from "lucide-react";
+import styles from "./hero.module.css";
+
+const displayFont = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-hero-display",
+  display: "swap",
+});
 
 interface HeroProps {
   onExploreGifts?: () => void;
   onExploreBestsellers?: () => void;
 }
 
-const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
-
-export function Hero({ onExploreGifts, onExploreBestsellers }: HeroProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-
-  // Subtle depth dimming as the overlapping content stack glides over the hero
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const dimOpacity = useTransform(scrollYProgress, [0, 0.8, 1], [0, 0.08, 0.22]);
-
+export const Hero: FC<HeroProps> = () => {
   return (
-    <section
-      ref={heroRef}
-      id="home"
-      className="relative z-0 w-full h-[380px] min-h-[360px] sm:h-[calc(100vh-80px)] sm:min-h-[620px] bg-[#EDE1D1] border-b border-[#28513B]/40 overflow-hidden flex items-end sm:items-center text-[#092B20]"
-    >
-      <div className="w-full h-full flex items-end sm:items-center relative">
-        {/* Full-Bleed Editorial Background Banner */}
-        <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-          {/* Desktop/Tablet Editorial Background Banner */}
-          <Image
-            src="/Banner%20image/Gemini_Generated_Image_l4daidl4daidl4da-clean.png"
-            unoptimized
-            alt="Kurma 5 Elements Sacred Incense Suite & Brass Turtle Burner"
-            fill
-            priority
-            className="hidden sm:block object-cover object-right md:object-[center_35%]"
-            sizes="100vw"
-          />
-
-          {/* Mobile-Only Portrait Editorial Background Banner (Clean Zero-Static-Smoke Image) */}
-          <Image
-            src="/Banner%20image/mobile/Gemini_Generated_Image_6dyv3b6dyv3b6dyv-clean.png"
-            unoptimized
-            alt="Kurma 5 Elements Sacred Incense Suite & Brass Turtle Burner"
-            fill
-            priority
-            className="block sm:hidden object-cover object-bottom"
-            sizes="100vw"
-          />
-        </div>
-
-        {/* Content Container (Headline, Subtitle, and Action CTAs) */}
-        <div className="relative w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 z-10 pt-4 sm:pt-16 lg:pt-20 pb-5 sm:pb-16 lg:pb-20">
-          <div className="max-w-xl lg:max-w-[560px] xl:max-w-[640px] space-y-3.5 min-[380px]:space-y-4 sm:space-y-6">
-            {/* Framer Motion Animated Headline */}
-            {shouldReduceMotion ? (
-              <h1 className="text-xl min-[360px]:text-2xl min-[410px]:text-[26px] sm:text-4xl md:text-[44px] lg:text-[46px] xl:text-[54px] 2xl:text-[58px] font-serif font-medium text-[#FFFDF8] sm:text-[#092B20] drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)] sm:drop-shadow-none leading-[1.2] tracking-normal">
-                <span className="block text-[#FFFDF8] sm:text-[#092B20]">Elements in Harmony</span>
-                <span className="block font-medium text-[#FFFDF8] sm:text-[#092B20] sm:whitespace-nowrap mt-0.5 sm:mt-0">
-                  Higher Consciousness
-                </span>
-              </h1>
-            ) : (
-              <motion.h1
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: {
-                    opacity: 1,
-                    transition: { staggerChildren: 0.14, delayChildren: 0.1 },
-                  },
-                }}
-                className="text-lg min-[360px]:text-xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-serif font-medium text-[#FFFDF8] drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] leading-[1.2] tracking-normal max-w-[340px] sm:max-w-[420px] lg:max-w-[460px]"
-              >
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: 28 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.85, ease: LUXURY_EASE },
-                    },
-                  }}
-                  className="block text-[#FFFDF8]"
-                >
-                  Elements in Harmony
-                </motion.span>
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: 28 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.9, ease: LUXURY_EASE },
-                    },
-                  }}
-                  className="block font-medium text-[#FFFDF8] mt-0.5 sm:mt-0"
-                >
-                  Higher Consciousness
-                </motion.span>
-              </motion.h1>
-            )}
-
-
-            {/* Action Button - Shop */}
-            {shouldReduceMotion ? (
-              <div className="pt-1 sm:pt-1">
-                <Link
-                  href="/shop"
-                  className="inline-flex items-center justify-center px-4 py-1.5 sm:px-10 sm:py-3.5 bg-transparent hover:bg-[#092B20] active:bg-[#092B20] text-white hover:text-white active:text-white border border-white/60 hover:border-[#092B20] text-[9.5px] sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                >
-                  Shop
-                </Link>
-              </div>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.48, ease: LUXURY_EASE }}
-                className="pt-1 sm:pt-1"
-              >
-                <Link
-                  href="/shop"
-                  className="inline-flex items-center justify-center px-4 py-1.5 sm:px-10 sm:py-3.5 bg-transparent hover:bg-[#092B20] active:bg-[#092B20] text-white hover:text-white active:text-white border border-white/60 hover:border-[#092B20] text-[9.5px] sm:text-sm font-semibold tracking-widest uppercase rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                >
-                  Shop
-                </Link>
-              </motion.div>
-            )}
+    <section id="home" className={`${styles.hero} ${displayFont.variable}`} aria-labelledby="hero-heading">
+      <div className={styles.composition}>
+        <div className={styles.frame}>
+          <Image src="/images/hero/kurma-walnut-campaign.webp"
+            alt="Kurma marble incense gift box styled on a walnut console with five elemental fragrances and brass accessories"
+            fill preload sizes="(max-width: 1800px) 100vw, 1800px" className={styles.background} />
+          <div className={styles.shade} />
+          <div className={styles.content}>
+            <h1 id="hero-heading" className={styles.heading}>
+              Thoughtfully curated.<br />Beautifully presented.<br />Always remembered.
+            </h1>
+            <Link href="/shop" className={styles.primary}>Explore all products</Link>
           </div>
+          <Link href="/products/marble-gift-box" className={styles.productCard} aria-label="View the Marble Gift Box product details">
+            <div className={styles.chrome} aria-hidden="true">
+              <span className={styles.lights}><i /><i /><i /></span>
+              <span className={styles.tools}><Info /><Share2 /><Plus /><Copy /></span>
+            </div>
+            <div className={styles.cardBody}>
+              <div className={styles.thumbnail}>
+                <Image src="/uploads/product-1796625730918-ex50rwp.png" alt="" fill sizes="(max-width: 600px) 82px, 110px" className={styles.productImage} />
+              </div>
+              <div className={styles.cardCopy}>
+                <span className={styles.cardHeading}>See the<br />product<br />details</span>
+                <span className={styles.cardAction}>View gift <ArrowRight size={17} aria-hidden="true" /></span>
+              </div>
+            </div>
+          </Link>
+          <span className={styles.wordmarkInside} aria-hidden="true">KURMA.</span>
         </div>
+        <div className={styles.wordmarkBelow} aria-hidden="true"><span>KURMA.</span></div>
       </div>
-
-      {/* Subtle depth dimming overlay as next section slides over it */}
-      {!shouldReduceMotion && (
-        <motion.div
-          style={{ opacity: dimOpacity }}
-          className="absolute inset-0 bg-black pointer-events-none z-20 will-change-[opacity]"
-        />
-      )}
     </section>
   );
-}
+};

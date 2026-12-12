@@ -1,0 +1,40 @@
+.section { padding: 32px clamp(16px, 3.5vw, 56px) clamp(48px, 5vw, 80px); background: #faf7f2; }
+.story { display: grid; grid-template-columns: 57fr 43fr; max-width: 1360px; min-height: 600px; margin: 0 auto; overflow: hidden; border: 1px solid #143c2c; border-radius: 14px; background: #092b20; }
+.photograph { position: relative; min-height: 600px; background: #193a2b; }
+.image { object-fit: cover; object-position: center 60%; }
+.content { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px clamp(28px, 3.5vw, 56px); color: #faf7f2; }
+.label { margin: 0 0 12px; color: #dfc88e; font-size: 11px; line-height: 1.5; }
+.heading { margin: 0; color: #faf7f2; font-size: clamp(29px, 2.7vw, 41px); font-weight: 400; line-height: 1.13; letter-spacing: -.025em; text-align: center; }
+@layer base {
+  .heading, .heading em { font-family: Georgia, "Times New Roman", serif !important; }
+  .heading em { color: #dfc88e; font-style: italic !important; font-weight: 400; }
+}
+.copy { width: 100%; max-width: 330px; margin-top: 32px; }
+.copy p { margin: 0; color: #d1dbd2; font-size: 13px; line-height: 1.7; }
+.copy p + p { margin-top: 24px; }
+.signature { margin: 22px 0 0; color: #dfc88e; font-size: 12px; line-height: 1.6; text-align: center; }
+.storyLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; padding: 8px 4px; color: #faf7f2; font-size: 12px; font-weight: 500; text-decoration: underline; text-decoration-color: #c5a45b; text-underline-offset: 4px; }
+.storyLink:hover { color: #dfc88e; text-decoration-color: currentColor; }
+.storyLink:focus-visible { outline: 2px solid #dfc88e; outline-offset: 4px; }
+@media (max-width: 1100px) {
+  .story { grid-template-columns: 53fr 47fr; min-height: 560px; }
+  .photograph { min-height: 560px; }
+  .content { padding: 42px 30px; }
+  .heading { font-size: 31px; }
+}
+@media (max-width: 800px) {
+  .story { grid-template-columns: 1fr; min-height: 0; }
+  .photograph { min-height: 0; aspect-ratio: 1.5; }
+  .image { object-position: center 60%; }
+  .content { padding: 44px 28px; }
+  .heading { font-size: clamp(30px, 5vw, 38px); }
+  .copy { max-width: 400px; margin-top: 28px; }
+}
+@media (max-width: 420px) {
+  .section { padding-top: 20px; }
+  .photograph { aspect-ratio: 1.2; }
+  .image { object-position: center 60%; }
+  .content { padding: 36px 23px; }
+  .heading { font-size: 28px; }
+  .copy p { font-size: 13px; }
+}

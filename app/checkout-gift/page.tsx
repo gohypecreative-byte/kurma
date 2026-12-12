@@ -115,7 +115,7 @@ function CheckoutGiftContent() {
         size: "8 x 8 x 4 cm",
         capacity: 4,
         price: 650,
-        image: "/images/product/mdf-box-clean.png",
+        image: "/uploads/product-1796626526892-93fe7oc.jpg",
         description: "Royal debossed Kurma emblem rigid wooden box with plush velvet lining.",
       },
       goodies: [
@@ -123,7 +123,7 @@ function CheckoutGiftContent() {
           id: "vanilla-diffuser",
           name: "Soul & Scents 50ml Vanilla Reed Diffuser",
           price: 339,
-          image: "/images/product/turtle-holder-clean.png",
+          image: "/uploads/product-1796633164057-xr9qpp4.jpg",
           quantity: 1,
         },
       ],

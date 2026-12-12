@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -49,10 +55,11 @@ export default function RootLayout({
         "antialiased",
         geistSans.variable,
         geistMono.variable,
+        playfair.variable,
         "font-sans"
       )}
     >
-      <body className="min-h-screen w-full max-w-full overflow-x-clip relative flex flex-col bg-[#FAF7F2] text-[#1C1B18] selection:bg-[#EADBCC] selection:text-[#1C1B18]">
+      <body className="min-h-screen w-full max-w-full overflow-x-clip relative flex flex-col bg-[#FAF7F2] text-[#1C1B18] selection:bg-[#C5A45B]/20 selection:text-[#092B20]">
         <SmoothScrollProvider>
           <CurrencyProvider>
             <ProductsProvider>

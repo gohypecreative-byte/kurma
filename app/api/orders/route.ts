@@ -42,7 +42,7 @@ export async function GET(req: Request) {
           city: dbOrder.city || "Mumbai, MH",
           date: dbOrder.dateFormatted || new Date(dbOrder.createdAt).toLocaleDateString(),
           boxTitle: dbOrder.boxTitle || (dbOrder.items[0]?.name ? `${dbOrder.items[0].name} Suite` : "Bespoke Hamper"),
-          boxImage: dbOrder.boxImage || dbOrder.items[0]?.image || "/images/product/marble-box-clean.png",
+          boxImage: dbOrder.boxImage || dbOrder.items[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
           itemsCount: dbOrder.items.reduce((sum: number, it: any) => sum + it.quantity, 0) || 1,
           items: dbOrder.items.map((it: any) => ({
             sku: it.sku || it.productId,
@@ -98,11 +98,11 @@ export async function GET(req: Request) {
           city: "Mumbai, MH",
           date: "Recent",
           boxTitle: "Sacred Atelier Fragrance Suite",
-          boxImage: "/images/product/marble-box-clean.png",
+          boxImage: "/uploads/product-1796625730918-ex50rwp.png",
           itemsCount: 2,
           items: [
-            { sku: "suite-clean", name: "5 Elements Luxury Incense Suite", quantity: 1, price: 1799, image: "/images/product/suite-clean.png" },
-            { sku: "turtle-clean", name: "Solid Cast Brass Turtle Stand", quantity: 1, price: 699, image: "/images/product/turtle-holder-clean.png" },
+            { sku: "suite-clean", name: "5 Elements Luxury Incense Suite", quantity: 1, price: 1799, image: "/uploads/product-1796625801794-x573mb8.png" },
+            { sku: "turtle-clean", name: "Solid Cast Brass Turtle Stand", quantity: 1, price: 699, image: "/uploads/product-1796633164057-xr9qpp4.jpg" },
           ],
           totalAmount: 2498,
           paymentMethod: "UPI",
@@ -248,7 +248,7 @@ export async function POST(req: Request) {
         boxTitle:
           boxTitle ||
           (items?.[0]?.name ? `${items[0].name} Suite` : "Kurma Atelier Sacred Hamper"),
-        boxImage: boxImage || items?.[0]?.image || "/images/product/marble-box-clean.png",
+        boxImage: boxImage || items?.[0]?.image || "/uploads/product-1796625730918-ex50rwp.png",
         totalAmount: Number(totalAmount) || 0,
         paymentMethod: paymentMethod || "Online Payment",
         paymentStatus: paymentStatus || "Paid",

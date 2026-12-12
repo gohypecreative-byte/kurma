@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import styles from "./navbar.module.css";
+
 import { usePathname, useRouter } from "next/navigation";
 import {
   ShoppingBag,
@@ -60,19 +62,19 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
     {
       title: "The 5 Sacred Elements Incense",
       href: "/shop",
-      image: "/images/product/earth-front.png",
+      image: "/uploads/product-1796625590279-lxg18z0.jpg",
       itemCount: "5 Sacred Elemental Aromas",
     },
     {
       title: "Gift Trunks & Keepsake Suites",
       href: "/gift-trunks",
-      image: "/images/product/marble-box-clean.png",
+      image: "/uploads/product-1796625730918-ex50rwp.png",
       itemCount: "4 Heirloom Keepsake Boxes",
     },
     {
       title: "Solid Brass Turtle Burners & Accessories",
       href: "/products/turtle-incense-holder",
-      image: "/images/product/turtle-holder-clean.png",
+      image: "/uploads/product-1796633164057-xr9qpp4.jpg",
       itemCount: "Handcrafted Solid Brass Burners",
     },
     {
@@ -87,14 +89,14 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   const recommendedProducts = useMemo(() => {
     const defaultIds = [
-      { id: "turtle-incense-holder", img: "/images/product/turtle-holder-portrait.jpg" },
+      { id: "turtle-incense-holder", img: "/uploads/product-1796633164057-xr9qpp4.jpg" },
       { id: "5-elements-suite", img: "/images/product/suite-portrait.jpg" },
-      { id: "marble-gift-box", img: "/images/product/marble-portrait.jpg" },
-      { id: "fragrance-earth", img: "/images/product/earth-portrait.jpg" },
-      { id: "fragrance-water", img: "/images/product/water-portrait.jpg" },
-      { id: "fragrance-fire", img: "/images/product/fire-portrait.jpg" },
-      { id: "fragrance-air", img: "/images/product/air-portrait.jpg" },
-      { id: "fragrance-space", img: "/images/product/space-portrait.jpg" },
+      { id: "marble-gift-box", img: "/uploads/product-1796625730918-ex50rwp.png" },
+      { id: "fragrance-earth", img: "/uploads/product-1796625590279-lxg18z0.jpg" },
+      { id: "fragrance-water", img: "/uploads/product-1796624894941-ekaafdi.jpg" },
+      { id: "fragrance-fire", img: "/uploads/product-1796624817091-hufpa6m.jpg" },
+      { id: "fragrance-air", img: "/uploads/product-1796625241333-ty6qxfv.jpg" },
+      { id: "fragrance-space", img: "/uploads/product-1796625694607-wdq11t0.jpg" },
     ];
     const list: Array<ProductSKU & { displayImage?: string }> = [];
     for (const item of defaultIds) {
@@ -352,16 +354,16 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
   };
 
   const desktopNavLinks = [
-    { name: "HOME", href: "/" },
-    { name: "SHOP", href: "/shop" },
-    { name: "CUSTOMISE", href: "/elements" },
-    { name: "ABOUT", href: "/about" },
-    { name: "CONTACT", href: "/contact" },
+    { name: "Home", href: "/" },
+    { name: "Shop", href: "/shop" },
+    { name: "Order", href: "/track-order" },
+    { name: "Contact Us", href: "/contact" },
   ];
 
   const mobileNavLinks = [
     { name: "HOME", href: "/", badge: "Sanctuary" },
     { name: "SHOP", href: "/shop", badge: "Collection" },
+    { name: "ORDER", href: "/track-order", badge: "Tracking" },
     { name: "WISHLIST", href: "/wishlist", badge: "Saved" },
     { name: "CUSTOMISE", href: "/elements", badge: "Bespoke" },
     { name: "ABOUT", href: "/about", badge: "Heritage" },
@@ -373,9 +375,9 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
       {/* ========================================================================= */}
       {/* 1. TOP FIXED HEADER (z-[80] to remain permanently pinned at the top on scroll) */}
       {/* ========================================================================= */}
-      <div className="relative w-full h-16 sm:h-20 shrink-0">
-        <header className="fixed top-0 inset-x-0 z-[80] w-full bg-[#123D2D] border-b border-[#28513B]/40 text-white shadow-md">
-          <div className="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 xl:px-16 h-16 sm:h-20 flex items-center justify-between">
+      <div className={styles.spacer}>
+        <header className={styles.header}>
+          <div className={styles.bar}>
           {/* Brand Logo */}
           <Link
             href="/"
@@ -384,23 +386,21 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
               setSearchOpen(false);
               setAccountMenuOpen(false);
             }}
-            className="flex items-center group shrink-0"
+            className={styles.brand}
             aria-label="Kurma Home"
           >
-            <div className="relative w-14 h-14 sm:w-[68px] sm:h-[68px] lg:w-[74px] lg:h-[74px] flex items-center justify-center shrink-0">
-              <Image
-                src="/images/logo-transparent.png"
-                alt="Kurma Logo"
-                width={80}
-                height={80}
-                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 pointer-events-none"
-                priority
-              />
-            </div>
+            <Image
+              src="/images/logo-transparent.png"
+              alt="Kurma"
+              width={64}
+              height={80}
+              preload
+              className={styles.logo}
+            />
           </Link>
 
           {/* Desktop Navigation Links (>= 1024px) - Perfectly Centered */}
-          <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center space-x-7 xl:space-x-8 text-[15px] xl:text-[16px] font-semibold uppercase tracking-wider">
+          <nav aria-label="Main navigation" className={styles.links}>
             {desktopNavLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -411,10 +411,11 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative py-2 transition-colors cursor-pointer ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative py-2 transition-opacity cursor-pointer text-[#092B20] ${
                     isActive
-                      ? "text-[#C5A45B] font-semibold"
-                      : "text-white hover:text-[#C5A45B]"
+                      ? "opacity-100"
+                      : "opacity-60 hover:opacity-100"
                   }`}
                 >
                   <span>{link.name}</span>
@@ -424,24 +425,25 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           </nav>
 
           {/* Right Action CTAs: Search, Login/Account, Cart, Hamburger */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 z-20">
+          <div className={styles.actions}>
             {/* 1. SEARCH BUTTON */}
             <button
               type="button"
               onClick={handleToggleSearch}
               aria-label={searchOpen ? "Close search modal" : "Search creations"}
               title="Search (Ctrl+K)"
-              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border flex items-center justify-center transition-colors cursor-pointer touch-manipulation shadow-2xs hover:shadow-xs ${
+              data-nav="search"
+              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
                 searchOpen
-                  ? "bg-[#123D2D] text-[#C5A45B] border-[#28513B]/60"
-                  : "bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] border-transparent hover:border-[#28513B]/40"
+                  ? "bg-[#092B20] text-[#FAF7F2] border-[#092B20]"
+                  : "bg-transparent text-[#092B20]/60 hover:text-[#092B20] border-transparent"
               }`}
             >
               <Search className="w-4.5 h-4.5 stroke-[1.8] pointer-events-none" />
             </button>
 
             {/* 2. LOGIN / ACCOUNT BUTTON */}
-            <div className="relative shrink-0">
+            <div className={styles.account} data-nav="account">
               {user ? (
                 // Logged-in State: User Avatar Button & Dropdown
                 <>
@@ -449,7 +451,8 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                     type="button"
                     onClick={handleToggleAccountMenu}
                     aria-label="Account menu"
-                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
+                    aria-expanded={accountMenuOpen}
+                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#092B20]/60 hover:text-[#092B20] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
                   >
                     <User className="w-4.5 h-4.5 stroke-[1.8] pointer-events-none" />
                   </button>
@@ -461,12 +464,12 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                         className="fixed inset-0 z-30"
                         onClick={() => setAccountMenuOpen(false)}
                       />
-                      <div className="absolute right-0 mt-2 w-56 bg-[#123D2D] rounded-2xl shadow-xl border border-[#28513B] py-2.5 z-40 animate-in fade-in zoom-in-95 duration-150 text-[#E8D9AE]">
-                        <div className="px-4 py-2 border-b border-[#28513B]/40">
-                          <p className="text-xs font-bold truncate text-white">
+                      <div className="absolute top-full right-0 mt-2 w-56 bg-[#FAF7F2] rounded-2xl shadow-xl border border-[#092B20]/10 py-2.5 z-40 animate-in fade-in zoom-in-95 duration-150 text-[#092B20]">
+                        <div className="px-4 py-2 border-b border-[#092B20]/10">
+                          <p className="text-xs font-bold truncate text-[#092B20]">
                             {userDisplayName}
                           </p>
-                          <p className="text-[11px] text-[#E8D9AE]/70 truncate">
+                          <p className="text-[11px] text-[#092B20]/50 truncate">
                             {user.email}
                           </p>
                         </div>
@@ -478,7 +481,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                                 setAccountMenuOpen(false);
                                 router.push("/admin");
                               }}
-                              className="w-full px-4 py-2 text-left text-xs font-semibold text-[#C5A45B] hover:bg-[#092B20] flex items-center gap-2 cursor-pointer transition-colors border-b border-[#28513B]/40"
+                              className="w-full px-4 py-2 text-left text-xs font-semibold text-[#C5A45B] hover:bg-[#F0EBE3] flex items-center gap-2 cursor-pointer transition-colors border-b border-[#092B20]/10"
                             >
                               <ShieldCheck className="w-3.5 h-3.5 text-[#C5A45B] pointer-events-none" />
                               <span>Admin Dashboard</span>
@@ -490,9 +493,9 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                               setAccountMenuOpen(false);
                               router.push("/track-order");
                             }}
-                            className="w-full px-4 py-2 text-left text-xs text-[#E8D9AE] hover:bg-[#092B20] hover:text-[#C5A45B] flex items-center gap-2 cursor-pointer transition-colors"
+                            className="w-full px-4 py-2 text-left text-xs text-[#092B20]/70 hover:bg-[#F0EBE3] hover:text-[#092B20] flex items-center gap-2 cursor-pointer transition-colors"
                           >
-                            <Package className="w-3.5 h-3.5 text-[#E8D9AE]/60 pointer-events-none" />
+                            <Package className="w-3.5 h-3.5 text-[#092B20]/40 pointer-events-none" />
                             <span>Track Orders &amp; Consignments</span>
                           </button>
                           <button
@@ -501,10 +504,10 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                               setAccountMenuOpen(false);
                               router.push("/wishlist");
                             }}
-                            className="w-full px-4 py-2 text-left text-xs text-[#E8D9AE] hover:bg-[#092B20] hover:text-[#C5A45B] flex items-center justify-between cursor-pointer transition-colors"
+                            className="w-full px-4 py-2 text-left text-xs text-[#092B20]/70 hover:bg-[#F0EBE3] hover:text-[#092B20] flex items-center justify-between cursor-pointer transition-colors"
                           >
                             <div className="flex items-center gap-2">
-                              <Heart className="w-3.5 h-3.5 text-[#E8D9AE]/60 pointer-events-none" />
+                              <Heart className="w-3.5 h-3.5 text-[#092B20]/40 pointer-events-none" />
                               <span>My Wishlist</span>
                             </div>
                             {wishlistCount > 0 && (
@@ -519,17 +522,17 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                               setAccountMenuOpen(false);
                               router.push("/elements");
                             }}
-                            className="w-full px-4 py-2 text-left text-xs text-[#E8D9AE] hover:bg-[#092B20] hover:text-[#C5A45B] flex items-center gap-2 cursor-pointer transition-colors"
+                            className="w-full px-4 py-2 text-left text-xs text-[#092B20]/70 hover:bg-[#F0EBE3] hover:text-[#092B20] flex items-center gap-2 cursor-pointer transition-colors"
                           >
-                            <Gift className="w-3.5 h-3.5 text-[#E8D9AE]/60 pointer-events-none" />
+                            <Gift className="w-3.5 h-3.5 text-[#092B20]/40 pointer-events-none" />
                             <span>Custom Keepsake Hamper</span>
                           </button>
                         </div>
-                        <div className="pt-1 border-t border-[#28513B]/40">
+                        <div className="pt-1 border-t border-[#092B20]/10">
                           <button
                             type="button"
                             onClick={handleSignOut}
-                            className="w-full px-4 py-2 text-left text-xs text-red-400 hover:bg-[#092B20] flex items-center gap-2 cursor-pointer transition-colors"
+                            className="w-full px-4 py-2 text-left text-xs text-red-500 hover:bg-[#F0EBE3] flex items-center gap-2 cursor-pointer transition-colors"
                           >
                             <LogOut className="w-3.5 h-3.5 pointer-events-none" />
                             <span>Sign Out</span>
@@ -550,7 +553,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                     setSearchOpen(false);
                     setAccountMenuOpen(false);
                   }}
-                  className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
+                  className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#092B20]/60 hover:text-[#092B20] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
                 >
                   <User className="w-4.5 h-4.5 stroke-[1.8] pointer-events-none" />
                 </Link>
@@ -560,13 +563,19 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             {/* 3. WISHLIST ICON BUTTON (NEXT TO CART) */}
             <button
               type="button"
-              onClick={() => setIsWishlistOpen(true)}
+              data-nav="wishlist"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                setMobileMenuOpen(false);
+                setSearchOpen(false);
+                setIsWishlistOpen(true);
+              }}
               aria-label={`View wishlist with ${wishlistCount} items`}
-              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] hidden lg:flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
+              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#092B20]/60 hover:text-[#092B20] hidden lg:flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             >
               <Heart
                 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.75] ${
-                  wishlistCount > 0 ? "fill-[#C5A45B] text-[#C5A45B]" : "text-[#E8D9AE]/90"
+                  wishlistCount > 0 ? "fill-[#C5A45B] text-[#C5A45B]" : "text-[#092B20]/60"
                 } pointer-events-none`}
               />
               {wishlistCount > 0 && (
@@ -579,29 +588,28 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             {/* 4. CART ICON BUTTON */}
             <button
               type="button"
+              data-nav="cart"
               onClick={handleOpenCartDrawer}
               aria-label={`View shopping cart with ${cartCount} items`}
-              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent hover:border-[#28513B]/40 bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] flex items-center justify-center transition-colors shadow-2xs hover:shadow-xs cursor-pointer touch-manipulation"
+              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#092B20]/60 hover:text-[#092B20] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             >
-              <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.75] text-[#E8D9AE]/90 pointer-events-none" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 bg-[#C5A45B] text-[#092B20] border border-[#092B20] rounded-full text-[10px] font-bold flex items-center justify-center shadow-xs pointer-events-none">
-                  {cartCount}
-                </span>
-              )}
+              <span className={styles.cartIcon}><ShoppingBag size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+              <span className={styles.cartLabel}>Cart ({cartCount})</span>
+              <span className={styles.mobileCount}>{cartCount}</span>
             </button>
 
             {/* 4. MOBILE HAMBURGER TOGGLE BUTTON */}
             <button
               type="button"
+              data-nav="menu"
               onClick={handleToggleMobileMenu}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
-              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border flex items-center justify-center transition-colors cursor-pointer touch-manipulation shadow-2xs hover:shadow-xs lg:hidden ${
+              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border flex items-center justify-center transition-all cursor-pointer touch-manipulation lg:hidden ${
                 mobileMenuOpen
-                  ? "bg-[#123D2D] text-[#C5A45B] border-[#28513B]/60"
-                  : "bg-transparent hover:bg-[#123D2D]/60 active:bg-[#123D2D] text-[#E8D9AE]/90 hover:text-[#C5A45B] border-transparent hover:border-[#28513B]/40"
+                  ? "bg-[#092B20] text-[#FAF7F2] border-[#092B20]"
+                  : "bg-transparent text-[#092B20]/60 hover:text-[#092B20] border-transparent"
               }`}
             >
               {mobileMenuOpen ? (
@@ -641,7 +649,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                 {/* Slide-Down Drawer Container */}
                 <div
                   id="mobile-navigation"
-                  className="relative z-10 w-full bg-[#092B20] border-b border-[#28513B]/40 shadow-2xl flex flex-col max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain text-[#E8D9AE] transition-all duration-200 p-4 sm:p-5"
+                  className="relative z-10 w-full bg-[#FAF7F2] border-b border-[#092B20]/8 shadow-2xl flex flex-col max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain text-[#092B20] transition-all duration-200 p-4 sm:p-5"
                 >
                   {/* Navigation Link Cards */}
                   <nav className="space-y-1.5" aria-label="Mobile Navigation Links">
@@ -659,8 +667,8 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                           onClick={() => setMobileMenuOpen(false)}
                           className={`flex items-center justify-between px-4 py-3.5 rounded-xl transition-all cursor-pointer touch-manipulation ${
                             isActive
-                              ? "bg-[#123D2D] text-[#C5A45B] font-bold border border-[#28513B]/60 shadow-xs"
-                              : "bg-[#092B20]/80 hover:bg-[#123D2D] text-[#E8D9AE] border border-[#28513B]/30"
+                              ? "bg-[#092B20] text-[#FAF7F2] font-bold border border-[#092B20] shadow-xs"
+                              : "bg-[#F0EBE3] hover:bg-[#092B20]/10 text-[#092B20] border border-[#092B20]/10"
                           }`}
                         >
                           <span className="text-sm font-semibold tracking-wide uppercase font-sans">
@@ -668,7 +676,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                           </span>
                           <ChevronRight
                             className={`w-4 h-4 ${
-                              isActive ? "text-[#C5A45B]" : "text-[#28513B]"
+                              isActive ? "text-[#FAF7F2]" : "text-[#092B20]/40"
                             }`}
                           />
                         </Link>

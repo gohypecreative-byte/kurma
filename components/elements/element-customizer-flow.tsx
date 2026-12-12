@@ -52,8 +52,8 @@ const ELEMENT_DATA: Record<
     notes: "Mysore Sandalwood, Blue Lotus, Ceylon Clove, Desi Rose, Rare Wild Oudh",
     time: "Dawn through Twilight & Midnight Meditation",
     intention: "Total prana harmonization, elemental balance, and sacred space sanctification.",
-    image: "/images/product/suite-clean.png",
-    gallery: ["/images/product/suite-clean.png", "/images/product/image7.png"],
+    image: "/uploads/product-1796625801794-x573mb8.png",
+    gallery: ["/uploads/product-1796625801794-x573mb8.png", "/images/product/image7.png"],
     price: 1799,
     originalPrice: 2199,
     color: "#8B6F38",
@@ -65,7 +65,7 @@ const ELEMENT_DATA: Record<
     notes: "Sacred Vetiver (Khus), Warm Indian Sandalwood, Forest Moss",
     time: "Brahma Muhurta & Dawn",
     intention: "Grounding erratic energy, root chakra awakening, deep calm & stability.",
-    image: "/images/product/earth-front.png",
+    image: "/uploads/product-1796625590279-lxg18z0.jpg",
     price: 399,
     originalPrice: 499,
     color: "#2D5A27",
@@ -77,7 +77,7 @@ const ELEMENT_DATA: Record<
     notes: "Sacred Blue Lotus, Crisp Rain Accord, Himalayan Golden Amber",
     time: "Morning Ablution & Midday",
     intention: "Emotional cleansing, releasing mental blockages, fluidity & creative receptivity.",
-    image: "/images/product/water-front.png",
+    image: "/uploads/product-1796624894941-ekaafdi.jpg",
     price: 399,
     originalPrice: 499,
     color: "#1B4965",
@@ -89,7 +89,7 @@ const ELEMENT_DATA: Record<
     notes: "Golden Ceylon Clove, Cassia Bark, Sacred Smoked Dammar Resin",
     time: "Twilight Sandhya & Dusk",
     intention: "Purification of stagnant prana, mental focus, ignition of divine courage.",
-    image: "/images/product/fire-front.png",
+    image: "/uploads/product-1796624817091-hufpa6m.jpg",
     price: 399,
     originalPrice: 499,
     color: "#8B2635",
@@ -101,7 +101,7 @@ const ELEMENT_DATA: Record<
     notes: "Desi Gulab Petals, Temple Camphor, Crisp Himalayan Morning Dew",
     time: "Pranayama & Afternoon",
     intention: "Heart chakra opening, expansiveness, freedom from anxiety & mental fatigue.",
-    image: "/images/product/air-front.png",
+    image: "/uploads/product-1796625241333-ty6qxfv.jpg",
     price: 399,
     originalPrice: 499,
     color: "#4A6B82",
@@ -113,7 +113,7 @@ const ELEMENT_DATA: Record<
     notes: "Rare Wild Oudh (Agarwood), Frankincense (Loban), Somalian Myrrh",
     time: "Deep Night Meditation & Solitude",
     intention: "Connection to the cosmic void, crown chakra stillness, deep transcendent awareness.",
-    image: "/images/product/space-front.png",
+    image: "/uploads/product-1796625694607-wdq11t0.jpg",
     price: 399,
     originalPrice: 499,
     color: "#483C6C",
@@ -126,7 +126,7 @@ const ARTISANAL_ADDONS = [
     title: "Moradabad Solid Brass Turtle Burner",
     desc: "Pure cast brass heirloom burner",
     price: 699,
-    image: "/images/product/turtle-holder-clean.png",
+    image: "/uploads/product-1796633164057-xr9qpp4.jpg",
   },
   {
     id: "medallion",
@@ -232,9 +232,9 @@ export function ElementCustomizerFlow({
 
   // Active display image
   const displayImage = (() => {
-    if (format === "trunk") return "/images/product/marble-box-clean.png";
-    if (format === "suite") return "/images/product/suite-clean.png";
-    if (format === "trio") return "/images/product/suite-clean.png";
+    if (format === "trunk") return "/uploads/product-1796625730918-ex50rwp.png";
+    if (format === "suite") return "/uploads/product-1796625801794-x573mb8.png";
+    if (format === "trio") return "/uploads/product-1796625801794-x573mb8.png";
     return currentElementData.image;
   })();
 
