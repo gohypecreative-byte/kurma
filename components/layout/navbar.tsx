@@ -571,11 +571,11 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
                 setIsWishlistOpen(true);
               }}
               aria-label={`View wishlist with ${wishlistCount} items`}
-              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#092B20]/60 hover:text-[#092B20] hidden lg:flex items-center justify-center transition-all cursor-pointer touch-manipulation"
+              className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border border-transparent bg-transparent text-[#E8D9AE] hover:text-white hidden lg:flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             >
               <Heart
                 className={`w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.75] ${
-                  wishlistCount > 0 ? "fill-[#C5A45B] text-[#C5A45B]" : "text-[#092B20]/60"
+                  wishlistCount > 0 ? "fill-[#C5A45B] text-[#C5A45B]" : "text-[#E8D9AE]"
                 } pointer-events-none`}
               />
               {wishlistCount > 0 && (

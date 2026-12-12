@@ -51,19 +51,24 @@ export function ScrollShowcase() {
           const price = getUnitPrice(product.price, product.id, product.name);
           const soldOut = product.stock !== undefined && product.stock <= 0;
 
+          const isEven = index % 2 === 1;
+
           return (
             <motion.div
               key={element.id}
               className={styles.productRow}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: LUXURY_EASE }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: LUXURY_EASE }}
             >
-              {/* Image Panel */}
-              <div
+              <motion.div
                 className={styles.imagePanel}
                 style={{ backgroundColor: element.background }}
+                initial={{ opacity: 0, x: isEven ? 60 : -60, scale: 0.95 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: LUXURY_EASE, delay: 0.1 }}
               >
                 <div className={styles.productImageWrapper}>
                   <Image
@@ -74,35 +79,66 @@ export function ScrollShowcase() {
                     sizes="(max-width: 900px) 80vw, 40vw"
                   />
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Details Panel */}
-              <div className={styles.detailsPanel}>
-                <h3 className={styles.productTitle}>
+              <motion.div
+                className={styles.detailsPanel}
+                initial={{ opacity: 0, x: isEven ? -40 : 40, y: 20 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: LUXURY_EASE, delay: 0.25 }}
+              >
+                <motion.h3
+                  className={styles.productTitle}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: LUXURY_EASE, delay: 0.35 }}
+                >
                   {element.name}
                   <span>Luxury incense</span>
-                </h3>
+                </motion.h3>
 
-                <div className={styles.priceRow}>
+                <motion.div
+                  className={styles.priceRow}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.45 }}
+                >
                   <span className={styles.price}>
                     {formatPrice(product.price, product.id, product.name)}
                   </span>
                   {original && original > price ? (
                     <del>{formatAmount(original)}</del>
                   ) : null}
-                </div>
+                </motion.div>
 
-                <p className={styles.description}>{product.description}</p>
+                <motion.p
+                  className={styles.description}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.5 }}
+                >
+                  {product.description}
+                </motion.p>
 
-                <div className={styles.actions}>
+                <motion.div
+                  className={styles.actions}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
                   <Link href={`/products/${product.id}`} className={styles.addButton}>
                     Buy Now
                   </Link>
                   <Link href={`/products/${product.id}`} className={styles.detailsLink}>
                     Product Detail <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             </motion.div>
           );
         })}

@@ -1,21 +1,21 @@
 .spacer { height: 94px; flex-shrink: 0; }
 .header { position: fixed; inset: 0 0 auto; z-index: 80; padding: 16px clamp(12px, 3.5vw, 56px) 8px; background: transparent; color: #092b20; }
-.bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 70px; max-width: 1800px; margin: 0 auto; padding: 0 28px; background: #f0ebe3; border-radius: 999px; }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 70px; max-width: 1800px; margin: 0 auto; padding: 0 28px; background: #092B20; border-radius: 999px; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; padding: 3px; }
 .logo { display: block; width: auto; height: 62px; object-fit: contain; }
 
 .links { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); }
-.links a { color: #092b20; font-size: 13px; font-weight: 500; opacity: 1; white-space: nowrap; }
-.links a:hover { color: #8b6b2c; }
-.links a[aria-current="page"] { text-decoration: underline; text-decoration-color: #c5a45b; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.links a { color: #E8D9AE; font-size: 13px; font-weight: 500; opacity: 1; white-space: nowrap; }
+.links a:hover { color: #C5A45B; }
+.links a[aria-current="page"] { text-decoration: underline; text-decoration-color: #c5a45b; text-underline-offset: 7px; text-decoration-thickness: 2px; color: #fff; }
 .actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.actions > button, .account > button, .account > a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; background: transparent; color: #092b20; border-radius: 50%; cursor: pointer; }
-.actions > button:hover, .account > button:hover, .account > a:hover { background: #e9e0cf; }
+.actions > button, .account > button, .account > a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; background: transparent; color: #E8D9AE; border-radius: 50%; cursor: pointer; }
+.actions > button:hover, .account > button:hover, .account > a:hover { background: rgba(255,255,255,0.1); }
 .actions > [data-nav="cart"] { order: 1; width: auto; gap: 10px; background: transparent; border-radius: 24px; }
 .actions > [data-nav="wishlist"] { order: 2; }
 .account { position: relative; order: 3; }
 .cartIcon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: transparent; }
-.cartLabel { font-size: 12px; font-weight: 500; padding-right: 5px; white-space: nowrap; }
+.cartLabel { font-size: 12px; font-weight: 500; padding-right: 5px; white-space: nowrap; color: #E8D9AE; }
 .mobileCount { display: none; }
 .actions > [data-nav="menu"], .actions > [data-nav="search"] { display: none; }
 .header a:focus-visible, .header button:focus-visible { outline: 2px solid #c5a45b; outline-offset: 4px; }
@@ -26,8 +26,8 @@
   .links { display: none; }
   .logo { height: 54px; }
   .actions { gap: 8px; }
-  .actions > [data-nav="menu"] { display: flex; position: absolute; left: 14px; top: 11px; background: transparent; }
-  .actions > [data-nav="search"] { display: flex; position: absolute; left: 58px; top: 11px; background: transparent; }
+  .actions > [data-nav="menu"] { display: flex; position: absolute; left: 14px; top: 11px; background: transparent; color: #E8D9AE; }
+  .actions > [data-nav="search"] { display: flex; position: absolute; left: 58px; top: 11px; background: transparent; color: #E8D9AE; }
   .cartLabel { display: none; }
   .actions > [data-nav="cart"] { position: relative; }
   .mobileCount { display: grid; place-items: center; position: absolute; top: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 99px; background: #c5a45b; color: #092b20; font-size: 9px; }

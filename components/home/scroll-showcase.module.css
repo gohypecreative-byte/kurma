@@ -40,8 +40,8 @@
 .description { margin: 0; color: #5e6459; font-size: 14px; line-height: 1.7; letter-spacing: 0.01em; }
 .facts { display: flex; flex-direction: column; gap: 5px; margin: 18px 0 0; padding: 0; list-style: none; color: #536250; font-size: 12px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 28px; }
-.addButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 13px 28px; border: 0; border-radius: 50px; background: #092b20; color: #faf7f2; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: background 0.3s; }
-.addButton:hover { background: #0f3d2e; }
+.addButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 13px 28px; border: 0; border-radius: 50px; background: #C5A45B; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; transition: background 0.3s; }
+.addButton:hover { background: #b8963f; }
 .addButton:disabled { opacity: .5; cursor: not-allowed; }
 .detailsLink { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-size: 13px; color: #092b20; letter-spacing: 0.013em; transition: gap 0.3s; }
 .detailsLink:hover { gap: 12px; }
